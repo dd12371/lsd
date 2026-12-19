@@ -531,13 +531,27 @@
       font-weight: 800;
     }
     .token-note { width: 30px; height: 18px; border-radius: 4px; font-size: 0.56rem; }
-    .mat-copper { background: radial-gradient(circle at 30% 30%, #e79c73, #9a4a24); color: #fff; }
-    .mat-bronze { background: radial-gradient(circle at 30% 30%, #d49d6a, #7d522d); color: #fff; }
-    .mat-brass { background: radial-gradient(circle at 30% 30%, #f3da78, #a88725); color: #222; }
-    .mat-cupronickel { background: radial-gradient(circle at 30% 30%, #e5e7eb, #9ca3af); color: #1f2937; }
-    .mat-silver { background: radial-gradient(circle at 30% 30%, #ffffff, #aeb6c2); color: #111827; }
+    /* Gruppierte & differenzierte Metallklassen */
+    /* 1. Eisen, Zink, Bleikupfer & verzinkter Stahl (dunkles Grau-Anthrazit) */
+    .mat-iron { background: radial-gradient(circle at 30% 30%, #94a3b8, #334155); color: #f8fafc; }
+    /* 2. Leichtmetall, Neusilber, Kupfernickel & Reinnickel (kühles Matt-Silbergrau) */
+    .mat-cupronickel { background: radial-gradient(circle at 30% 30%, #e2e8f0, #64748b); color: #0f172a; }
+    /* 3. Elektrolytkupfer & verkupferter Stahl (warmes Kupferrot) */
+    .mat-copper { background: radial-gradient(circle at 30% 30%, #ea8c5e, #8f3718); color: #fff; }
+    /* 4. Münz-, Zink-, Zinnbronze & Tombak (klassisches Bronzebraun) */
+    .mat-bronze { background: radial-gradient(circle at 30% 30%, #d4965b, #6f421f); color: #fff; }
+    /* 5. Messing, Sondermessing, Aluminiumbronze & Nordisches Gold (helles Messinggelb) */
+    .mat-brass { background: radial-gradient(circle at 30% 30%, #f6e07a, #9e7c1c); color: #1f2937; }
+    /* 6. Billon & niedriges Scheidesilber 200er–400er (gedecktes Grausilber) */
+    .mat-billon { background: radial-gradient(circle at 30% 30%, #d6d3cd, #78716c); color: #1c1917; }
+    /* 7. Kurant- & Sterlingsilber 500er–925er (hellglänzendes Weißsilber) */
+    .mat-silver { background: radial-gradient(circle at 30% 30%, #ffffff, #a8b3c2); color: #0f172a; }
+    /* 8. Niedrig- & Umlaufgold 8–18 Karat / 333er–750er (warmes Rot-/Kupfergold) */
+    .mat-lowgold { background: radial-gradient(circle at 30% 30%, #fcd39d, #b45309); color: #451a03; }
+    /* 9. Kronen- & Reichsmünzgold 19,2–22,4 Karat / 800er–933,3er (klassisches Gold) */
     .mat-gold { background: radial-gradient(circle at 30% 30%, #fde68a, #b7791f); color: #451a03; }
-    .mat-finegold { background: radial-gradient(circle at 30% 30%, #fef08a, #ca8a04); color: #422006; }
+    /* 10. Imperial-, Dukat-, Platin- & Feinstgold 23–24 Karat / 958,3er–999,9er (strahlendes Feingold) */
+    .mat-finegold { background: radial-gradient(circle at 30% 30%, #fef9c3, #d97706); color: #422006; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.45); }
 
     .lsd-split-inputs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
     @media (max-width: 540px) { .lsd-split-inputs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -836,7 +850,7 @@
           <div>
             <h2 class="card-title">1. Wechselkurs-Konfigurator &amp; Profilverwaltung</h2>
             <p class="card-subtitle">
-              Bestimmen Sie ein beliebiges Kursverhältnis zwischen einem Euro-Betrag (mit Nachkommastellen) und einer £sd-Einheit im Format <code>Pfund/Schilling/Pfennig</code>. Kleinstnominale unterhalb eines Gegenwerts von 10 Eurocent werden automatisch den historischen Auslaufmünzen (Abschnitt 1.3) zugeordnet; ab 10 Eurocent verbleiben sie regulär im Umlauf (Abschnitt 1.1).
+              Bestimmen Sie ein beliebiges Kursverhältnis zwischen einem Euro-Betrag (mit Nachkommastellen) und einer £sd-Einheit im Format <code>Pfund/Schilling/Pfennig</code>. Alle Münzen, deren Gegenwert unter 1 Eurocent (0,01 €) fällt, werden automatisch den historischen Auslaufmünzen (Abschnitt 1.3) zugeordnet; ab 1 Eurocent verbleiben sie in ihrer regulären Sparte.
             </p>
           </div>
           <button type="button" id="btn-reset-standard" class="btn btn-sm">Standard wiederherstellen (1,00 € = 0/0/1)</button>
@@ -854,9 +868,9 @@
 
           <div class="box-lsd">
             <span class="sys-label sys-label-lsd">£sd-Seite (Pfund / Schilling / Pfennig)</span>
-            <label class="field-label" for="rate-lsd-input">Beliebige £sd-Einheit (inkl. Farthing)</label>
+            <label class="field-label" for="rate-lsd-input">Beliebige £sd-Einheit (inkl. Vierling)</label>
             <input id="rate-lsd-input" type="text" class="input-lg" value="0/0/1" />
-            <div class="hint">Format: <code>Pfund/Schilling/Pfennig</code> (z. B. <code>1/0/0</code> für £1, <code>0/0/1</code> für 1d, optional vierstellig inkl. Farthings <code>0/0/0/1</code>).</div>
+            <div class="hint">Format: <code>Pfund/Schilling/Pfennig</code> (z. B. <code>1/0/0</code> für £1, <code>0/0/1</code> für 1d, optional vierstellig inkl. Vierlingen <code>0/0/0/1</code>).</div>
             <div id="rate-lsd-parsed" class="hint mono" style="margin-top:5px; font-weight:700; color:var(--lsd-accent-strong);"></div>
           </div>
         </div>
@@ -868,14 +882,14 @@
             <button type="button" id="btn-apply-rate" class="btn btn-primary">Wechselkurs anwenden &amp; speichern</button>
             <span class="hint">Der aktive Kurs bleibt dauerhaft im Browser gespeichert.</span>
           </div>
-          <div id="halbfarthing-rule-badge" class="rate-pill" style="font-size:0.78rem;"></div>
+          <div id="halffarthing-rule-badge" class="rate-pill" style="font-size:0.78rem;"></div>
         </div>
 
         <div class="rate-kpi-row">
           <div class="kpi"><div class="kpi-label">1 Pfund (1/0/0)</div><div class="kpi-val eur-text" id="kpi-pound">240,00 €</div></div>
           <div class="kpi"><div class="kpi-label">1 Schilling (0/1/0)</div><div class="kpi-val eur-text" id="kpi-shilling">12,00 €</div></div>
           <div class="kpi"><div class="kpi-label">1 Pfennig / Denar (0/0/1)</div><div class="kpi-val eur-text" id="kpi-denar">1,00 €</div></div>
-          <div class="kpi"><div class="kpi-label">1 Halbfarthing (⅛d)</div><div class="kpi-val eur-text" id="kpi-halffarthing">0,125 €</div></div>
+          <div class="kpi"><div class="kpi-label">1 Dupondius (⅛d)</div><div class="kpi-val eur-text" id="kpi-halffarthing">0,125 €</div></div>
           <div class="kpi"><div class="kpi-label">1 Neupfennig (1p)</div><div class="kpi-val eur-text" id="kpi-newp">2,40 €</div></div>
           <div class="kpi"><div class="kpi-label">1 Mark (13s 4d)</div><div class="kpi-val eur-text" id="kpi-mark">160,00 €</div></div>
         </div>
@@ -952,7 +966,7 @@
 
         <div id="conv-panel-lsd" class="box-lsd hidden">
           <span class="sys-label sys-label-lsd">Eingabe in £sd (Format: Pfund/Schilling/Pfennig)</span>
-          <label class="field-label" for="conv-lsd-slash">£sd-Betrag (z. B. <code>1/0/0</code> oder vierstellig inkl. Farthings <code>0/0/0/1</code>)</label>
+          <label class="field-label" for="conv-lsd-slash">£sd-Betrag (z. B. <code>1/0/0</code> oder vierstellig inkl. Vierlingen <code>0/0/0/1</code>)</label>
           <input id="conv-lsd-slash" type="text" class="input-lg" value="0/0/0" />
         </div>
 
@@ -1014,7 +1028,7 @@
               <option value="trad_full">Traditionelles £sd-System (inkl. historischer Auslaufmünzen 1.3 vs. Dezimal 1.4)</option>
               <option value="semi_1">Halbdezimal I – Frühe Übergangsphase (5p/1s, 10p/2s, 50p/10s; ohne 2s 6d)</option>
               <option value="semi_2">Halbdezimal II – Gemischte Umstellungsphase (ohne 1d &amp; 3d; ½p, 1p, 2p eingeführt; 6d als 2½p)</option>
-              <option value="dec_only">Vollständiges Dezimalsystem (ausschließlich Dezimalmünzen 0,5p–50p)</option>
+              <option value="dec_only">Vollständiges Dezimalsystem (ausschließlich Dezimalmünzen 0,1p–50p)</option>
             </select>
             <div id="regime-phase-desc" class="hint" style="margin-top:6px;"></div>
           </div>
@@ -1093,7 +1107,7 @@
                 <input id="pure-d" type="number" min="0" step="0.25" value="0" class="input-lg" />
               </div>
               <div>
-                <label class="field-label" for="pure-f">Farthing (¼d)</label>
+                <label class="field-label" for="pure-f">Vierling (¼d)</label>
                 <input id="pure-f" type="number" min="0" step="0.25" value="0" class="input-lg" />
               </div>
             </div>
@@ -1101,7 +1115,7 @@
             <div style="margin-top:14px; padding-top:12px; border-top:1px dashed var(--lsd-border); font-size:0.86rem; display:flex; flex-direction:column; gap:4px;">
               <div>Darstellung: <strong class="mono lsd-text" id="pure-lsd-pretty">0d</strong></div>
               <div>Gesamt in Schillingen (Solidi): <strong class="mono" id="pure-shillings-out">0s</strong></div>
-              <div>Gesamt in Denaren: <strong class="mono" id="pure-denare-out">0d</strong> (<span class="mono" id="pure-farthing-out">0 Farthings</span>)</div>
+              <div>Gesamt in Denaren: <strong class="mono" id="pure-denare-out">0d</strong> (<span class="mono" id="pure-farthing-out">0 Vierlinge</span>)</div>
             </div>
           </div>
 
@@ -1353,80 +1367,92 @@
         title: "0. Basiseinheiten & Umrechnungsschlüssel",
         prose: "Die Währungsarchitektur beruht auf dem klassischen Verhältnis 1 Pfund (£1) = 20 Schillinge (20s) = 240 Pfennige (240d) sowie der parallelen Dezimaleinteilung £1 = 100 Neue Pfennig (100p). Daraus ergibt sich die feste Dezimalparität 1 Neupfennig (1p) = 2,4 Pfennige (2,4d) = 2,40 €.",
         rows: [
-          { unit: "1 Farthing", relation: "¼d (Viertelpfennig)", d: 0.25, dLabel: "0,25d", pLabel: "0,104p", sys: "lsd" },
-          { unit: "1 Pfennig (Denar)", relation: "1d (4 Farthings)", d: 1, dLabel: "1d", pLabel: "0,417p", sys: "lsd" },
+          { unit: "1 Vierling", relation: "¼d (Viertelpfennig)", d: 0.25, dLabel: "0,25d", pLabel: "0,104p", sys: "lsd" },
+          { unit: "1 Pfennig (Denar)", relation: "1d (4 Vierlinge)", d: 1, dLabel: "1d", pLabel: "0,417p", sys: "lsd" },
           { unit: "1 Neupfennig (Dezimalbasis)", relation: "1p (1/100 Pfund)", d: 2.4, dLabel: "2,4d", pLabel: "1p", sys: "dec" },
           { unit: "1 Schilling", relation: "1s (12 Pfennige)", d: 12, dLabel: "12d", pLabel: "5p", sys: "both" },
           { unit: "1 Pfund (Sterling)", relation: "£1 (20 Schillinge)", d: 240, dLabel: "240d", pLabel: "100p", sys: "both" }
         ]
       };
 
-      const SUB_FARTHINGS = [
-        { id: "c-vf", name: "Viertelfarthing", alias: "As", material: "Reinkupfer (100 % Cu)", lsdCompact: "1/16d", d: 0.0625, dLabel: "0,0625d", p: 0.0260416667, pLabel: "0,026p", sys: "lsd", kind: "coin", matClass: "mat-copper" },
-        { id: "c-hf", name: "Halbfarthing", alias: "Dupondius", material: "Reinkupfer (100 % Cu)", lsdCompact: "⅛d", d: 0.125, dLabel: "0,125d", p: 0.0520833333, pLabel: "0,052p", sys: "lsd", kind: "coin", matClass: "mat-copper" }
-      ];
-
       const BASE_CIRC_COINS = [
-        { id: "c-f", name: "Farthing", alias: "Sesterz / Bit", material: "Münzbronze (95,5 % Cu, 3,0 % Sn, 1,5 % Zn)", lsdCompact: "¼d", d: 0.25, dLabel: "0,25d", p: 0.1041666667, pLabel: "0,104p", sys: "lsd", kind: "coin", matClass: "mat-bronze" },
-        { id: "c-hp", name: "Halber Pfennig", alias: "Quinar / Hapenner", material: "Münzbronze (95,5 % Cu, 3,0 % Sn, 1,5 % Zn)", lsdCompact: "½d", d: 0.5, dLabel: "0,5d", p: 0.2083333333, pLabel: "0,208p", sys: "lsd", kind: "coin", matClass: "mat-bronze" },
-        { id: "c-1d", name: "Pfennig", alias: "Kupfer", material: "Münzbronze (95,5 % Cu, 3,0 % Sn, 1,5 % Zn)", lsdCompact: "1d", d: 1, dLabel: "1d", p: 0.4166666667, pLabel: "0,417p", sys: "lsd", kind: "coin", matClass: "mat-bronze" },
-        { id: "c-3d", name: "Kreuzer", alias: "Silberquadrans / Dreipfennig", material: "Nickel-Messing (79,0 % Cu, 20,0 % Zn, 1,0 % Ni), zwölfeckig", lsdCompact: "3d", d: 3, dLabel: "3d", p: 1.25, pLabel: "1,25p", sys: "lsd", kind: "coin", matClass: "mat-brass" }
+        { id: "c-dup", name: "Dupondius", alias: "Halber Vierling / Fraktion", material: "Sondermessing (65,0 % Cu, 35,0 % Zn)", lsdCompact: "⅛d", d: 0.125, dLabel: "0,125d", p: 0.0520833333, pLabel: "0,052p", sys: "lsd", kind: "coin", matClass: "mat-brass" },
+        { id: "c-f", name: "Vierling", alias: "Sestertius / Faden / Kack", material: "Zinkbronze (90,0 % Cu, 8,0 % Zn, 2,0 % Sn)", lsdCompact: "¼d", d: 0.25, dLabel: "0,25d", p: 0.1041666667, pLabel: "0,104p", sys: "lsd", kind: "coin", matClass: "mat-bronze" },
+        { id: "c-hp", name: "Halber Pfennig", alias: "Quinarius / Hapenner / Muck", material: "Münzbronze (95,5 % Cu, 3,0 % Sn, 1,5 % Zn)", lsdCompact: "½d", d: 0.5, dLabel: "0,5d", p: 0.2083333333, pLabel: "0,208p", sys: "lsd", kind: "coin", matClass: "mat-bronze" },
+        { id: "c-1d", name: "Pfennig", alias: "Denarius / Kupfer", material: "Elektrolytkupfer (99,9 % Cu, 0,1 % Ag)", lsdCompact: "1d", d: 1, dLabel: "1d", p: 0.4166666667, pLabel: "0,417p", sys: "lsd", kind: "coin", matClass: "mat-copper" },
+        { id: "c-3d", name: "Kreuzer", alias: "Dreipfennig / Kenpenner", material: "Nickel-Messing (79,0 % Cu, 20,0 % Zn, 1,0 % Ni), zwölfeckig", lsdCompact: "3d", d: 3, dLabel: "3d", p: 1.25, pLabel: "1,25p", sys: "lsd", kind: "coin", matClass: "mat-brass" }
       ];
 
       const SILVER_CIRC_COINS = [
-        { id: "c-6d", name: "Sechser", alias: "Silbersemis / Tanner / Sechspfennig", material: "400er Münzsilber (40,0 % Ag, 55,0 % Cu, 5,0 % Zn)", lsdCompact: "6d", d: 6, dLabel: "6d", p: 2.5, pLabel: "2,5p", sys: "lsd", kind: "coin", matClass: "mat-silver" },
-        { id: "c-1s", name: "Schilling", alias: "Silberquinar / Bob", material: "600er Münzsilber (60,0 % Ag, 40,0 % Cu)", lsdCompact: "1s", d: 12, dLabel: "12d", p: 5, pLabel: "5p", sys: "lsd", kind: "coin", matClass: "mat-silver" },
-        { id: "c-2s", name: "Florin", alias: "Aureus / Batzen / Zweischilling", material: "750er Kurantsilber (75,0 % Ag, 25,0 % Cu)", lsdCompact: "2s", d: 24, dLabel: "24d", p: 10, pLabel: "10p", sys: "lsd", kind: "coin", matClass: "mat-silver" },
-        { id: "c-2s6d", name: "Dollar", alias: "Krüger / Halbkronenstück", material: "835er Kurantsilber (83,5 % Ag, 16,5 % Cu)", lsdCompact: "2s 6d", d: 30, dLabel: "30d", p: 12.5, pLabel: "12,5p", sys: "lsd", kind: "coin", matClass: "mat-silver" }
+        { id: "c-6d", name: "Sechser", alias: "Sechspfennig / Tanner", material: "400er Scheidesilber (40,0 % Ag, 55,0 % Cu, 5,0 % Zn)", lsdCompact: "6d", d: 6, dLabel: "6d", p: 2.5, pLabel: "2,5p", sys: "lsd", kind: "coin", matClass: "mat-billon" },
+        { id: "c-1s", name: "Schilling", alias: "Solidus / Bob", material: "600er Kurrentsilber (60,0 % Ag, 40,0 % Cu)", lsdCompact: "1s", d: 12, dLabel: "12d", p: 5, pLabel: "5p", sys: "lsd", kind: "coin", matClass: "mat-silver" },
+        { id: "c-2s", name: "Florin", alias: "Zweischilling / Batzen", material: "750er Kurantsilber (75,0 % Ag, 25,0 % Cu)", lsdCompact: "2s", d: 24, dLabel: "24d", p: 10, pLabel: "10p", sys: "lsd", kind: "coin", matClass: "mat-silver" },
+        { id: "c-2s6d", name: "Dollar", alias: "Halbkronenstück / Krüger", material: "835er Unionssilber (83,5 % Ag, 16,5 % Cu)", lsdCompact: "2s 6d", d: 30, dLabel: "30d", p: 12.5, pLabel: "12,5p", sys: "lsd", kind: "coin", matClass: "mat-silver" },
+        { id: "c-5s", name: "Krone", alias: "Augustus / Fünfschilling", material: "925er Sterlingsilber (92,5 % Ag, 7,5 % Cu)", lsdCompact: "5s", d: 60, dLabel: "60d", p: 25, pLabel: "25p", sys: "lsd", kind: "coin", matClass: "mat-silver" }
       ];
 
       const HISTORICAL_RUNOUT_COINS = [
-        { id: "c-3f", name: "Drei Farthing", alias: "Dreiviertelpfennig", material: "875er Münzsilber (87,5 % Ag, 12,5 % Cu)", lsdCompact: "¾d", d: 0.75, dLabel: "0,75d", p: 0.3125, pLabel: "0,313p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-silver" },
-        { id: "c-3hp", name: "Drei Halbpfennig", alias: "Trident", material: "958,4er Britanniasilber (95,84 % Ag, 4,16 % Cu)", lsdCompact: "1½d", d: 1.5, dLabel: "1,5d", p: 0.625, pLabel: "0,625p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-silver" },
-        { id: "c-2d", name: "Halbes Gros", alias: "Zweipfennig / Kenpenner", material: "250er Billonsilber (25,0 % Ag, 75,0 % Cu)", lsdCompact: "2d", d: 2, dLabel: "2d", p: 0.8333333333, pLabel: "0,833p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-silver" },
-        { id: "c-4d", name: "Gros", alias: "Vierpfennig / Böhm", material: "333er Teilkurantsilber (33,3 % Ag, 66,7 % Cu)", lsdCompact: "4d", d: 4, dLabel: "4d", p: 1.6666666667, pLabel: "1,667p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-silver" },
-        { id: "c-10d", name: "Groschen", alias: "Silberzehner (24 Groschen = £1)", material: "500er Münzsilber (50,0 % Ag, 45,0 % Cu, 5,0 % Ni)", lsdCompact: "10d", d: 10, dLabel: "10d", p: 4.1666666667, pLabel: "4,167p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-silver" },
-        { id: "c-4s", name: "Doppelter Florin", alias: "Cicero / Vierschilling", material: "900er Reichssilber (90,0 % Ag, 10,0 % Cu)", lsdCompact: "4s", d: 48, dLabel: "48d", p: 20, pLabel: "20p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-silver" },
-        { id: "c-5s", name: "Krone", alias: "Augustus / Fünfschilling", material: "925er Sterlingsilber (92,5 % Ag, 7,5 % Cu)", lsdCompact: "5s", d: 60, dLabel: "60d", p: 25, pLabel: "25p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-silver" }
+        { id: "c-unc", name: "Uncia", alias: "Zwölftelas / Bellona", material: "Gusseisen (96,5 % Fe, 3,5 % C)", lsdCompact: "1/192d", d: 1 / 192, dLabel: "0,0052d", p: (1 / 192) / 2.4, pLabel: "0,0022p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-iron" },
+        { id: "c-sex", name: "Sextans", alias: "Sechstelas / Merkur", material: "Feinzink (99,9 % Zn, 0,1 % Cu)", lsdCompact: "1/96d", d: 1 / 96, dLabel: "0,0104d", p: (1 / 96) / 2.4, pLabel: "0,0043p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-iron" },
+        { id: "c-qua", name: "Quadrans", alias: "Viertelas / Herkules", material: "Münzaluminium (97,0 % Al, 3,0 % Mg)", lsdCompact: "1/64d", d: 1 / 64, dLabel: "0,0156d", p: (1 / 64) / 2.4, pLabel: "0,0065p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-cupronickel" },
+        { id: "c-tri", name: "Triens", alias: "Drittelas / Minerva", material: "Münzmessing (68,0 % Cu, 32,0 % Zn)", lsdCompact: "1/48d", d: 1 / 48, dLabel: "0,0208d", p: (1 / 48) / 2.4, pLabel: "0,0087p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-brass" },
+        { id: "c-sem", name: "Semis", alias: "Halber As / Iupiter", material: "Römisches Bleikupfer (95,0 % Cu, 5,0 % Pb)", lsdCompact: "1/32d", d: 1 / 32, dLabel: "0,0313d", p: (1 / 32) / 2.4, pLabel: "0,0130p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-iron" },
+        { id: "c-vf", name: "As", alias: "Viertelvierling / Ianus", material: "Zinnbronze (92,0 % Cu, 8,0 % Sn)", lsdCompact: "1/16d", d: 1 / 16, dLabel: "0,0625d", p: (1 / 16) / 2.4, pLabel: "0,026p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-bronze" },
+        { id: "c-3f", name: "Drei Vierlinge", alias: "Dreiviertelpfennig", material: "200er Billon (20,0 % Ag, 80,0 % Cu)", lsdCompact: "¾d", d: 0.75, dLabel: "0,75d", p: 0.3125, pLabel: "0,313p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-billon" },
+        { id: "c-3hp", name: "Drei Halbpfennig", alias: "Trident", material: "225er Weißkupfer-Billon (22,5 % Ag, 72,5 % Cu, 5,0 % Zn)", lsdCompact: "1½d", d: 1.5, dLabel: "1,5d", p: 0.625, pLabel: "0,625p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-billon" },
+        { id: "c-2d", name: "Halbes Gros", alias: "Zweipfennig / Antoninian", material: "250er Billonsilber (25,0 % Ag, 75,0 % Cu)", lsdCompact: "2d", d: 2, dLabel: "2d", p: 2 / 2.4, pLabel: "0,833p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-billon" },
+        { id: "c-4d", name: "Gros", alias: "Vierpfennig / Böhm", material: "333er Teilkurantsilber (33,3 % Ag, 66,7 % Cu)", lsdCompact: "4d", d: 4, dLabel: "4d", p: 4 / 2.4, pLabel: "1,667p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-billon" },
+        { id: "c-10d", name: "Groschen", alias: "Silberzehner (24 Groschen = £1)", material: "500er Münzsilber (50,0 % Ag, 45,0 % Cu, 5,0 % Ni)", lsdCompact: "10d", d: 10, dLabel: "10d", p: 10 / 2.4, pLabel: "4,167p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-silver" },
+        { id: "c-qa", name: "Quinarius aureus", alias: "Cicero", material: "625er Lotsilber (62,5 % Ag, 37,5 % Cu)", lsdCompact: "1s ½d", d: 12.5, dLabel: "12,5d", p: 12.5 / 2.4, pLabel: "5,208p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-silver" },
+        { id: "c-aur", name: "Aureus", alias: "Crassus", material: "800er Kronensilber (80,0 % Ag, 20,0 % Cu)", lsdCompact: "2s 1d", d: 25, dLabel: "25d", p: 25 / 2.4, pLabel: "10,417p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-silver" },
+        { id: "c-4s", name: "Doppelter Florin", alias: "Caesar / Vierschilling", material: "900er Reichssilber (90,0 % Ag, 10,0 % Cu)", lsdCompact: "4s", d: 48, dLabel: "48d", p: 20, pLabel: "20p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-silver" }
       ];
 
       const DECIMAL_COINS = [
-        { id: "d-05p", name: "Halber Neupfennig", alias: "Dezimal-Hapenner", material: "Dezimale Münzbronze (97,0 % Cu, 2,5 % Zn, 0,5 % Sn)", lsdCompact: "—", d: 1.2, dLabel: "1,2d", p: 0.5, pLabel: "0,5p", sys: "dec", kind: "coin", matClass: "mat-bronze" },
-        { id: "d-1p", name: "Ein Neupfennig", alias: "Dezimalpfennig", material: "Dezimale Münzbronze (97,0 % Cu, 2,5 % Zn, 0,5 % Sn)", lsdCompact: "—", d: 2.4, dLabel: "2,4d", p: 1, pLabel: "1p", sys: "dec", kind: "coin", matClass: "mat-bronze" },
-        { id: "d-2p", name: "Zwei Neupfennig", alias: "Zweipfennigstück", material: "Dezimale Münzbronze (97,0 % Cu, 2,5 % Zn, 0,5 % Sn)", lsdCompact: "—", d: 4.8, dLabel: "4,8d", p: 2, pLabel: "2p", sys: "dec", kind: "coin", matClass: "mat-bronze" },
-        { id: "d-5p", name: "Fünf Neupfennig", alias: "Neuschilling", material: "Kupfernickel (75,0 % Cu, 25,0 % Ni)", lsdCompact: "1s (äquiv.)", d: 12, dLabel: "12d", p: 5, pLabel: "5p", sys: "dec", kind: "coin", matClass: "mat-cupronickel" },
-        { id: "d-10p", name: "Zehn Neupfennig", alias: "Neuflorin", material: "Kupfernickel (75,0 % Cu, 25,0 % Ni)", lsdCompact: "2s (äquiv.)", d: 24, dLabel: "24d", p: 10, pLabel: "10p", sys: "dec", kind: "coin", matClass: "mat-cupronickel" },
-        { id: "d-20p", name: "Zwanzig Neupfennig", alias: "Siebenkant-Zwanziger", material: "Kupfernickel (84,0 % Cu, 16,0 % Ni), siebeneckig", lsdCompact: "4s (äquiv.)", d: 48, dLabel: "48d", p: 20, pLabel: "20p", sys: "dec", kind: "coin", matClass: "mat-cupronickel" },
-        { id: "d-50p", name: "Fünfzig Neupfennig", alias: "Halbpfundstück", material: "Kupfernickel (75,0 % Cu, 25,0 % Ni), siebeneckig", lsdCompact: "10s (äquiv.)", d: 120, dLabel: "120d", p: 50, pLabel: "50p", sys: "dec", kind: "coin", matClass: "mat-cupronickel" }
+        { id: "d-01p", name: "Ein Mill", alias: "Zehntelcent / Leichtpfennig", material: "Aluminiumlegierung (97,5 % Al, 2,5 % Mg)", lsdCompact: "—", d: 0.24, dLabel: "0,24d", p: 0.1, pLabel: "0,1p", sys: "dec", kind: "coin", matClass: "mat-cupronickel" },
+        { id: "d-02p", name: "Zwei Mill", alias: "Fünftelcent / Doppelmill", material: "Verzinkter Stahl (95,0 % Fe, 5,0 % Zn)", lsdCompact: "—", d: 0.48, dLabel: "0,48d", p: 0.2, pLabel: "0,2p", sys: "dec", kind: "coin", matClass: "mat-iron" },
+        { id: "d-05p", name: "Fünf Mill", alias: "Halber Neupfennig / Dezimal-Hapenner", material: "Verkupferter Stahl (94,0 % Fe, 6,0 % Cu)", lsdCompact: "—", d: 1.2, dLabel: "1,2d", p: 0.5, pLabel: "0,5p", sys: "dec", kind: "coin", matClass: "mat-copper" },
+        { id: "d-1p", name: "Cent", alias: "Dezimalpfennig / Rotes Metall", material: "Dezimale Münzbronze (97,0 % Cu, 2,5 % Zn, 0,5 % Sn)", lsdCompact: "—", d: 2.4, dLabel: "2,4d", p: 1, pLabel: "1p", sys: "dec", kind: "coin", matClass: "mat-bronze" },
+        { id: "d-2p", name: "Zwei Neupfennig", alias: "Zweipfennigstück / Zweifacher Cent", material: "Tombak / Rotmessing (85,0 % Cu, 15,0 % Zn)", lsdCompact: "—", d: 4.8, dLabel: "4,8d", p: 2, pLabel: "2p", sys: "dec", kind: "coin", matClass: "mat-bronze" },
+        { id: "d-3p", name: "Buffalo", alias: "Drei Dezimalpfennig", material: "Kartuschmessing (70,0 % Cu, 30,0 % Zn)", lsdCompact: "—", d: 7.2, dLabel: "7,2d", p: 3, pLabel: "3p", sys: "dec", kind: "coin", matClass: "mat-brass" },
+        { id: "d-5p", name: "Nickel", alias: "Fünf Dezimalpfennig / Neuschilling / Halber Dime", material: "Aluminiumbronze (92,0 % Cu, 6,0 % Al, 2,0 % Ni)", lsdCompact: "1s (äquiv.)", d: 12, dLabel: "12d", p: 5, pLabel: "5p", sys: "dec", kind: "coin", matClass: "mat-brass" },
+        { id: "d-10p", name: "Dime", alias: "Zehn Dezimalpfennig / Neuflorin", material: "Nordisches Gold (89,0 % Cu, 5,0 % Al, 5,0 % Zn, 1,0 % Sn)", lsdCompact: "2s (äquiv.)", d: 24, dLabel: "24d", p: 10, pLabel: "10p", sys: "dec", kind: "coin", matClass: "mat-brass" },
+        { id: "d-125p", name: "Bit", alias: "Zwölfeinhalb Dezimalpfennig / Neudollar", material: "Neusilber / Alpaka (65,0 % Cu, 20,0 % Zn, 15,0 % Ni)", lsdCompact: "2s 6d (äquiv.)", d: 30, dLabel: "30d", p: 12.5, pLabel: "12,5p", sys: "dec", kind: "coin", matClass: "mat-cupronickel" },
+        { id: "d-20p", name: "Zwanzig Neupfennig", alias: "Siebenkant-Zwanziger / Doppelter Dime", material: "Kupfernickel 84/16 (84,0 % Cu, 16,0 % Ni), siebeneckig", lsdCompact: "4s (äquiv.)", d: 48, dLabel: "48d", p: 20, pLabel: "20p", sys: "dec", kind: "coin", matClass: "mat-cupronickel" },
+        { id: "d-25p", name: "Quarter", alias: "Fünfundzwanzig Dezimalpfennig / Zwei Bits", material: "Kupfernickel 75/25 (75,0 % Cu, 25,0 % Ni), siebeneckig", lsdCompact: "5s (äquiv.)", d: 60, dLabel: "60d", p: 25, pLabel: "25p", sys: "dec", kind: "coin", matClass: "mat-cupronickel" },
+        { id: "d-50p", name: "Halber Buck", alias: "Fünfzig Dezimalpfennig / Vier Bits / Halbpfundstück", material: "Reinnickel (99,5 % Ni, 0,5 % Mn), siebeneckig", lsdCompact: "10s (äquiv.)", d: 120, dLabel: "120d", p: 50, pLabel: "50p", sys: "dec", kind: "coin", matClass: "mat-cupronickel" }
       ];
 
       const GOLD_CIRC_COINS = [
-        { id: "g-5s", name: "Viertel Souveränität", alias: "Quarter", material: "958,3er Münzgold (23 Karat: 95,83 % Au, 4,17 % Cu)", lsdCompact: "5s", d: 60, dLabel: "60d", p: 25, pLabel: "25p", sys: "lsd", kind: "coin", matClass: "mat-gold" },
-        { id: "g-10s", name: "Halbe Souveränität", alias: "Halbpfünder", material: "958,3er Münzgold (23 Karat: 95,83 % Au, 4,17 % Ag)", lsdCompact: "10s", d: 120, dLabel: "120d", p: 50, pLabel: "50p", sys: "lsd", kind: "coin", matClass: "mat-gold" },
-        { id: "g-1l", name: "Volle Souveränität", alias: "Quid / Goldpfund", material: "916,7er Kronengold (22 Karat: 91,67 % Au, 8,33 % Cu)", lsdCompact: "£1", d: 240, dLabel: "240d", p: 100, pLabel: "100p", sys: "lsd", kind: "coin", matClass: "mat-gold" },
-        { id: "g-2l", name: "Doppelte Souveränität", alias: "„(Sigesige) Quidquid“ / Doppelquid / Zweipfünder", material: "916,7er Kronengold (22 Karat: 91,67 % Au, 8,33 % Cu)", lsdCompact: "£2", d: 480, dLabel: "480d", p: 200, pLabel: "200p", sys: "lsd", kind: "coin", matClass: "mat-gold" },
-        { id: "g-3l", name: "Dreifache Souveränität", alias: "„Quisquis-dadackdack-quidquid“ / Dreifachquid / Dreipfünder", material: "916,7er Kronengold (22 Karat: 91,67 % Au, 8,33 % Ag)", lsdCompact: "£3", d: 720, dLabel: "720d", p: 300, pLabel: "300p", sys: "lsd", kind: "coin", matClass: "mat-gold" },
-        { id: "g-5l", name: "Fünffache Souveränität", alias: "Quintuple / Fünfpfünder", material: "916,7er Kronengold (22 Karat: 91,67 % Au, 8,33 % Ag)", lsdCompact: "£5", d: 1200, dLabel: "1.200d", p: 500, pLabel: "500p", sys: "lsd", kind: "coin", matClass: "mat-gold" }
+        { id: "g-5s", name: "Viertel Souveränität", alias: "Quart", material: "333er Scheidegold (8 Karat: 33,3 % Au, 50,0 % Cu, 16,7 % Ag)", lsdCompact: "5s", d: 60, dLabel: "60d", p: 25, pLabel: "25p", sys: "lsd", kind: "coin", matClass: "mat-lowgold" },
+        { id: "g-10s", name: "Halbe Souveränität", alias: "Halbpfünder", material: "375er Standardgold (9 Karat: 37,5 % Au, 42,5 % Cu, 20,0 % Ag)", lsdCompact: "10s", d: 120, dLabel: "120d", p: 50, pLabel: "50p", sys: "lsd", kind: "coin", matClass: "mat-lowgold" },
+        { id: "g-1l", name: "Volle Souveränität", alias: "Quid / Goldpfund / Einer", material: "500er Halb-Feingold (12 Karat: 50,0 % Au, 35,0 % Cu, 15,0 % Ag)", lsdCompact: "£1", d: 240, dLabel: "240d", p: 100, pLabel: "100p", sys: "lsd", kind: "coin", matClass: "mat-lowgold" },
+        { id: "g-2l", name: "Doppelte Souveränität", alias: "„(Sigesige) Quidquid“ / Doppelquid / Zweipfünder", material: "625er Umlaufgold (15 Karat: 62,5 % Au, 25,0 % Cu, 12,5 % Ag)", lsdCompact: "£2", d: 480, dLabel: "480d", p: 200, pLabel: "200p", sys: "lsd", kind: "coin", matClass: "mat-lowgold" },
+        { id: "g-2l10s", name: "Viertel-Reichsadler", alias: "Goldtaler", material: "750er Kurrentgold (18 Karat: 75,0 % Au, 12,5 % Cu, 12,5 % Ag)", lsdCompact: "£ 2½", d: 600, dLabel: "600d", p: 250, pLabel: "250p", sys: "lsd", kind: "coin", matClass: "mat-lowgold" },
+        { id: "g-3l", name: "Dreifache Souveränität", alias: "„Quisquis-dadackdack-quidquid“ / Dreifachquid / Dreipfünder", material: "800er Landmünzgold (19,2 Karat: 80,0 % Au, 10,0 % Cu, 10,0 % Ag)", lsdCompact: "£3", d: 720, dLabel: "720d", p: 300, pLabel: "300p", sys: "lsd", kind: "coin", matClass: "mat-gold" },
+        { id: "g-5l", name: "Halber Reichsadler", alias: "Deutscher Kronprinz / Quintuple / Fünfpfünder", material: "840er Münzgold (20,16 Karat: 84,0 % Au, 8,0 % Cu, 8,0 % Ag)", lsdCompact: "£5", d: 1200, dLabel: "1.200d", p: 500, pLabel: "500p", sys: "lsd", kind: "coin", matClass: "mat-gold" },
+        { id: "g-10l", name: "Reichsadler", alias: "Borussia / König Preußen", material: "900er Unionsgold (21,6 Karat: 90,0 % Au, 5,0 % Cu, 5,0 % Ag)", lsdCompact: "£10", d: 2400, dLabel: "2.400d", p: 1000, pLabel: "1.000p", sys: "lsd", kind: "coin", matClass: "mat-gold" },
+        { id: "g-20l", name: "Doppelter Reichsadler", alias: "Germania / Deutscher Kaiser", material: "916,7er Souveränitätsgold (22 Karat: 91,67 % Au, 5,33 % Cu, 3,0 % Ag)", lsdCompact: "£20", d: 4800, dLabel: "4.800d", p: 2000, pLabel: "2.000p", sys: "lsd", kind: "coin", matClass: "mat-gold" }
       ];
 
       const GOLD_TRADE_COINS = [
-        { id: "t-20d", name: "Goldpfennig", alias: "Samoa / Golddenar", material: "585er Münzgold (14 Karat: 58,5 % Au, 31,5 % Cu, 10,0 % Ag)", lsdCompact: "1s 8d", d: 20, dLabel: "20d", p: 8.3333333333, pLabel: "8,333p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-gold" },
-        { id: "t-63d", name: "Viertelguineaner", alias: "Togo-Kamerun / Viertelguinea", material: "750er Handelsgold (18 Karat: 75,0 % Au, 20,0 % Cu, 5,0 % Ag)", lsdCompact: "5s 3d", d: 63, dLabel: "63d", p: 26.25, pLabel: "26,25p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-gold" },
-        { id: "t-80d", name: "Nobel", alias: "Samoa-Neuguinea / Halbmark-Goldstück", material: "800er Prägungsgold (19,2 Karat: 80,0 % Au, 15,0 % Cu, 5,0 % Ag)", lsdCompact: "6s 8d", d: 80, dLabel: "80d", p: 33.3333333333, pLabel: "33,333p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-gold" },
+        { id: "t-20d", name: "Goldpfennig", alias: "Samoa / Golddenar", material: "585er Südseegold (14 Karat: 58,5 % Au, 31,5 % Cu, 10,0 % Ag)", lsdCompact: "1s 8d", d: 20, dLabel: "20d", p: 20 / 2.4, pLabel: "8,333p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-lowgold" },
+        { id: "t-63d", name: "Viertelguineaner", alias: "Neuguinea / Viertelguinea", material: "750er Handelsgold (18 Karat: 75,0 % Au, 20,0 % Cu, 5,0 % Ag)", lsdCompact: "5s 3d", d: 63, dLabel: "63d", p: 26.25, pLabel: "26,25p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-lowgold" },
+        { id: "t-80d", name: "Nobel", alias: "Togo-Kamerun / Halbmark-Goldstück", material: "800er Messinggold (19,2 Karat: 80,0 % Au, 15,0 % Cu, 5,0 % Zn)", lsdCompact: "6s 8d", d: 80, dLabel: "80d", p: 80 / 2.4, pLabel: "33,333p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-gold" },
         { id: "t-84d", name: "Drittelguineaner", alias: "Kiautschou / Siebenschillingmünze", material: "833,3er Überseegold (20 Karat: 83,33 % Au, 12,67 % Cu, 4,0 % Ag)", lsdCompact: "7s", d: 84, dLabel: "84d", p: 35, pLabel: "35p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-gold" },
         { id: "t-126d", name: "Halbguineaner", alias: "Ostafrika", material: "875er Kolonialgold (21 Karat: 87,5 % Au, 10,0 % Cu, 2,5 % Ag)", lsdCompact: "10s 6d", d: 126, dLabel: "126d", p: 52.5, pLabel: "52,5p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-gold" },
         { id: "t-180d", name: "Gulden (Spur Ryal)", alias: "Südwestafrika / Dreiviertelpfund", material: "900er Reichsgold (21,6 Karat: 90,0 % Au, 10,0 % Cu)", lsdCompact: "15s", d: 180, dLabel: "180d", p: 75, pLabel: "75p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-gold" },
-        { id: "t-252d", name: "Goldtaler", alias: "Guinea / Handelspfund", material: "916,7er Kronengold (22 Karat: 91,67 % Au, 8,33 % Cu)", lsdCompact: "£1 1s", d: 252, dLabel: "252d", p: 105, pLabel: "105p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-gold" },
+        { id: "t-252d", name: "Guinea", alias: "Handelspfund", material: "916,7er Kronengold (22 Karat: 91,67 % Au, 8,33 % Cu)", lsdCompact: "£1 1s", d: 252, dLabel: "252d", p: 105, pLabel: "105p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-gold" },
         { id: "t-360d", name: "Vereinigung (Rose Ryal)", alias: "Bismarck / Dreißigschilling", material: "933,3er Kurantgold (22,4 Karat: 93,33 % Au, 4,67 % Cu, 2,0 % Ag)", lsdCompact: "£1 10s", d: 360, dLabel: "360d", p: 150, pLabel: "150p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-gold" },
-        { id: "t-504d", name: "Zweifacher Guineaner", alias: "Blücher / Doppeltaler", material: "958,3er Münzgold (23 Karat: 95,83 % Au, 4,17 % Cu)", lsdCompact: "£2 2s", d: 504, dLabel: "504d", p: 210, pLabel: "210p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-gold" },
-        { id: "t-630d", name: "Halber Friedrichsd‘or", alias: "Königsberger / Königsgold", material: "975er Königsgold (23,4 Karat: 97,5 % Au, 2,5 % Cu)", lsdCompact: "£2 12s 6d", d: 630, dLabel: "630d", p: 262.5, pLabel: "262,5p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-finegold" },
-        { id: "t-756d", name: "Reichsdukat", alias: "Germania", material: "986,1er Dukatengold (23 Karat 8 Grän: 98,61 % Au, 1,39 % Cu)", lsdCompact: "£3 3s", d: 756, dLabel: "756d", p: 315, pLabel: "315p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-finegold" },
-        { id: "t-1260d", name: "Friedrichsd‘or", alias: "König Preußen / 5 Guineas", material: "995er Feingold (23 Karat 3½ Grän: 99,5 % Au, 0,5 % Ag)", lsdCompact: "£5 5s", d: 1260, dLabel: "1.260d", p: 525, pLabel: "525p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-finegold" },
-        { id: "t-2520d", name: "Wilhelmsd‘or", alias: "Deutscher Kaiser / Doppelter Friedrichsd‘or", material: "999,9er Feinstgold (24 Karat: 99,99 % Au, 0,01 % Ag)", lsdCompact: "£10 10s", d: 2520, dLabel: "2.520d", p: 1050, pLabel: "1.050p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-finegold" }
+        { id: "t-504d", name: "Zweifacher Guineaner", alias: "Blücher / Doppeltaler", material: "958,3er Imperialgold (23 Karat: 95,83 % Au, 4,17 % Cu)", lsdCompact: "£2 2s", d: 504, dLabel: "504d", p: 210, pLabel: "210p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-finegold" },
+        { id: "t-630d", name: "Halber Friedrichsd‘or", alias: "Königsberger", material: "975er Palladium-Königsgold (23,4 Karat: 97,5 % Au, 1,5 % Cu, 1,0 % Pd)", lsdCompact: "£2 12s 6d", d: 630, dLabel: "630d", p: 262.5, pLabel: "262,5p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-finegold" },
+        { id: "t-756d", name: "Reichsdukat", alias: "3 Guineas", material: "986,1er Dukatengold (23 Karat 8 Grän: 98,61 % Au, 1,39 % Cu)", lsdCompact: "£3 3s", d: 756, dLabel: "756d", p: 315, pLabel: "315p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-finegold" },
+        { id: "t-1260d", name: "Friedrichsd‘or", alias: "Königsgold", material: "995er Platin-Feingold (23 Karat 3½ Grän: 99,5 % Au, 0,5 % Pt)", lsdCompact: "£5 5s", d: 1260, dLabel: "1.260d", p: 525, pLabel: "525p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-finegold" },
+        { id: "t-2520d", name: "Wilhelmsd‘or", alias: "Doppelter Friedrichsd‘or / Kaisergold", material: "999,9er Iridium-Kaisergold (24 Karat: 99,99 % Au, 0,01 % Ir)", lsdCompact: "£10 10s", d: 2520, dLabel: "2.520d", p: 1050, pLabel: "1.050p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-finegold" }
       ];
 
       const NOTES_STANDARD = [
-        { id: "n-10s", name: "Zehn Schilling", alias: "Ulan-Blüte", color: "Rotbraun", swatch: "#9a3412", lsdCompact: "10s", sLabel: "10s", d: 120, p: 50, pLabel: "50p", sys: "both", kind: "note" },
+        { id: "n-10s", name: "Zehn Schilling", alias: "Zehn Bob / Ulan-Blüte / Halber Barren", color: "Rotbraun", swatch: "#9a3412", lsdCompact: "10s", sLabel: "10s", d: 120, p: 50, pLabel: "50p", sys: "both", kind: "note" },
         { id: "n-1l", name: "Ein Pfund", alias: "Grüner Barren", color: "Smaragdgrün", swatch: "#047857", lsdCompact: "£1", sLabel: "20s", d: 240, p: 100, pLabel: "100p", sys: "both", kind: "note" },
         { id: "n-2l", name: "Zwei Pfund", alias: "Weißer Score", color: "Schieferblau / Grauweiß", swatch: "#64748b", lsdCompact: "£2", sLabel: "40s", d: 480, p: 200, pLabel: "200p", sys: "both", kind: "note" },
         { id: "n-5l", name: "Fünf Pfund", alias: "Schatzamtsnote", color: "Tiefblau / Türkis", swatch: "#0e7490", lsdCompact: "£5", sLabel: "100s", d: 1200, p: 500, pLabel: "500p", sys: "both", kind: "note" }
@@ -1436,7 +1462,7 @@
         { id: "n-10l", name: "Zehn Pfund", alias: "Decher", color: "Orange / Ockergelb", swatch: "#d97706", lsdCompact: "£10", sLabel: "200s", d: 2400, p: 1000, pLabel: "1.000p", sys: "both", kind: "note" },
         { id: "n-15l", name: "Fünfzehn Pfund", alias: "Mandel", color: "Handgeschöpftes Weiß", swatch: "#f8fafc", lsdCompact: "£15", sLabel: "300s", d: 3600, p: 1500, pLabel: "1.500p", sys: "both", kind: "note" },
         { id: "n-20l", name: "Zwanzig Pfund", alias: "Infanterie", color: "Lila / Purpur", swatch: "#7e22ce", lsdCompact: "£20", sLabel: "400s", d: 4800, p: 2000, pLabel: "2.000p", sys: "both", kind: "note" },
-        { id: "n-25l", name: "Fünfundzwanzig Pfund", alias: "Kavallerie", color: "Handgeschöpftes Weiß", swatch: "#f8fafc", lsdCompact: "£25", sLabel: "500s", d: 6000, p: 2500, pLabel: "2.500p", sys: "both", kind: "note" },
+        { id: "n-25l", name: "Fünfundzwanzig Pfund", alias: "Kavallerie / Fofi", color: "Handgeschöpftes Weiß", swatch: "#f8fafc", lsdCompact: "£25", sLabel: "500s", d: 6000, p: 2500, pLabel: "2.500p", sys: "both", kind: "note" },
         { id: "n-30l", name: "Dreißig Pfund", alias: "Artillerie", color: "Handgeschöpftes Weiß", swatch: "#f8fafc", lsdCompact: "£30", sLabel: "600s", d: 7200, p: 3000, pLabel: "3.000p", sys: "both", kind: "note" },
         { id: "n-40l", name: "Vierzig Pfund", alias: "Zimmer", color: "Handgeschöpftes Weiß", swatch: "#f8fafc", lsdCompact: "£40", sLabel: "800s", d: 9600, p: 4000, pLabel: "4.000p", sys: "both", kind: "note" },
         { id: "n-50l", name: "Fünfzig Pfund", alias: "Bullsei", color: "Rot", swatch: "#dc2626", lsdCompact: "£50", sLabel: "1.000s", d: 12000, p: 5000, pLabel: "5.000p", sys: "both", kind: "note" },
@@ -1444,15 +1470,15 @@
         { id: "n-70l", name: "Siebzig Pfund", alias: "Zenturie", color: "Handgeschöpftes Weiß", swatch: "#f8fafc", lsdCompact: "£70", sLabel: "1.400s", d: 16800, p: 7000, pLabel: "7.000p", sys: "both", kind: "note" },
         { id: "n-80l", name: "Achtzig Pfund", alias: "Manipel", color: "Handgeschöpftes Weiß", swatch: "#f8fafc", lsdCompact: "£80", sLabel: "1.600s", d: 19200, p: 8000, pLabel: "8.000p", sys: "both", kind: "note" },
         { id: "n-90l", name: "Neunzig Pfund", alias: "Kohorte", color: "Handgeschöpftes Weiß", swatch: "#f8fafc", lsdCompact: "£90", sLabel: "1.800s", d: 21600, p: 9000, pLabel: "9.000p", sys: "both", kind: "note" },
-        { id: "n-100l", name: "Einhundert Pfund", alias: "Legion", color: "Handgeschöpftes Weiß", swatch: "#f8fafc", lsdCompact: "£100", sLabel: "2.000s", d: 24000, p: 10000, pLabel: "10.000p", sys: "both", kind: "note" },
-        { id: "n-200l", name: "Zweihundert Pfund", alias: "Kompanie", color: "Handgeschöpftes Weiß", swatch: "#f8fafc", lsdCompact: "£200", sLabel: "4.000s", d: 48000, p: 20000, pLabel: "20.000p", sys: "both", kind: "note" },
+        { id: "n-100l", name: "Einhundert Pfund", alias: "Millegion / Tonne / It Bak Maenz", color: "Handgeschöpftes Weiß", swatch: "#f8fafc", lsdCompact: "£100", sLabel: "2.000s", d: 24000, p: 10000, pLabel: "10.000p", sys: "both", kind: "note" },
+        { id: "n-200l", name: "Zweihundert Pfund", alias: "Kompanie / Cleveländier", color: "Handgeschöpftes Weiß", swatch: "#f8fafc", lsdCompact: "£200", sLabel: "4.000s", d: 48000, p: 20000, pLabel: "20.000p", sys: "both", kind: "note" },
         { id: "n-300l", name: "Dreihundert Pfund", alias: "Bataillon", color: "Handgeschöpftes Weiß", swatch: "#f8fafc", lsdCompact: "£300", sLabel: "6.000s", d: 72000, p: 30000, pLabel: "30.000p", sys: "both", kind: "note" },
         { id: "n-400l", name: "Vierhundert Pfund", alias: "Regiment", color: "Handgeschöpftes Weiß", swatch: "#f8fafc", lsdCompact: "£400", sLabel: "8.000s", d: 96000, p: 40000, pLabel: "40.000p", sys: "both", kind: "note" },
-        { id: "n-500l", name: "Fünfhundert Pfund", alias: "Brigade", color: "Handgeschöpftes Weiß", swatch: "#f8fafc", lsdCompact: "£500", sLabel: "10.000s", d: 120000, p: 50000, pLabel: "50.000p", sys: "both", kind: "note" },
-        { id: "n-1000l", name: "Eintausend Pfund", alias: "Division", color: "Handgeschöpftes Weiß", swatch: "#f8fafc", lsdCompact: "£1.000", sLabel: "20.000s", d: 240000, p: 100000, pLabel: "100.000p", sys: "both", kind: "note" },
+        { id: "n-500l", name: "Fünfhundert Pfund", alias: "Brigade / Nicker / Viktorianer", color: "Handgeschöpftes Weiß", swatch: "#f8fafc", lsdCompact: "£500", sLabel: "10.000s", d: 120000, p: 50000, pLabel: "50.000p", sys: "both", kind: "note" },
+        { id: "n-1000l", name: "Eintausend Pfund", alias: "Division / Gigant", color: "Handgeschöpftes Weiß", swatch: "#f8fafc", lsdCompact: "£1.000", sLabel: "20.000s", d: 240000, p: 100000, pLabel: "100.000p", sys: "both", kind: "note" },
         { id: "n-5000l", name: "Fünftausend Pfund", alias: "Korps", color: "Handgeschöpftes Weiß", swatch: "#f8fafc", lsdCompact: "£5.000", sLabel: "100.000s", d: 1200000, p: 500000, pLabel: "500.000p", sys: "both", kind: "note" },
         { id: "n-10000l", name: "Zehntausend Pfund", alias: "Feldarmee", color: "Handgeschöpftes Weiß", swatch: "#f8fafc", lsdCompact: "£10.000", sLabel: "200.000s", d: 2400000, p: 1000000, pLabel: "1.000.000p", sys: "both", kind: "note" },
-        { id: "n-100000l", name: "Einhunderttausend Pfund", alias: "Grande Armée", color: "Handgeschöpftes Weiß", swatch: "#f8fafc", lsdCompact: "£100.000", sLabel: "2.000.000s", d: 24000000, p: 10000000, pLabel: "10.000.000p", sys: "both", kind: "note" }
+        { id: "n-100000l", name: "Einhunderttausend Pfund", alias: "Grande Armée / Titan", color: "Handgeschöpftes Weiß", swatch: "#f8fafc", lsdCompact: "£100.000", sLabel: "2.000.000s", d: 24000000, p: 10000000, pLabel: "10.000.000p", sys: "both", kind: "note" }
       ];
 
       const ABSTRACT_UNITS = [
@@ -1496,15 +1522,31 @@
       function euroPerDenar() { return activeRate.euroAmount / activeRate.denareRate; }
       function denarPerEuro() { return activeRate.denareRate / activeRate.euroAmount; }
 
-      // Automatische Zuordnung je Kleinstnominal: unter 10 Eurocent -> historisch/obsolet (1.3), sonst regulär im Umlauf (1.1)
-      function getCircSubFarthings() {
-        const epd = euroPerDenar();
-        return SUB_FARTHINGS.filter(c => c.d * epd >= 0.10 - 1e-9);
+      // Universelle Regelung: Alle Münzen mit einem Gegenwert unter 1 Eurocent (0,01 €) werden automatisch in Abschnitt 1.3 (historisch/obsolet) geführt
+      const HIST_THRESHOLD_EUR = 0.01;
+
+      function isCoinBelowOneCent(coin) {
+        return coin.d * euroPerDenar() < HIST_THRESHOLD_EUR - 1e-9;
       }
 
-      function getHistSubFarthings() {
-        const epd = euroPerDenar();
-        return SUB_FARTHINGS.filter(c => c.d * epd < 0.10 - 1e-9);
+      function getMovedHistoricalCoins() {
+        const sources = [
+          ...BASE_CIRC_COINS,
+          ...SILVER_CIRC_COINS,
+          ...DECIMAL_COINS,
+          ...GOLD_CIRC_COINS,
+          ...GOLD_TRADE_COINS
+        ];
+        return sources
+          .filter(isCoinBelowOneCent)
+          .map(c => ({ ...c, hist: true, movedReason: "< 0,01 €" }));
+      }
+
+      function getAllCoinsBelowOneCent() {
+        return [
+          ...HISTORICAL_RUNOUT_COINS.filter(isCoinBelowOneCent),
+          ...getMovedHistoricalCoins()
+        ].sort((a, b) => a.d - b.d);
       }
 
       function parseGermanNumber(str) {
@@ -1543,7 +1585,7 @@
         if (parts.length < 3 || parts.length > 4) {
           return {
             ok: false,
-            error: "Bitte das Format Pfund/Schilling/Pfennig verwenden (z. B. 1/0/0, 0/0/1 oder vierstellig inkl. Farthings 0/0/0/1)."
+            error: "Bitte das Format Pfund/Schilling/Pfennig verwenden (z. B. 1/0/0, 0/0/1 oder vierstellig inkl. Vierlinge 0/0/0/1)."
           };
         }
         const L = parseGermanNumber(parts[0]);
@@ -1568,10 +1610,16 @@
         let maxDec = 2;
         if (abs > 0 && abs < 1) {
           const c = Math.round(abs * 100);
-          if (Math.abs(abs * 100 - c) > 1e-5) maxDec = abs < 0.01 ? 6 : 4;
+          if (Math.abs(abs * 100 - c) > 1e-5) maxDec = abs < 0.001 ? 6 : 4;
         }
         const clean = Math.abs(val) < 1e-10 ? 0 : val;
         return clean.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: maxDec }) + " €";
+      }
+
+      function gcdInt(a, b) {
+        let x = Math.abs(a), y = Math.abs(b);
+        while (y) { const t = x % y; x = y; y = t; }
+        return x || 1;
       }
 
       function formatPenceFraction(penceVal) {
@@ -1589,7 +1637,13 @@
           if (whole === 0) return sym;
           return sym.includes("/") ? `${whole} ${sym}` : `${whole}${sym}`;
         }
-        return formatNumDE(clean, 0, 3);
+        const parts192 = Math.round(frac * 192);
+        if (Math.abs(frac - parts192 / 192) < 1e-4 && parts192 > 0 && parts192 < 192) {
+          const g = gcdInt(parts192, 192);
+          const sym = `${parts192 / g}/${192 / g}`;
+          return whole === 0 ? sym : `${whole} ${sym}`;
+        }
+        return formatNumDE(clean, 0, 4);
       }
 
       function splitDenare(totalDenare) {
@@ -1618,7 +1672,7 @@
       function formatLsdSlash(totalDenare) {
         if (!isFinite(totalDenare) || totalDenare < 0) return "0/0/0";
         const { L, s, d } = splitDenare(totalDenare);
-        const dClean = Math.abs(d - Math.round(d)) < 1e-7 ? Math.round(d) : formatNumDE(d, 0, 4);
+        const dClean = Math.abs(d - Math.round(d)) < 1e-7 ? Math.round(d) : formatNumDE(d, 0, 6);
         return `${L}/${s}/${dClean}`;
       }
 
@@ -1629,23 +1683,23 @@
       const PHASE_META = {
         std_doc: {
           label: "Genanntes Mischsystem (Regulär vs. Dezimal)",
-          desc: "Trennt strikt zwischen den regulären £sd-Umlaufmünzen (1.1 & 1.2: ¼d bis 2s 6d) und den integrierten Dezimalmünzen (1.4: 0,5p bis 50p)."
+          desc: "Trennt strikt zwischen den regulären £sd-Umlaufmünzen (1.1 & 1.2: ⅛d bis 5s) und den integrierten Dezimalmünzen (1.4: 0,1p bis 50p)."
         },
         trad_full: {
           label: "Traditionelles £sd-System (inkl. Auslaufmünzen)",
-          desc: "Bezieht neben den regulären Umlaufmünzen auch alle historischen Auslauf- und Ergänzungsprägungen aus Abschnitt 1.3 (1/16d, ⅛d, ¾d, 1½d, 2d, 4d, 10d, 4s, 5s) ein."
+          desc: "Bezieht neben den regulären Umlaufmünzen auch alle historischen Auslauf- und Ergänzungsprägungen aus Abschnitt 1.3 (1/192d bis 1/16d, ¾d, 1½d, 2d, 4d, 10d, 1s ½d, 2s 1d, 4s) ein."
         },
         semi_1: {
           label: "Halbdezimal I – Frühe Übergangsphase",
-          desc: "Britisches Vorbild (1968/69): 5p/1s, 10p/2s und 50p/10s zirkulieren parallel; 2s 6d (Dollar) ist bereits eingezogen; 0,5p, 1p, 2p und 20p sind noch nicht ausgegeben."
+          desc: "Britisches Vorbild (1968/69): 5p/1s, 10p/2s und 50p/10s zirkulieren parallel; 2s 6d (Dollar) ist bereits eingezogen; 0,1p, 0,2p, 0,5p, 1p, 2p, 3p, 12,5p, 20p und 25p sind noch nicht ausgegeben."
         },
         semi_2: {
           label: "Halbdezimal II – Gemischte Umstellungsphase",
-          desc: "Britisches Vorbild (ab Decimal Day 1971): 1d, 3d, ½d, ¼d und 2s 6d sind eingezogen; ½p, 1p und 2p sind im Kurs; 6d zirkuliert als 2½p neben 5p/1s, 10p/2s und 50p/10s."
+          desc: "Britisches Vorbild (ab Decimal Day 1971): 1d, 3d, ½d, ¼d und 2s 6d sind eingezogen; 0,5p (Fünf Mill), 1p und 2p sind im Kurs; 6d zirkuliert als 2½p neben 5p/1s, 10p/2s und 50p/10s."
         },
         dec_only: {
           label: "Vollständiges Dezimalsystem",
-          desc: "Reine Neupfennig-Zirkulation (0,5p, 1p, 2p, 5p, 10p, 20p, 50p) ohne alte £sd-Scheide- oder Silbermünzen."
+          desc: "Reine Neupfennig-Zirkulation (0,1p, 0,2p, 0,5p, 1p, 2p, 3p, 5p, 10p, 12,5p, 20p, 25p, 50p) ohne alte £sd-Scheide- oder Silbermünzen."
         }
       };
 
@@ -1667,7 +1721,7 @@
         return allNotes.filter(n => n.d >= 4800);
       }
 
-      function addStratumPreciousAndNotes(pool, totalDenare, stratum, isPureDecimal, isSemi) {
+      function addStratumPreciousAndNotes(pool, totalDenare, stratum, isPureDecimal, isSemi, includeObsoleteCoins = false) {
         const thresholdLower = (isPureDecimal || isSemi) ? 240 : 120; // £1 bei 50p-Münze, sonst 10s-Note
         const notes = getNotesForStratum(totalDenare, stratum, thresholdLower);
 
@@ -1688,11 +1742,9 @@
 
         if (stratum === "middle" || stratum === "upper") {
           for (const g of GOLD_CIRC_COINS) {
-            if (isPureDecimal && (g.d === 60 || g.d === 120)) continue; // 5s (25p) und 10s nicht als Dezimal-Goldprägung, £1-£5 (100p-500p) glatt
-            if (isSemi && g.d === 120) {
-              // 10s Halbe Souveränität wird bereits mit 50p/10s abgedeckt bzw. als Gold-Alternative angeboten
-              continue;
-            }
+            if (!includeObsoleteCoins && isCoinBelowOneCent(g)) continue;
+            if (isPureDecimal && (g.d === 60 || g.d === 120)) continue; // 5s (25p) und 10s nicht als Dezimal-Goldprägung
+            if (isSemi && g.d === 120) continue; // 10s Halbe Souveränität bereits über 50p/10s abgedeckt
             pool.push({
               id: "gold-" + g.id,
               name: g.name,
@@ -1709,6 +1761,7 @@
 
         if (stratum === "upper") {
           for (const t of GOLD_TRADE_COINS) {
+            if (!includeObsoleteCoins && isCoinBelowOneCent(t)) continue;
             pool.push({
               id: "trade-" + t.id,
               name: t.name,
@@ -1726,116 +1779,136 @@
 
       function buildPoolForMode(mode, totalDenare, stratum) {
         const pool = [];
-        const circSub = getCircSubFarthings();
 
         if (mode === "lsd_std") {
-          for (const c of circSub) pool.push({ ...c, valueLabel: c.lsdCompact, priority: 2 });
-          for (const c of BASE_CIRC_COINS) pool.push({ ...c, valueLabel: c.lsdCompact, priority: 2 });
-          for (const c of SILVER_CIRC_COINS) pool.push({ ...c, valueLabel: c.lsdCompact, priority: 2 });
-          addStratumPreciousAndNotes(pool, totalDenare, stratum, false, false);
+          for (const c of BASE_CIRC_COINS) {
+            if (!isCoinBelowOneCent(c)) pool.push({ ...c, valueLabel: c.lsdCompact, priority: 2 });
+          }
+          for (const c of SILVER_CIRC_COINS) {
+            if (!isCoinBelowOneCent(c)) pool.push({ ...c, valueLabel: c.lsdCompact, priority: 2 });
+          }
+          addStratumPreciousAndNotes(pool, totalDenare, stratum, false, false, false);
         } else if (mode === "lsd_trad") {
-          for (const c of SUB_FARTHINGS) pool.push({ ...c, valueLabel: c.lsdCompact, priority: 2 });
           for (const c of BASE_CIRC_COINS) pool.push({ ...c, valueLabel: c.lsdCompact, priority: 2 });
           for (const c of SILVER_CIRC_COINS) pool.push({ ...c, valueLabel: c.lsdCompact, priority: 2 });
           for (const c of HISTORICAL_RUNOUT_COINS) pool.push({ ...c, valueLabel: c.lsdCompact, priority: 3 });
-          addStratumPreciousAndNotes(pool, totalDenare, stratum, false, false);
+          addStratumPreciousAndNotes(pool, totalDenare, stratum, false, false, true);
         } else if (mode === "dec_pure") {
-          for (const c of DECIMAL_COINS) pool.push({ ...c, valueLabel: c.pLabel, priority: 2 });
-          addStratumPreciousAndNotes(pool, totalDenare, stratum, true, false);
+          for (const c of DECIMAL_COINS) {
+            if (!isCoinBelowOneCent(c)) pool.push({ ...c, valueLabel: c.pLabel, priority: 2 });
+          }
+          addStratumPreciousAndNotes(pool, totalDenare, stratum, true, false, false);
         } else if (mode === "semi_1") {
-          for (const c of circSub) pool.push({ ...c, valueLabel: c.lsdCompact, priority: 2 });
-          for (const c of BASE_CIRC_COINS) pool.push({ ...c, valueLabel: c.lsdCompact, priority: 2 });
-          pool.push({ ...SILVER_CIRC_COINS[0], valueLabel: "6d (2½p)", priority: 2 }); // Sechser 6d
-          // Konflikt-Nominale gemeinsam in einer Zeile ausgeben:
-          pool.push({
-            id: "dual-5p-1s",
-            name: "Fünf Neupfennig / Schilling",
-            alias: "5p / 1s (Parallelumlauf)",
-            valueLabel: "5p / 1s",
-            d: 12,
-            p: 5,
-            kind: "coin",
-            matClass: "mat-cupronickel",
-            priority: 2
-          });
-          pool.push({
-            id: "dual-10p-2s",
-            name: "Zehn Neupfennig / Florin",
-            alias: "10p / 2s (Parallelumlauf)",
-            valueLabel: "10p / 2s",
-            d: 24,
-            p: 10,
-            kind: "coin",
-            matClass: "mat-cupronickel",
-            priority: 2
-          });
-          // 2s 6d (Dollar) ist eingezogen!
-          pool.push({
-            id: "dual-50p-10s",
-            name: stratum === "lower"
-              ? "Fünfzig Neupfennig / Zehn Schilling"
-              : "Fünfzig Neupfennig / Zehn Schilling / Halbe Souveränität",
-            alias: stratum === "lower"
-              ? "50p-Münze oder 10s-Ulan-Blüte (Parallelumlauf)"
-              : "50p / 10s-Note / Halbe Souveränität (Parallelumlauf)",
-            valueLabel: "50p / 10s",
-            d: 120,
-            p: 50,
-            kind: "coin",
-            matClass: "mat-cupronickel",
-            priority: 2
-          });
-          addStratumPreciousAndNotes(pool, totalDenare, stratum, false, true);
+          for (const c of BASE_CIRC_COINS) {
+            if (!isCoinBelowOneCent(c)) pool.push({ ...c, valueLabel: c.lsdCompact, priority: 2 });
+          }
+          if (!isCoinBelowOneCent(SILVER_CIRC_COINS[0])) {
+            pool.push({ ...SILVER_CIRC_COINS[0], valueLabel: "6d (2½p)", priority: 2 });
+          }
+          if (!isCoinBelowOneCent({ d: 12 })) {
+            pool.push({
+              id: "dual-5p-1s",
+              name: "Nickel / Schilling",
+              alias: "5p / 1s (Parallelumlauf)",
+              valueLabel: "5p / 1s",
+              d: 12,
+              p: 5,
+              kind: "coin",
+              matClass: "mat-silver",
+              priority: 2
+            });
+          }
+          if (!isCoinBelowOneCent({ d: 24 })) {
+            pool.push({
+              id: "dual-10p-2s",
+              name: "Dime / Florin",
+              alias: "10p / 2s (Parallelumlauf)",
+              valueLabel: "10p / 2s",
+              d: 24,
+              p: 10,
+              kind: "coin",
+              matClass: "mat-silver",
+              priority: 2
+            });
+          }
+          if (!isCoinBelowOneCent({ d: 120 })) {
+            pool.push({
+              id: "dual-50p-10s",
+              name: stratum === "lower"
+                ? "Halber Buck / Zehn Schilling"
+                : "Halber Buck / Zehn Schilling / Halbe Souveränität",
+              alias: stratum === "lower"
+                ? "50p-Münze oder 10s-Note (Parallelumlauf)"
+                : "50p / 10s-Note / Halbe Souveränität (Parallelumlauf)",
+              valueLabel: "50p / 10s",
+              d: 120,
+              p: 50,
+              kind: "coin",
+              matClass: "mat-cupronickel",
+              priority: 2
+            });
+          }
+          addStratumPreciousAndNotes(pool, totalDenare, stratum, false, true, false);
         } else if (mode === "semi_2") {
-          // 1d, 3d, ½d, ¼d, 2s 6d eingezogen; ½p, 1p, 2p in Umlauf; 6d als 2½p
-          for (const c of DECIMAL_COINS.slice(0, 3)) pool.push({ ...c, valueLabel: c.pLabel, priority: 2 }); // 0,5p, 1p, 2p
-          pool.push({
-            id: "semi2-6d",
-            name: "Sechser (2½p-Äquivalent)",
-            alias: "6d / 2½p (Restumlauf neben 2p & 5p)",
-            valueLabel: "2½p / 6d",
-            d: 6,
-            p: 2.5,
-            kind: "coin",
-            matClass: "mat-silver",
-            priority: 2
-          });
-          pool.push({
-            id: "dual-5p-1s",
-            name: "Fünf Neupfennig / Schilling",
-            alias: "5p / 1s (Parallelumlauf)",
-            valueLabel: "5p / 1s",
-            d: 12,
-            p: 5,
-            kind: "coin",
-            matClass: "mat-cupronickel",
-            priority: 2
-          });
-          pool.push({
-            id: "dual-10p-2s",
-            name: "Zehn Neupfennig / Florin",
-            alias: "10p / 2s (Parallelumlauf)",
-            valueLabel: "10p / 2s",
-            d: 24,
-            p: 10,
-            kind: "coin",
-            matClass: "mat-cupronickel",
-            priority: 2
-          });
-          pool.push({
-            id: "dual-50p-10s",
-            name: stratum === "lower"
-              ? "Fünfzig Neupfennig / Zehn Schilling"
-              : "Fünfzig Neupfennig / Zehn Schilling / Halbe Souveränität",
-            alias: "50p / 10s (Parallelumlauf)",
-            valueLabel: "50p / 10s",
-            d: 120,
-            p: 50,
-            kind: "coin",
-            matClass: "mat-cupronickel",
-            priority: 2
-          });
-          addStratumPreciousAndNotes(pool, totalDenare, stratum, false, true);
+          // 1d, 3d, ½d, ¼d, 2s 6d eingezogen; 0,5p, 1p, 2p in Umlauf; 6d als 2½p
+          for (const c of DECIMAL_COINS.filter(x => x.p === 0.5 || x.p === 1 || x.p === 2)) {
+            if (!isCoinBelowOneCent(c)) pool.push({ ...c, valueLabel: c.pLabel, priority: 2 });
+          }
+          if (!isCoinBelowOneCent(SILVER_CIRC_COINS[0])) {
+            pool.push({
+              id: "semi2-6d",
+              name: "Sechser (2½p-Äquivalent)",
+              alias: "6d / 2½p (Restumlauf neben 2p & 5p)",
+              valueLabel: "2½p / 6d",
+              d: 6,
+              p: 2.5,
+              kind: "coin",
+              matClass: "mat-billon",
+              priority: 2
+            });
+          }
+          if (!isCoinBelowOneCent({ d: 12 })) {
+            pool.push({
+              id: "dual-5p-1s",
+              name: "Nickel / Schilling",
+              alias: "5p / 1s (Parallelumlauf)",
+              valueLabel: "5p / 1s",
+              d: 12,
+              p: 5,
+              kind: "coin",
+              matClass: "mat-silver",
+              priority: 2
+            });
+          }
+          if (!isCoinBelowOneCent({ d: 24 })) {
+            pool.push({
+              id: "dual-10p-2s",
+              name: "Dime / Florin",
+              alias: "10p / 2s (Parallelumlauf)",
+              valueLabel: "10p / 2s",
+              d: 24,
+              p: 10,
+              kind: "coin",
+              matClass: "mat-silver",
+              priority: 2
+            });
+          }
+          if (!isCoinBelowOneCent({ d: 120 })) {
+            pool.push({
+              id: "dual-50p-10s",
+              name: stratum === "lower"
+                ? "Halber Buck / Zehn Schilling"
+                : "Halber Buck / Zehn Schilling / Halbe Souveränität",
+              alias: "50p / 10s (Parallelumlauf)",
+              valueLabel: "50p / 10s",
+              d: 120,
+              p: 50,
+              kind: "coin",
+              matClass: "mat-cupronickel",
+              priority: 2
+            });
+          }
+          addStratumPreciousAndNotes(pool, totalDenare, stratum, false, true, false);
         }
 
         pool.sort((a, b) => b.d - a.d || a.priority - b.priority);
@@ -1845,7 +1918,7 @@
       // Solver mit mathematischem Runden (,4 ab, ,5 / ,6 auf) auf das nächste zahlbare Nominal-Vielfache
       function solveOptimalRounded(exactValue, pool, scaleFactor, maxDpUnits) {
         if (exactValue <= 1e-9 || pool.length === 0) {
-          return { pieces: [], paidValue: 0, diffValue: -exactValue };
+          return { pieces: [], paidDenare: 0, diffDenare: -exactValue };
         }
 
         const items = pool.map(it => ({
@@ -1956,12 +2029,18 @@
 
       function computePieces(mode, totalDenare, stratum) {
         const pool = buildPoolForMode(mode, totalDenare, stratum);
-        // Für semi_2: Ticks in 1/5d (= 0,2d), da 1,2d=6, 2,4d=12, 4,8d=24, 6d=30, 12d=60
-        // Für dec_pure: Ticks in 1/5d (= 0,2d), da 0,5p=1,2d=6, 1p=12, 2p=24, 5p=60, 10p=120, 20p=240, 50p=600, £1=1200
-        // Für lsd_std / lsd_trad / semi_1: Ticks in 1/16d (= 0,0625d)
-        const scale = (mode === "semi_2" || mode === "dec_pure") ? 5 : 16;
-        // Max DP-Bereich: in Oberschicht bis 2520d (Wilhelmsd'or), sonst 1200d (£5)
-        const maxDenareDp = stratum === "upper" ? 2520 : 1200;
+        // semi_2 & dec_pure: 1/25d (= 0,04d -> 0,1p = 6, 0,2p = 12, 0,5p = 30, 1p = 60, ...)
+        // lsd_trad: 1/192d (erfasst exakt Uncia 1/192d bis As 1/16d sowie Quinarius aureus 12,5d)
+        // lsd_std & semi_1: 1/16d (Dupondius 1/8d = 2 Einheiten, Vierling 1/4d = 4, ...)
+        let scale = 16;
+        let maxDenareDp = stratum === "upper" ? 2520 : 1200;
+        if (mode === "semi_2" || mode === "dec_pure") {
+          scale = 25;
+          maxDenareDp = stratum === "upper" ? 1200 : 1200;
+        } else if (mode === "lsd_trad") {
+          scale = 192;
+          maxDenareDp = 240; // £1 im exakten DP-Fenster (~46k Zustände, darüber schnelles Greedy-Peeling)
+        }
         return solveOptimalRounded(totalDenare, pool, scale, maxDenareDp * scale);
       }
 
@@ -1982,7 +2061,7 @@
         const totalCount = res.pieces.reduce((a, x) => a + x.count, 0);
         if (isDecimalDisplay) {
           const paidP = res.paidDenare / 2.4;
-          sumEl.textContent = `${totalCount} ${totalCount === 1 ? "Stück" : "Stücke"} · Gezahlt: ${formatNumDE(paidP, 0, 2)}p (£${formatNumDE(paidP / 100, 2, 2)})`;
+          sumEl.textContent = `${totalCount} ${totalCount === 1 ? "Stück" : "Stücke"} · Gezahlt: ${formatNumDE(paidP, 0, 2)}p (£${formatNumDE(paidP / 100, 2, 3)})`;
         } else {
           sumEl.textContent = `${totalCount} ${totalCount === 1 ? "Stück" : "Stücke"} · Gezahlt: ${formatLsdPretty(res.paidDenare)}`;
         }
@@ -2036,10 +2115,13 @@
           : (activeStratum === "middle"
             ? "Mittelschicht: Abschnitt 1 + 2.1 Gold-Umlauf, Banknoten ab £10 (2 × £5)"
             : "Oberschicht: Abschnitt 1 + 2.1 + 2.2 Gold-Handel, Banknoten ab £21 (2 × £10 10s)");
-        const histSub = getHistSubFarthings();
-        const subText = histSub.length === 0
-          ? "Alle Kleinstnominale ≥ 0,10 € → regulär in 1.1 (Umlauf)"
-          : `Kleinstnominale < 0,10 € (${histSub.map(c => c.name).join(" & ")}) → 1.3 (historisch)`;
+        const movedCoins = getMovedHistoricalCoins();
+        const allUnderOneCent = getAllCoinsBelowOneCent();
+        const subText = movedCoins.length === 0
+          ? (allUnderOneCent.length === 0
+            ? "Alle Münzen ≥ 0,01 €"
+            : `Alle Umlauf-/Dezimalmünzen ≥ 0,01 € · < 0,01 € in 1.3: ${allUnderOneCent.map(c => c.name).join(", ")}`)
+          : `Unter 0,01 € in 1.3 verschoben: ${movedCoins.map(c => c.name).join(", ")}`;
         ruleStrip.innerHTML = `<span><strong>Aktive Regel:</strong> ${stratumText}</span><span class="mono">${subText}</span>`;
 
         if (activePhase === "std_doc" || activePhase === "trad_full") {
@@ -2077,7 +2159,7 @@
           rightPanel.classList.add("hidden");
           leftPanel.className = "box-dec";
           leftBadge.className = "sys-label sys-label-dec";
-          leftBadge.textContent = "Zahlung im vollständigen Dezimalsystem (0,5p–50p & Banknoten)";
+          leftBadge.textContent = "Zahlung im vollständigen Dezimalsystem (0,1p–50p & Banknoten)";
           const resDec = computePieces("dec_pure", totalDenare, activeStratum);
           renderSinglePiecePanel(
             resDec,
@@ -2094,8 +2176,8 @@
           leftPanel.className = "box-lsd";
           leftBadge.className = "sys-label sys-label-lsd";
           leftBadge.textContent = activePhase === "semi_1"
-            ? "Zahlung in Halbdezimal I (¼d–6d, 5p/1s, 10p/2s, 50p/10s; ohne 2s 6d)"
-            : "Zahlung in Halbdezimal II (½p, 1p, 2p, 6d/2½p, 5p/1s, 10p/2s, 50p/10s; ohne 1d & 3d)";
+            ? "Zahlung in Halbdezimal I (⅛d–6d, 5p/1s, 10p/2s, 50p/10s; ohne 2s 6d)"
+            : "Zahlung in Halbdezimal II (0,5p, 1p, 2p, 6d/2½p, 5p/1s, 10p/2s, 50p/10s; ohne 1d & 3d)";
           const resSemi = computePieces(activePhase, totalDenare, activeStratum);
           renderSinglePiecePanel(
             resSemi,
@@ -2152,13 +2234,17 @@
         document.getElementById("kpi-newp").textContent = formatEuro(2.4 * epd);
         document.getElementById("kpi-mark").textContent = formatEuro(160 * epd);
 
-        const histSub = getHistSubFarthings();
-        const ruleEl = document.getElementById("halbfarthing-rule-badge");
-        if (histSub.length > 0) {
-          const listTxt = histSub.map(c => `${c.name} (${formatEuro(c.d * epd)})`).join(", ");
-          ruleEl.innerHTML = `<span class="dot" style="background:var(--lsd-accent);"></span> Unter 0,10 € → Historisch (1.3): <strong>${escapeHtml(listTxt)}</strong>`;
+        const movedCoins = getMovedHistoricalCoins();
+        const allBelowCent = getAllCoinsBelowOneCent();
+        const ruleEl = document.getElementById("halffarthing-rule-badge");
+        if (movedCoins.length > 0) {
+          const listTxt = movedCoins.map(c => `${c.name} (${formatEuro(c.d * epd)})`).join(", ");
+          ruleEl.innerHTML = `<span class="dot" style="background:var(--lsd-accent);"></span> Unter 0,01 € → in 1.3 verschoben: <strong>${escapeHtml(listTxt)}</strong>`;
+        } else if (allBelowCent.length > 0) {
+          const listTxt = allBelowCent.map(c => `${c.name} (${formatEuro(c.d * epd)})`).join(", ");
+          ruleEl.innerHTML = `<span class="dot"></span> Alle Umlauf-/Dezimalmünzen ≥ 0,01 € · Unter 0,01 € (1.3): <strong>${escapeHtml(listTxt)}</strong>`;
         } else {
-          ruleEl.innerHTML = `<span class="dot"></span> Alle Kleinstnominale ≥ 0,10 € → regulär in <strong>1.1 (Umlauf)</strong>`;
+          ruleEl.innerHTML = `<span class="dot"></span> Alle Münzen ≥ 0,01 € (keine unter 1 Eurocent)`;
         }
 
         const eText = formatEuro(activeRate.euroAmount);
@@ -2403,7 +2489,7 @@
         document.getElementById("pure-lsd-pretty").textContent = formatLsdPretty(totalDenare);
         document.getElementById("pure-shillings-out").textContent = formatNumDE(totalDenare / 12, 0, 4) + "s";
         document.getElementById("pure-denare-out").textContent = formatNumDE(totalDenare, 0, 4) + "d";
-        document.getElementById("pure-farthing-out").textContent = formatNumDE(totalDenare * 4, 0, 2) + " Farthings";
+        document.getElementById("pure-farthing-out").textContent = formatNumDE(totalDenare * 4, 0, 2) + " Vierlinge";
 
         document.getElementById("pure-dec-exact").textContent = `£${formatNumDE(decPounds, 2, 4)} · ${formatNumDE(newP, 0, 4)}p`;
         document.getElementById("pure-dec-round2").textContent = `£${formatNumDE(round2p / 100, 2, 2)} (${round2p}p)`;
@@ -2504,14 +2590,14 @@
 
       function buildTrays() {
         const lsdPalette = [
-          ...SUB_FARTHINGS,
+          ...HISTORICAL_RUNOUT_COINS.slice(0, 6),
           ...BASE_CIRC_COINS,
           ...SILVER_CIRC_COINS,
-          ...HISTORICAL_RUNOUT_COINS,
+          ...HISTORICAL_RUNOUT_COINS.slice(6),
           ...GOLD_CIRC_COINS,
           ...GOLD_TRADE_COINS,
           ...NOTES_STANDARD,
-          ...NOTES_LARGE.slice(0, 7)
+          ...NOTES_LARGE
         ];
         document.getElementById("tray-lsd-palette").innerHTML = lsdPalette.map(item => `
           <button type="button" class="tray-chip" data-tray-add="lsd" data-id="${escapeAttr(item.name)}" data-d="${item.d}" data-label="${escapeAttr(item.lsdCompact)}">
@@ -2530,7 +2616,7 @@
         const decPalette = [
           ...DECIMAL_COINS,
           ...NOTES_STANDARD.filter(x => x.d >= 240),
-          ...NOTES_LARGE.slice(0, 7)
+          ...NOTES_LARGE
         ];
         document.getElementById("tray-dec-palette").innerHTML = decPalette.map(item => `
           <button type="button" class="tray-chip" data-tray-add="dec" data-id="${escapeAttr(item.name)}" data-d="${item.d}" data-label="${escapeAttr(item.pLabel)}">
@@ -2617,7 +2703,8 @@
         if (row.sys === "lsd") badges.push(`<span class="badge badge-lsd">£sd</span>`);
         else if (row.sys === "dec") badges.push(`<span class="badge badge-dec">Dezimal</span>`);
         else if (row.sys === "both") badges.push(`<span class="badge badge-lsd">£sd</span> <span class="badge badge-dec">Dezimal</span>`);
-        if (row.hist) badges.push(`<span class="badge badge-hist">Historisch / Auslauf</span>`);
+        if (row.movedReason) badges.push(`<span class="badge badge-hist">Historisch (${escapeHtml(row.movedReason)})</span>`);
+        else if (row.hist) badges.push(`<span class="badge badge-hist">Historisch / Auslauf</span>`);
         return badges.join(" ");
       }
 
@@ -2728,8 +2815,11 @@
 
       function renderAllReferenceTables() {
         const epd = euroPerDenar();
-        const circSub = getCircSubFarthings();
-        const histSub = getHistSubFarthings();
+        const movedHist = getMovedHistoricalCoins();
+        const movedIds = new Set(movedHist.map(c => c.id));
+        const allBelowCent = getAllCoinsBelowOneCent();
+        const belowCentNames = allBelowCent.map(c => `${c.name} (${formatEuro(c.d * epd)})`).join(", ");
+
         const wrap = document.getElementById("reference-document");
         let html = "";
 
@@ -2768,30 +2858,34 @@
           `;
         }
 
-        // 1. Scheide-, Silber-, Auslauf- und Dezimalmünzen
-        const sec1_1Rows = [...circSub, ...BASE_CIRC_COINS];
-        const histSubNames = histSub.map(c => `${c.name} (${formatEuro(c.d * epd)})`).join(" und ");
-        const sec1_1Prose = histSub.length > 0
-          ? `Reguläre Unedelmetall-Umlaufmünzen des täglichen Verkehrs. Kleinstnominale mit einem Wert unter 0,10 € (${histSubNames}) werden automatisch als obsolet in Abschnitt 1.3 geführt.`
-          : `Reguläre Unedelmetall-Umlaufmünzen des täglichen Verkehrs. Da alle Kleinstnominale mindestens 0,10 € erreichen, verbleiben auch Viertel- und Halbfarthing regulär im Umlauf.`;
+        // 1. Scheide-, Silber-, Auslauf- und Dezimalmünzen (mit dynamischer 0,01-€-Verschiebung für alle Münzen)
+        const sec1_1Rows = BASE_CIRC_COINS.filter(c => !movedIds.has(c.id));
+        const sec1_2Rows = SILVER_CIRC_COINS.filter(c => !movedIds.has(c.id));
+        const sec1_3Rows = [...HISTORICAL_RUNOUT_COINS, ...movedHist].sort((a, b) => a.d - b.d);
+        const sec1_4Rows = DECIMAL_COINS.filter(c => !movedIds.has(c.id));
+        const sec2_1Rows = GOLD_CIRC_COINS.filter(c => !movedIds.has(c.id));
+        const sec2_2Rows = GOLD_TRADE_COINS.filter(c => !movedIds.has(c.id));
+
+        const sec1_1Prose = movedHist.some(c => BASE_CIRC_COINS.some(b => b.id === c.id))
+          ? `Reguläre Unedelmetall-Umlaufmünzen des täglichen Verkehrs. Münzen unter 1 Eurocent (0,01 €) wurden automatisch als obsolet in Abschnitt 1.3 verschoben.`
+          : `Reguläre Unedelmetall-Umlaufmünzen des täglichen Verkehrs vom Dupondius (⅛d) bis zum Kreuzer (3d). Alle Münzen unter 1 Eurocent (0,01 €) werden automatisch als obsolet in Abschnitt 1.3 geführt.`;
         const sec1_1Html = renderCoinTable("doc-1-1", "1.1 Scheide-Umlaufmünzen des täglichen Zahlungsverkehrs", sec1_1Prose, sec1_1Rows, "Materialzusammensetzung & Form");
 
-        const sec1_2Prose = "Reguläre Silbermünzen des mittleren Zahlungsverkehrs vom Sechser (6d) bis zum Dollar (2s 6d). Feingehalt und metallurgische Güte steigen systematisch mit dem Nennwert an.";
-        const sec1_2Html = renderCoinTable("doc-1-2", "1.2 Silberne Kurant- und Teilkurant-Umlaufmünzen", sec1_2Prose, SILVER_CIRC_COINS, "Materialzusammensetzung");
+        const sec1_2Prose = "Reguläre Silbermünzen des mittleren Zahlungsverkehrs vom Sechser (6d) bis zur Krone (5s). Feingehalt und metallurgische Güte steigen systematisch mit dem Nennwert an.";
+        const sec1_2Html = renderCoinTable("doc-1-2", "1.2 Silberne Kurant- und Teilkurant-Umlaufmünzen", sec1_2Prose, sec1_2Rows, "Materialzusammensetzung");
 
-        const sec1_3Rows = [...histSub.map(c => ({ ...c, hist: true })), ...HISTORICAL_RUNOUT_COINS];
-        const sec1_3Prose = "Historische Zwischenstückelungen, regionale Ergänzungsprägungen (einschließlich des deutschen Groschens zu 10d im Verhältnis 24 Groschen = £1) sowie auslaufende Teilkurantmünzen des Restumlaufs."
-          + (histSub.length > 0 ? ` Beinhaltet aufgrund eines Gegenwerts unter 10 Eurocent aktuell zudem: ${histSubNames}.` : "");
+        const sec1_3Prose = "Historische Zwischenstückelungen, regionale Ergänzungsprägungen (einschließlich des deutschen Groschens zu 10d im Verhältnis 24 Groschen = £1) sowie alle Münzen, deren Gegenwert unter 1 Eurocent (0,01 €) fällt."
+          + (allBelowCent.length > 0 ? ` Beim aktiven Kurs liegen unter 0,01 €: ${belowCentNames}.` : " Beim aktiven Kurs liegt derzeit keine Münze unter 0,01 €.");
         const sec1_3Html = renderCoinTable("doc-1-3", "1.3 Historische Auslauf- und Ergänzungsprägungen (Restumlauf)", sec1_3Prose, sec1_3Rows, "Materialzusammensetzung");
 
-        const sec1_4Prose = "Alle im Zahlungsverkehr zirkulierenden Neupfennig-Prägungen des integrierten 100p-Dezimalsystems, geordnet vom Halben Neupfennig (0,5p) bis zum Fünfzig-Neupfennig-Stück (50p).";
-        const sec1_4Html = renderCoinTable("doc-1-4", "1.4 Integrierte Dezimalmünzen (Neupfennig-Serie)", sec1_4Prose, DECIMAL_COINS, "Materialzusammensetzung & Form");
+        const sec1_4Prose = "Alle im Zahlungsverkehr zirkulierenden Neupfennig-Prägungen des integrierten 100p-Dezimalsystems, geordnet vom Ein Mill (0,1p) bis zum Halben Buck (50p).";
+        const sec1_4Html = renderCoinTable("doc-1-4", "1.4 Integrierte Dezimalmünzen (Neupfennig-Serie)", sec1_4Prose, sec1_4Rows, "Materialzusammensetzung & Form");
 
         if (sec1_1Html || sec1_2Html || sec1_3Html || sec1_4Html) {
           html += `
             <div class="doc-section">
               <h3>1. Scheide-, Silber-, Auslauf- und Dezimalmünzen</h3>
-              <p class="doc-prose">Diese Hauptgruppe trennt präzise zwischen den regulären Scheide- und Silber-Umlaufmünzen (1.1 und 1.2), den historischen bzw. auslaufenden Nominalen des Restumlaufs (1.3) sowie den parallel zirkulierenden Dezimalmünzen (1.4).</p>
+              <p class="doc-prose">Diese Hauptgruppe trennt präzise zwischen den regulären Scheide- und Silber-Umlaufmünzen (1.1 und 1.2), den historischen bzw. auslaufenden Nominalen des Restumlaufs einschließlich aller Münzen unter 0,01 € (1.3) sowie den parallel zirkulierenden Dezimalmünzen (1.4).</p>
               ${sec1_1Html}
               ${sec1_2Html}
               ${sec1_3Html}
@@ -2801,11 +2895,11 @@
         }
 
         // 2. Goldwährung: Kurant- und Handelsprägungen
-        const sec2_1Prose = "Die regulären Goldprägungen der Souveränitäts-Familie verbinden hochfeines 23-karätiges Münzgold bei kleineren Stückelungen mit dem klassischen 22-karätigen Kronengold-Standard ab dem vollen Pfund.";
-        const sec2_1Html = renderCoinTable("doc-2-1", "2.1 Reguläre Gold-Umlaufmünzen (Souveränitäts-Reihe)", sec2_1Prose, GOLD_CIRC_COINS, "Materialzusammensetzung");
+        const sec2_1Prose = "Die regulären Goldprägungen der Souveränitäts- und Reichsadler-Reihe steigen vom 333er Scheidegold bis zum 916,7er Souveränitätsgold des Doppelten Reichsadlers auf.";
+        const sec2_1Html = renderCoinTable("doc-2-1", "2.1 Reguläre Gold-Umlaufmünzen (Souveränitäts- & Reichsadler-Reihe)", sec2_1Prose, sec2_1Rows, "Materialzusammensetzung");
 
-        const sec2_2Prose = "Die Prestige- und Überseevaluta umfasst die vollständige Guinea-Reihe auf Basis des 21-Schilling-Handelspfunds sowie Traditionsnominale. Jeder Wertstufe ist eine eigene Goldlegierung zugewiesen, deren Feingehalt lückenlos vom 585er Goldpfennig bis zum 999,9er Feinstgold des Wilhelmsd‘or als höchstwertiger Prägung ansteigt.";
-        const sec2_2Html = renderCoinTable("doc-2-2", "2.2 Repräsentative Gold-Handelsmünzen (Guinea-Standard & Traditionsnominale)", sec2_2Prose, GOLD_TRADE_COINS, "Materialzusammensetzung");
+        const sec2_2Prose = "Die Prestige- und Überseevaluta umfasst die vollständige Guinea-Reihe auf Basis des 21-Schilling-Handelspfunds sowie Traditionsnominale. Jeder Wertstufe ist eine eigene Goldlegierung zugewiesen, deren Feingehalt lückenlos vom 585er Goldpfennig bis zum 999,9er Iridium-Kaisergold des Wilhelmsd‘or ansteigt.";
+        const sec2_2Html = renderCoinTable("doc-2-2", "2.2 Repräsentative Gold-Handelsmünzen (Guinea-Standard & Traditionsnominale)", sec2_2Prose, sec2_2Rows, "Materialzusammensetzung");
 
         if (sec2_1Html || sec2_2Html) {
           html += `
