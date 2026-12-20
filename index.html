@@ -100,7 +100,12 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; overflow-x: hidden; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
     body {
       margin: 0;
       font-family: var(--font-sans);
@@ -335,8 +340,8 @@
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-    @media (max-width: 1080px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 820px) { .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; } }
+    @media (max-width: 1080px) { :root:not(.desktop-view) .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 820px) { :root:not(.desktop-view) .grid-4, :root:not(.desktop-view) .grid-3, :root:not(.desktop-view) .grid-2 { grid-template-columns: 1fr; } }
 
     label.field-label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--text-muted); margin-bottom: 5px; }
     input[type="text"], input[type="number"], select, textarea {
@@ -415,13 +420,13 @@
     .rate-equation { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: start; }
     .eq-sign { font-size: 1.7rem; font-weight: 800; padding-top: 26px; color: var(--text-muted); text-align: center; }
     @media (max-width: 720px) {
-      .rate-equation { grid-template-columns: 1fr; }
-      .eq-sign { padding-top: 0; }
+      :root:not(.desktop-view) .rate-equation { grid-template-columns: 1fr; }
+      :root:not(.desktop-view) .eq-sign { padding-top: 0; }
     }
 
     .rate-kpi-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 9px; margin-top: 14px; }
-    @media (max-width: 1050px) { .rate-kpi-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-    @media (max-width: 540px) { .rate-kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 1050px) { :root:not(.desktop-view) .rate-kpi-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 540px) { :root:not(.desktop-view) .rate-kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .kpi { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 9px; padding: 9px 11px; }
     .kpi-label { font-size: 0.73rem; color: var(--text-muted); font-weight: 600; }
     .kpi-val { font-size: 0.98rem; font-weight: 800; margin-top: 2px; font-family: var(--font-mono); }
@@ -452,10 +457,10 @@
       border-radius: 12px;
       margin: 16px 0;
     }
-    @media (max-width: 900px) { .regime-bar { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) { :root:not(.desktop-view) .regime-bar { grid-template-columns: 1fr; } }
 
     .stratum-pills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-    @media (max-width: 520px) { .stratum-pills { grid-template-columns: 1fr; } }
+    @media (max-width: 520px) { :root:not(.desktop-view) .stratum-pills { grid-template-columns: 1fr; } }
     .stratum-btn {
       padding: 8px 10px;
       border-radius: 8px;
@@ -554,7 +559,7 @@
     .mat-finegold { background: radial-gradient(circle at 30% 30%, #fef9c3, #d97706); color: #422006; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.45); }
 
     .lsd-split-inputs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-    @media (max-width: 540px) { .lsd-split-inputs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 540px) { :root:not(.desktop-view) .lsd-split-inputs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
     /* =========================================================
        REFERENZWERK-TABELLEN: KEIN DESKTOP-SCROLL, KOMPAKT AUF HANDY
@@ -657,15 +662,15 @@
     th.col-eur { background: var(--eur-bg-soft) !important; color: var(--eur-accent-strong); border-bottom-color: var(--eur-border) !important; }
     td.col-eur { background: var(--eur-bg); color: var(--eur-accent-strong); font-weight: 700; font-family: var(--font-mono); white-space: nowrap; }
 
-    /* Kompakte mobile Karten-Zeilen: kein Abschneiden, kein ewiges Scrollen */
+    /* Kompakte mobile Karten-Zeilen (nur wenn Mobilansicht aktiv ist) */
     @media (max-width: 780px) {
-      .container { padding: 14px 10px 60px; }
-      .card { padding: 14px 12px; }
-      .hero { padding: 20px 16px; }
-      table.ref-table { display: block; width: 100%; }
-      table.ref-table thead { display: none; }
-      table.ref-table tbody { display: block; width: 100%; }
-      table.ref-table tbody tr {
+      :root:not(.desktop-view) .container { padding: 14px 10px 60px; }
+      :root:not(.desktop-view) .card { padding: 14px 12px; }
+      :root:not(.desktop-view) .hero { padding: 20px 16px; }
+      :root:not(.desktop-view) table.ref-table { display: block; width: 100%; }
+      :root:not(.desktop-view) table.ref-table thead { display: none; }
+      :root:not(.desktop-view) table.ref-table tbody { display: block; width: 100%; }
+      :root:not(.desktop-view) table.ref-table tbody tr {
         display: grid;
         grid-template-columns: 1fr auto;
         grid-auto-rows: auto;
@@ -674,29 +679,29 @@
         border-bottom: 1px solid var(--border);
         align-items: center;
       }
-      table.ref-table tbody tr td {
+      :root:not(.desktop-view) table.ref-table tbody tr td {
         border: none;
         padding: 1px 0;
         background: transparent !important;
         font-size: 0.79rem;
         white-space: normal;
       }
-      table.ref-table tbody tr td.cell-primary {
+      :root:not(.desktop-view) table.ref-table tbody tr td.cell-primary {
         grid-column: 1 / 2;
         font-size: 0.84rem;
       }
-      table.ref-table tbody tr td.cell-meta {
+      :root:not(.desktop-view) table.ref-table tbody tr td.cell-meta {
         grid-column: 1 / -1;
         color: var(--text-muted);
         font-size: 0.74rem;
         line-height: 1.3;
       }
-      table.ref-table tbody tr td.cell-values-row {
+      :root:not(.desktop-view) table.ref-table tbody tr td.cell-values-row {
         grid-column: 1 / -1;
       }
-      table.ref-table tbody tr td.col-lsd,
-      table.ref-table tbody tr td.col-dec,
-      table.ref-table tbody tr td.col-eur {
+      :root:not(.desktop-view) table.ref-table tbody tr td.col-lsd,
+      :root:not(.desktop-view) table.ref-table tbody tr td.col-dec,
+      :root:not(.desktop-view) table.ref-table tbody tr td.col-eur {
         display: inline-flex;
         align-items: center;
         gap: 4px;
@@ -707,15 +712,16 @@
         margin-top: 2px;
         justify-self: start;
       }
-      table.ref-table tbody tr td.col-lsd { background: var(--lsd-bg) !important; }
-      table.ref-table tbody tr td.col-dec { background: var(--dec-bg) !important; }
-      table.ref-table tbody tr td.col-eur { background: var(--eur-bg) !important; grid-column: 2 / 3; grid-row: 1 / 2; justify-self: end; margin: 0; }
-      .mobile-lbl { font-weight: 600; opacity: 0.75; font-family: var(--font-sans); font-size: 0.68rem; }
-      .row-action-btn { display: none; }
+      :root:not(.desktop-view) table.ref-table tbody tr td.col-lsd { background: var(--lsd-bg) !important; }
+      :root:not(.desktop-view) table.ref-table tbody tr td.col-dec { background: var(--dec-bg) !important; }
+      :root:not(.desktop-view) table.ref-table tbody tr td.col-eur { background: var(--eur-bg) !important; grid-column: 2 / 3; grid-row: 1 / 2; justify-self: end; margin: 0; }
+      :root:not(.desktop-view) .mobile-lbl { font-weight: 600; opacity: 0.75; font-family: var(--font-sans); font-size: 0.68rem; }
+      :root:not(.desktop-view) .row-action-btn { display: none; }
     }
     @media (min-width: 781px) {
       .mobile-lbl { display: none; }
     }
+    :root.desktop-view .mobile-lbl { display: none; }
 
     .badge {
       display: inline-flex;
@@ -791,14 +797,123 @@
     .toast.show { opacity: 1; transform: translateY(0); }
     .hidden { display: none !important; }
 
+    /* =========================================================
+       DESKTOP-ANSICHT AUF MOBILGERÄTEN (FLÄCHENDECKEND & ZOOMBAR)
+       ========================================================= */
+    #stage-scroll-host, #stage-sizer, #page-stage {
+      width: 100%;
+    }
+    @media (min-width: 1081px) {
+      :root:not(.desktop-view) .mobile-view-toggle { display: none !important; }
+    }
+
+    :root.desktop-view #stage-scroll-host {
+      width: 100%;
+      overflow-x: auto;
+      overflow-y: visible;
+      -webkit-overflow-scrolling: touch;
+    }
+    :root.desktop-view #stage-sizer {
+      position: relative;
+      overflow: hidden;
+      margin: 0;
+    }
+    :root.desktop-view #page-stage {
+      position: relative;
+      transform-origin: top left;
+    }
+    :root.desktop-view .top-spectrum-bar {
+      position: relative;
+      top: 0;
+    }
+    :root.desktop-view .topbar {
+      position: relative;
+      top: 0;
+    }
+    :root.desktop-view .topbar-inner,
+    :root.desktop-view .container {
+      max-width: none;
+      width: 100%;
+    }
+    :root.desktop-view .container {
+      padding: 18px 16px 86px;
+    }
+
+    /* Unskalierte Steuerleiste unten im Desktop-Modus */
+    .desktop-zoom-bar {
+      position: fixed;
+      bottom: 10px;
+      left: 8px;
+      right: 8px;
+      max-width: 480px;
+      margin: 0 auto;
+      z-index: 950;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 10px;
+      border-radius: 12px;
+      background: rgba(17, 24, 39, 0.94);
+      color: #f8fafc;
+      border: 1px solid rgba(212, 167, 74, 0.5);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(10px);
+      font-size: 13px;
+    }
+    .desktop-zoom-bar .dz-btn {
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border-radius: 7px;
+      padding: 5px 9px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .desktop-zoom-bar .dz-btn-primary {
+      background: #c89b3c;
+      color: #111317;
+      border-color: #c89b3c;
+    }
+    .desktop-zoom-bar input[type="range"] {
+      flex: 1;
+      min-width: 56px;
+      width: auto;
+      padding: 0;
+      border: none;
+      background: transparent;
+      accent-color: #fbbf24;
+      cursor: pointer;
+    }
+    .desktop-zoom-bar .dz-pct {
+      min-width: 42px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: #fde68a;
+      flex-shrink: 0;
+    }
+
     @media print {
-      .top-spectrum-bar, .topbar, .no-print { display: none !important; }
+      .top-spectrum-bar, .topbar, .no-print, .desktop-zoom-bar { display: none !important; }
+      #stage-scroll-host, #stage-sizer, #page-stage {
+        width: auto !important;
+        height: auto !important;
+        transform: none !important;
+        overflow: visible !important;
+      }
       body { background: #fff; color: #000; }
       .card { box-shadow: none; break-inside: avoid; }
     }
   </style>
 </head>
 <body>
+  <div id="stage-scroll-host">
+    <div id="stage-sizer">
+      <div id="page-stage">
   <div class="top-spectrum-bar" aria-hidden="true"></div>
 
   <header class="topbar">
@@ -821,6 +936,7 @@
           <span class="dot"></span>
           <span id="topbar-rate-text" class="mono">1,00 € = 0/0/1 (£1 = 240,00 €)</span>
         </div>
+        <button id="btn-view-mode" class="btn btn-sm no-print mobile-view-toggle" type="button" title="Zwischen Mobil- und Desktop-Ansicht wechseln">Desktop-Ansicht</button>
         <button id="btn-print" class="btn btn-sm no-print" type="button" title="Dokument drucken oder als PDF speichern">Drucken</button>
         <button id="theme-toggle" class="btn btn-sm no-print" type="button" title="Hell-/Dunkelmodus umschalten">Modus</button>
       </div>
@@ -853,7 +969,6 @@
               Bestimmen Sie ein beliebiges Kursverhältnis zwischen einem Euro-Betrag (mit Nachkommastellen) und einer £sd-Einheit im Format <code>Pfund/Schilling/Pfennig</code>. Alle Münzen, deren Gegenwert unter 1 Eurocent (0,01 €) fällt, werden automatisch den historischen Auslaufmünzen (Abschnitt 1.3) zugeordnet; ab 1 Eurocent verbleiben sie in ihrer regulären Sparte.
             </p>
           </div>
-          <button type="button" id="btn-reset-standard" class="btn btn-sm">Standard wiederherstellen (1,00 € = 0/0/1)</button>
         </div>
 
         <div class="rate-equation">
@@ -889,7 +1004,7 @@
           <div class="kpi"><div class="kpi-label">1 Pfund (1/0/0)</div><div class="kpi-val eur-text" id="kpi-pound">240,00 €</div></div>
           <div class="kpi"><div class="kpi-label">1 Schilling (0/1/0)</div><div class="kpi-val eur-text" id="kpi-shilling">12,00 €</div></div>
           <div class="kpi"><div class="kpi-label">1 Pfennig / Denar (0/0/1)</div><div class="kpi-val eur-text" id="kpi-denar">1,00 €</div></div>
-          <div class="kpi"><div class="kpi-label">1 Dupondius (⅛d)</div><div class="kpi-val eur-text" id="kpi-halffarthing">0,125 €</div></div>
+          <div class="kpi"><div class="kpi-label">1 Uncia (1/192d)</div><div class="kpi-val eur-text" id="kpi-halffarthing">0,0052 €</div></div>
           <div class="kpi"><div class="kpi-label">1 Neupfennig (1p)</div><div class="kpi-val eur-text" id="kpi-newp">2,40 €</div></div>
           <div class="kpi"><div class="kpi-label">1 Mark (13s 4d)</div><div class="kpi-val eur-text" id="kpi-mark">160,00 €</div></div>
         </div>
@@ -1003,10 +1118,10 @@
 
           <div class="box-dec">
             <span class="sys-label sys-label-dec">Dezimal (£ · Neue Pfennig p)</span>
-            <div class="big-val dec-text" id="res-dec-main">£0,00</div>
+            <div class="big-val dec-text" id="res-dec-main">£0,000</div>
             <div class="sub-readout">
               <span>Neue Pfennig: <strong class="mono" id="res-dec-newp">0p</strong></span>
-              <span>Gerundet: <strong class="mono" id="res-dec-rounded">£0,00 (0p)</strong></span>
+              <span>Gerundet: <strong class="mono" id="res-dec-rounded">£0,000 (0p)</strong></span>
             </div>
           </div>
 
@@ -1038,15 +1153,15 @@
             <div class="stratum-pills" role="group" aria-label="Zahlungsmittelschicht">
               <button type="button" class="stratum-btn active" data-stratum="lower">
                 <strong>Unterschicht</strong>
-                <span>Abschnitt 1 → Banknoten</span>
+                <span>Abschnitt 1 → Banknoten ab 10s / £1</span>
               </button>
               <button type="button" class="stratum-btn" data-stratum="middle">
                 <strong>Mittelschicht</strong>
-                <span>1 + Gold-Umlauf (2.1) → Noten ab £10</span>
+                <span>1 + nur Gold-Umlauf (2.1) → Noten ab £40</span>
               </button>
               <button type="button" class="stratum-btn" data-stratum="upper">
                 <strong>Oberschicht</strong>
-                <span>1 + 2.1 + Handel (2.2) → Noten ab £21</span>
+                <span>1 + nur Gold-Handel (2.2) → Noten ab £21</span>
               </button>
             </div>
           </div>
@@ -1131,8 +1246,8 @@
             </div>
 
             <div style="margin-top:14px; padding-top:12px; border-top:1px dashed var(--dec-border); font-size:0.86rem; display:flex; flex-direction:column; gap:4px;">
-              <div>Exakte Entsprechung: <strong class="mono dec-text" id="pure-dec-exact">£0,00 · 0p</strong></div>
-              <div>Gerundet (2 Nachkommastellen): <strong class="mono" id="pure-dec-round2">£0,00 (0p)</strong></div>
+              <div>Exakte Entsprechung: <strong class="mono dec-text" id="pure-dec-exact">£0,000 · 0p</strong></div>
+              <div>Gerundet (3 Nachkommastellen): <strong class="mono" id="pure-dec-round2">£0,000 (0p)</strong></div>
               <div id="pure-step-formula" class="hint mono" style="margin-top:4px;"></div>
             </div>
           </div>
@@ -1228,7 +1343,7 @@
             </div>
             <div class="box-dec">
               <span class="sys-label sys-label-dec">Ergebnis Dezimal</span>
-              <div class="big-val dec-text" id="calc-res-dec">£0,00</div>
+              <div class="big-val dec-text" id="calc-res-dec">£0,000</div>
               <div class="sub-readout">Neue Pfennig: <strong class="mono" id="calc-res-p">0p</strong></div>
             </div>
             <div class="box-eur">
@@ -1284,7 +1399,7 @@
             </div>
             <div class="box-dec">
               <span class="sys-label sys-label-dec">Summe Dezimal</span>
-              <div class="big-val dec-text" id="tray-sum-dec">£0,00</div>
+              <div class="big-val dec-text" id="tray-sum-dec">£0,000</div>
               <div class="sub-readout"><strong class="mono" id="tray-sum-p">0p</strong></div>
             </div>
             <div class="box-eur">
@@ -1351,8 +1466,20 @@
       </div>
     </section>
   </main>
+      </div>
+    </div>
+  </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div id="desktop-zoom-bar" class="desktop-zoom-bar hidden no-print" role="region" aria-label="Desktop-Ansicht und Zoom">
+    <button type="button" id="dz-to-mobile" class="dz-btn dz-btn-primary">Mobil</button>
+    <button type="button" id="dz-out" class="dz-btn" title="Zoom verkleinern">−</button>
+    <input type="range" id="dz-slider" min="22" max="100" step="1" value="34" aria-label="Zoom-Faktor in Prozent" />
+    <span id="dz-pct" class="dz-pct">Auto</span>
+    <button type="button" id="dz-in" class="dz-btn" title="Zoom vergrößern">+</button>
+    <button type="button" id="dz-auto" class="dz-btn" title="Exakt an gesamte Handybreite anpassen">Auto</button>
+  </div>
 
   <script>
     (function () {
@@ -1376,6 +1503,12 @@
       };
 
       const BASE_CIRC_COINS = [
+        { id: "c-unc", name: "Uncia", alias: "Zwölftelas / Bellona", material: "Gusseisen (96,5 % Fe, 3,5 % C)", lsdCompact: "1/192d", d: 1 / 192, dLabel: "0,0052d", p: (1 / 192) / 2.4, pLabel: "0,0022p", sys: "lsd", kind: "coin", matClass: "mat-iron" },
+        { id: "c-sex", name: "Sextans", alias: "Sechstelas / Merkur", material: "Feinzink (99,9 % Zn, 0,1 % Cu)", lsdCompact: "1/96d", d: 1 / 96, dLabel: "0,0104d", p: (1 / 96) / 2.4, pLabel: "0,0043p", sys: "lsd", kind: "coin", matClass: "mat-iron" },
+        { id: "c-qua", name: "Quadrans", alias: "Viertelas / Herkules", material: "Münzaluminium (97,0 % Al, 3,0 % Mg)", lsdCompact: "1/64d", d: 1 / 64, dLabel: "0,0156d", p: (1 / 64) / 2.4, pLabel: "0,0065p", sys: "lsd", kind: "coin", matClass: "mat-cupronickel" },
+        { id: "c-tri", name: "Triens", alias: "Drittelas / Minerva", material: "Münzmessing (68,0 % Cu, 32,0 % Zn)", lsdCompact: "1/48d", d: 1 / 48, dLabel: "0,0208d", p: (1 / 48) / 2.4, pLabel: "0,0087p", sys: "lsd", kind: "coin", matClass: "mat-brass" },
+        { id: "c-sem", name: "Semis", alias: "Halber As / Iupiter", material: "Römisches Bleikupfer (95,0 % Cu, 5,0 % Pb)", lsdCompact: "1/32d", d: 1 / 32, dLabel: "0,0313d", p: (1 / 32) / 2.4, pLabel: "0,0130p", sys: "lsd", kind: "coin", matClass: "mat-iron" },
+        { id: "c-vf", name: "As", alias: "Viertelvierling / Ianus", material: "Zinnbronze (92,0 % Cu, 8,0 % Sn)", lsdCompact: "1/16d", d: 1 / 16, dLabel: "0,0625d", p: (1 / 16) / 2.4, pLabel: "0,026p", sys: "lsd", kind: "coin", matClass: "mat-bronze" },
         { id: "c-dup", name: "Dupondius", alias: "Halber Vierling / Fraktion", material: "Sondermessing (65,0 % Cu, 35,0 % Zn)", lsdCompact: "⅛d", d: 0.125, dLabel: "0,125d", p: 0.0520833333, pLabel: "0,052p", sys: "lsd", kind: "coin", matClass: "mat-brass" },
         { id: "c-f", name: "Vierling", alias: "Sestertius / Faden / Kack", material: "Zinkbronze (90,0 % Cu, 8,0 % Zn, 2,0 % Sn)", lsdCompact: "¼d", d: 0.25, dLabel: "0,25d", p: 0.1041666667, pLabel: "0,104p", sys: "lsd", kind: "coin", matClass: "mat-bronze" },
         { id: "c-hp", name: "Halber Pfennig", alias: "Quinarius / Hapenner / Muck", material: "Münzbronze (95,5 % Cu, 3,0 % Sn, 1,5 % Zn)", lsdCompact: "½d", d: 0.5, dLabel: "0,5d", p: 0.2083333333, pLabel: "0,208p", sys: "lsd", kind: "coin", matClass: "mat-bronze" },
@@ -1392,12 +1525,6 @@
       ];
 
       const HISTORICAL_RUNOUT_COINS = [
-        { id: "c-unc", name: "Uncia", alias: "Zwölftelas / Bellona", material: "Gusseisen (96,5 % Fe, 3,5 % C)", lsdCompact: "1/192d", d: 1 / 192, dLabel: "0,0052d", p: (1 / 192) / 2.4, pLabel: "0,0022p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-iron" },
-        { id: "c-sex", name: "Sextans", alias: "Sechstelas / Merkur", material: "Feinzink (99,9 % Zn, 0,1 % Cu)", lsdCompact: "1/96d", d: 1 / 96, dLabel: "0,0104d", p: (1 / 96) / 2.4, pLabel: "0,0043p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-iron" },
-        { id: "c-qua", name: "Quadrans", alias: "Viertelas / Herkules", material: "Münzaluminium (97,0 % Al, 3,0 % Mg)", lsdCompact: "1/64d", d: 1 / 64, dLabel: "0,0156d", p: (1 / 64) / 2.4, pLabel: "0,0065p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-cupronickel" },
-        { id: "c-tri", name: "Triens", alias: "Drittelas / Minerva", material: "Münzmessing (68,0 % Cu, 32,0 % Zn)", lsdCompact: "1/48d", d: 1 / 48, dLabel: "0,0208d", p: (1 / 48) / 2.4, pLabel: "0,0087p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-brass" },
-        { id: "c-sem", name: "Semis", alias: "Halber As / Iupiter", material: "Römisches Bleikupfer (95,0 % Cu, 5,0 % Pb)", lsdCompact: "1/32d", d: 1 / 32, dLabel: "0,0313d", p: (1 / 32) / 2.4, pLabel: "0,0130p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-iron" },
-        { id: "c-vf", name: "As", alias: "Viertelvierling / Ianus", material: "Zinnbronze (92,0 % Cu, 8,0 % Sn)", lsdCompact: "1/16d", d: 1 / 16, dLabel: "0,0625d", p: (1 / 16) / 2.4, pLabel: "0,026p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-bronze" },
         { id: "c-3f", name: "Drei Vierlinge", alias: "Dreiviertelpfennig", material: "200er Billon (20,0 % Ag, 80,0 % Cu)", lsdCompact: "¾d", d: 0.75, dLabel: "0,75d", p: 0.3125, pLabel: "0,313p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-billon" },
         { id: "c-3hp", name: "Drei Halbpfennig", alias: "Trident", material: "225er Weißkupfer-Billon (22,5 % Ag, 72,5 % Cu, 5,0 % Zn)", lsdCompact: "1½d", d: 1.5, dLabel: "1,5d", p: 0.625, pLabel: "0,625p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-billon" },
         { id: "c-2d", name: "Halbes Gros", alias: "Zweipfennig / Antoninian", material: "250er Billonsilber (25,0 % Ag, 75,0 % Cu)", lsdCompact: "2d", d: 2, dLabel: "2d", p: 2 / 2.4, pLabel: "0,833p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-billon" },
@@ -1492,6 +1619,8 @@
       const STORAGE_PROFILES = "lsd_ord_profiles_v3";
       const STORAGE_ACTIVE = "lsd_ord_active_v3";
       const STORAGE_THEME = "lsd_ord_theme_v3";
+      const STORAGE_VIEW_MODE = "lsd_ord_view_mode_v1";
+      const STORAGE_DESKTOP_ZOOM = "lsd_ord_desktop_zoom_v1";
 
       const DEFAULT_PROFILE = {
         id: "standard-doc",
@@ -1514,6 +1643,9 @@
       let trayCountsDec = {};
       let refFilter = "all";
       let refQuery = "";
+      let isDesktopView = false;
+      let desktopZoomAuto = true;
+      let desktopZoomPct = 34;
 
       /* =========================================================
          3. PARSING, REGELN & FORMATIERUNG
@@ -1683,11 +1815,11 @@
       const PHASE_META = {
         std_doc: {
           label: "Genanntes Mischsystem (Regulär vs. Dezimal)",
-          desc: "Trennt strikt zwischen den regulären £sd-Umlaufmünzen (1.1 & 1.2: ⅛d bis 5s) und den integrierten Dezimalmünzen (1.4: 0,1p bis 50p)."
+          desc: "Trennt strikt zwischen den regulären £sd-Umlaufmünzen (1.1 & 1.2: bis 5s, sofern ≥ 0,01 €) und den integrierten Dezimalmünzen (1.4: 0,1p bis 50p, sofern ≥ 0,01 €)."
         },
         trad_full: {
           label: "Traditionelles £sd-System (inkl. Auslaufmünzen)",
-          desc: "Bezieht neben den regulären Umlaufmünzen auch alle historischen Auslauf- und Ergänzungsprägungen aus Abschnitt 1.3 (1/192d bis 1/16d, ¾d, 1½d, 2d, 4d, 10d, 1s ½d, 2s 1d, 4s) ein."
+          desc: "Bezieht neben den regulären Umlaufmünzen auch alle historischen Auslauf- und Ergänzungsprägungen aus Abschnitt 1.3 (inkl. Münzen unter 0,01 € sowie ¾d, 1½d, 2d, 4d, 10d, 1s ½d, 2s 1d, 4s) ein."
         },
         semi_1: {
           label: "Halbdezimal I – Frühe Übergangsphase",
@@ -1703,20 +1835,20 @@
         }
       };
 
-      // Banknoten gemäß sozialer Schicht freischalten (vermeidet doppeltes höchstes Münznominal!)
+      // Banknoten gemäß sozialer Schicht freischalten (ab dem Betrag, ab dem die höchste Gold-/Umlaufmünze der Schicht doppelt gezahlt werden müsste)
       function getNotesForStratum(totalDenare, stratum, minCoinOrDualThreshold) {
         const allNotes = [...NOTES_STANDARD, ...NOTES_LARGE];
         if (stratum === "lower") {
-          // Unterschicht: Abschnitt 1, danach ab Schwellwert (10s bei £sd, £1 bei Dezimal/Halbdezimal) Banknoten
+          // Unterschicht: nur Abschnitt 1 (max 5s bzw. 50p); Banknoten ab 2× 5s = 10s (120d) bzw. 2× 50p = £1 (240d)
           if (totalDenare < minCoinOrDualThreshold - 1e-8) return [];
           return allNotes.filter(n => n.d >= minCoinOrDualThreshold);
         }
         if (stratum === "middle") {
-          // Mittelschicht: 1 + 2.1 Gold-Umlauf (max £5 = 1200d); ab 2 × £5 = £10 (2400d) Banknoten >= £10
-          if (totalDenare < 2400 - 1e-8) return [];
-          return allNotes.filter(n => n.d >= 2400);
+          // Mittelschicht: Abschnitt 1 + nur 2.1 Gold-Umlauf (max Doppelter Reichsadler £20 = 4800d); Banknoten ab 2× £20 = £40 (9600d)
+          if (totalDenare < 9600 - 1e-8) return [];
+          return allNotes.filter(n => n.d >= 9600);
         }
-        // Oberschicht: 1 + 2.1 + 2.2 Gold-Handel (max Wilhelmsd'or £10 10s = 2520d); ab 2 × £10 10s = £21 (5040d) Banknoten >= £20
+        // Oberschicht: Abschnitt 1 + nur 2.2 Gold-Handel (max Wilhelmsd'or £10 10s = 2520d); Banknoten ab 2× £10 10s = £21 (5040d)
         if (totalDenare < 5040 - 1e-8) return [];
         return allNotes.filter(n => n.d >= 4800);
       }
@@ -1740,7 +1872,7 @@
           });
         }
 
-        if (stratum === "middle" || stratum === "upper") {
+        if (stratum === "middle") {
           for (const g of GOLD_CIRC_COINS) {
             if (!includeObsoleteCoins && isCoinBelowOneCent(g)) continue;
             if (isPureDecimal && (g.d === 60 || g.d === 120)) continue; // 5s (25p) und 10s nicht als Dezimal-Goldprägung
@@ -2029,15 +2161,13 @@
 
       function computePieces(mode, totalDenare, stratum) {
         const pool = buildPoolForMode(mode, totalDenare, stratum);
-        // semi_2 & dec_pure: 1/25d (= 0,04d -> 0,1p = 6, 0,2p = 12, 0,5p = 30, 1p = 60, ...)
-        // lsd_trad: 1/192d (erfasst exakt Uncia 1/192d bis As 1/16d sowie Quinarius aureus 12,5d)
-        // lsd_std & semi_1: 1/16d (Dupondius 1/8d = 2 Einheiten, Vierling 1/4d = 4, ...)
+        const hasSubSixteenth = pool.some(it => it.d > 0 && it.d < 1 / 16 - 1e-9);
         let scale = 16;
         let maxDenareDp = stratum === "upper" ? 2520 : 1200;
         if (mode === "semi_2" || mode === "dec_pure") {
           scale = 25;
-          maxDenareDp = stratum === "upper" ? 1200 : 1200;
-        } else if (mode === "lsd_trad") {
+          maxDenareDp = 1200;
+        } else if (mode === "lsd_trad" || hasSubSixteenth) {
           scale = 192;
           maxDenareDp = 240; // £1 im exakten DP-Fenster (~46k Zustände, darüber schnelles Greedy-Peeling)
         }
@@ -2061,7 +2191,7 @@
         const totalCount = res.pieces.reduce((a, x) => a + x.count, 0);
         if (isDecimalDisplay) {
           const paidP = res.paidDenare / 2.4;
-          sumEl.textContent = `${totalCount} ${totalCount === 1 ? "Stück" : "Stücke"} · Gezahlt: ${formatNumDE(paidP, 0, 2)}p (£${formatNumDE(paidP / 100, 2, 3)})`;
+          sumEl.textContent = `${totalCount} ${totalCount === 1 ? "Stück" : "Stücke"} · Gezahlt: ${formatNumDE(paidP, 0, 3)}p (£${formatNumDE(paidP / 100, 3, 3)})`;
         } else {
           sumEl.textContent = `${totalCount} ${totalCount === 1 ? "Stück" : "Stücke"} · Gezahlt: ${formatLsdPretty(res.paidDenare)}`;
         }
@@ -2071,7 +2201,7 @@
         } else {
           listEl.innerHTML = res.pieces.map(({ item, count }) => {
             const subVal = isDecimalDisplay
-              ? `${formatNumDE((item.d * count) / 2.4, 0, 2)}p`
+              ? `${formatNumDE((item.d * count) / 2.4, 0, 3)}p`
               : formatLsdPretty(item.d * count);
             return `
               <div class="piece-row">
@@ -2097,7 +2227,7 @@
             const absD = Math.abs(res.diffDenare);
             const absP = absD / 2.4;
             const dirText = res.diffDenare > 0 ? "mathematisch aufgerundet" : "mathematisch abgerundet";
-            noteEl.innerHTML = `<strong>Rundung (${dirText}):</strong> ${sign}${formatNumDE(absD, 0, 3)}d (${sign}${formatNumDE(absP, 0, 2)}p · ${sign}${formatEuro(absD * euroPerDenar())})`;
+            noteEl.innerHTML = `<strong>Rundung (${dirText}):</strong> ${sign}${formatNumDE(absD, 0, 3)}d (${sign}${formatNumDE(absP, 0, 3)}p · ${sign}${formatEuro(absD * euroPerDenar())})`;
           }
         }
       }
@@ -2113,8 +2243,8 @@
         const stratumText = activeStratum === "lower"
           ? "Unterschicht: Abschnitt 1, Banknoten ab 10s bzw. £1"
           : (activeStratum === "middle"
-            ? "Mittelschicht: Abschnitt 1 + 2.1 Gold-Umlauf, Banknoten ab £10 (2 × £5)"
-            : "Oberschicht: Abschnitt 1 + 2.1 + 2.2 Gold-Handel, Banknoten ab £21 (2 × £10 10s)");
+            ? "Mittelschicht: Abschnitt 1 + nur 2.1 Gold-Umlauf, Banknoten ab £40 (2 × £20)"
+            : "Oberschicht: Abschnitt 1 + nur 2.2 Gold-Handel (ohne 2.1), Banknoten ab £21 (2 × £10 10s)");
         const movedCoins = getMovedHistoricalCoins();
         const allUnderOneCent = getAllCoinsBelowOneCent();
         const subText = movedCoins.length === 0
@@ -2230,7 +2360,7 @@
         document.getElementById("kpi-pound").textContent = formatEuro(240 * epd);
         document.getElementById("kpi-shilling").textContent = formatEuro(12 * epd);
         document.getElementById("kpi-denar").textContent = formatEuro(1 * epd);
-        document.getElementById("kpi-halffarthing").textContent = formatEuro(0.125 * epd);
+        document.getElementById("kpi-halffarthing").textContent = formatEuro((1 / 192) * epd);
         document.getElementById("kpi-newp").textContent = formatEuro(2.4 * epd);
         document.getElementById("kpi-mark").textContent = formatEuro(160 * epd);
 
@@ -2360,6 +2490,7 @@
             showToast("Profil umbenannt");
           }
         } else if (act === "del") {
+          if (!confirm(`Möchten Sie das Wechselkurs-Profil „${prof.name}“ wirklich löschen?`)) return;
           profiles = profiles.filter(p => p.id !== id);
           if (activeRate.profileId === id) activeRate.profileId = null;
           saveState();
@@ -2444,10 +2575,10 @@
 
         const decPounds = totalDenare / 240;
         const newP = totalDenare / 2.4;
-        document.getElementById("res-dec-main").textContent = "£" + formatNumDE(decPounds, 2, 4);
+        const roundMill = Math.round(newP * 10) / 10;
+        document.getElementById("res-dec-main").textContent = "£" + formatNumDE(decPounds, 3, 4);
         document.getElementById("res-dec-newp").textContent = formatNumDE(newP, 0, 3) + "p";
-        const roundP = Math.round(newP);
-        document.getElementById("res-dec-rounded").textContent = `£${formatNumDE(roundP / 100, 2, 2)} (${roundP}p)`;
+        document.getElementById("res-dec-rounded").textContent = `£${formatNumDE(roundMill / 100, 3, 3)} (${formatNumDE(roundMill, 0, 1)}p)`;
 
         document.getElementById("res-mark-main").textContent = formatNumDE(totalDenare / 160, 0, 4) + " Mark";
 
@@ -2469,7 +2600,7 @@
           const f = Math.max(0, Number(document.getElementById("pure-f").value) || 0);
           totalDenare = L * 240 + s * 12 + d + f * 0.25;
           const outDec = decUnit === "pounds" ? totalDenare / 240 : totalDenare / 2.4;
-          document.getElementById("pure-dec-input").value = totalDenare === 0 ? "0" : formatNumDE(outDec, 2, 6);
+          document.getElementById("pure-dec-input").value = totalDenare === 0 ? "0" : formatNumDE(outDec, 3, 6);
         } else if (source === "dec-input") {
           const rawVal = parseGermanNumber(document.getElementById("pure-dec-input").value);
           if (isNaN(rawVal) || rawVal < 0) return;
@@ -2484,17 +2615,17 @@
         const sp = splitDenare(totalDenare);
         const newP = totalDenare / 2.4;
         const decPounds = totalDenare / 240;
-        const round2p = Math.round(newP);
+        const round3Mill = Math.round(newP * 10) / 10;
 
         document.getElementById("pure-lsd-pretty").textContent = formatLsdPretty(totalDenare);
         document.getElementById("pure-shillings-out").textContent = formatNumDE(totalDenare / 12, 0, 4) + "s";
         document.getElementById("pure-denare-out").textContent = formatNumDE(totalDenare, 0, 4) + "d";
         document.getElementById("pure-farthing-out").textContent = formatNumDE(totalDenare * 4, 0, 2) + " Vierlinge";
 
-        document.getElementById("pure-dec-exact").textContent = `£${formatNumDE(decPounds, 2, 4)} · ${formatNumDE(newP, 0, 4)}p`;
-        document.getElementById("pure-dec-round2").textContent = `£${formatNumDE(round2p / 100, 2, 2)} (${round2p}p)`;
+        document.getElementById("pure-dec-exact").textContent = `£${formatNumDE(decPounds, 3, 4)} · ${formatNumDE(newP, 0, 3)}p`;
+        document.getElementById("pure-dec-round2").textContent = `£${formatNumDE(round3Mill / 100, 3, 3)} (${formatNumDE(round3Mill, 0, 1)}p)`;
         document.getElementById("pure-step-formula").textContent =
-          `Rechenweg: ${sp.L}×100p + ${sp.s}×5p + (${formatNumDE(sp.d, 0, 4)}d ÷ 2,4) = ${formatNumDE(newP, 0, 4)}p`;
+          `Rechenweg: ${sp.L}×100p + ${sp.s}×5p + (${formatNumDE(sp.d, 0, 4)}d ÷ 2,4) = ${formatNumDE(newP, 0, 3)}p`;
         document.getElementById("pure-euro-equiv").textContent = formatEuro(totalDenare * euroPerDenar());
         document.getElementById("pure-mark-equiv").textContent = formatNumDE(totalDenare / 160, 0, 4) + " Mark";
       }
@@ -2504,7 +2635,8 @@
         let htmlPence = "<tr><th>£sd</th><th>Exakt (p)</th><th>Gerundet</th><th>Euro (€)</th></tr>";
         for (let d = 1; d <= 11; d++) {
           const p = d / 2.4;
-          htmlPence += `<tr><td>${d}d</td><td>${formatNumDE(p, 2, 3)}p</td><td class="dec-text"><strong>${Math.round(p)}p</strong></td><td class="eur-text">${formatEuro(d * epd)}</td></tr>`;
+          const pRound = Math.round(p * 10) / 10;
+          htmlPence += `<tr><td>${d}d</td><td>${formatNumDE(p, 3, 3)}p</td><td class="dec-text"><strong>${formatNumDE(pRound, 0, 1)}p</strong></td><td class="eur-text">${formatEuro(d * epd)}</td></tr>`;
         }
         document.getElementById("cheat-pence").innerHTML = htmlPence;
 
@@ -2528,7 +2660,16 @@
       function updateCalcBLabel() {
         const op = document.getElementById("calc-op").value;
         const lbl = document.getElementById("calc-b-label");
-        lbl.textContent = (op === "mul" || op === "div") ? "Faktor B (Dezimalzahl)" : "Betrag B / Kaufpreis (£/s/d)";
+        const inputB = document.getElementById("calc-b");
+        if (op === "mul" || op === "div") {
+          lbl.textContent = "Faktor B (Dezimalzahl)";
+          inputB.placeholder = "z. B. 2 oder 1,5";
+          if (inputB.value.includes("/")) inputB.value = "1";
+        } else {
+          lbl.textContent = "Betrag B / Kaufpreis (£/s/d)";
+          inputB.placeholder = "z. B. 0/12/6";
+          if (!inputB.value.includes("/")) inputB.value = "0/0/0";
+        }
       }
 
       function runLedgerCalculator() {
@@ -2551,9 +2692,18 @@
           }
           resDenare = op === "add" ? aParsed.totalDenare + bParsed.totalDenare : aParsed.totalDenare - bParsed.totalDenare;
         } else {
-          const factor = parseGermanNumber(document.getElementById("calc-b").value);
+          const rawB = document.getElementById("calc-b").value.trim();
+          let factor = parseGermanNumber(rawB);
+          if (isNaN(factor) && /^\d+(?:[.,]\d+)?\s*\/\s*\d+(?:[.,]\d+)?$/.test(rawB)) {
+            const parts = rawB.split("/");
+            const num = parseGermanNumber(parts[0]);
+            const den = parseGermanNumber(parts[1]);
+            if (isFinite(num) && isFinite(den) && den > 0) factor = num / den;
+          }
           if (isNaN(factor) || factor < 0 || (op === "div" && factor === 0)) {
-            errEl.textContent = "Bitte für Faktor B eine gültige positive Zahl eingeben.";
+            errEl.textContent = rawB.includes("/")
+              ? "Bitte für Faktor B eine reine Zahl ohne £/s/d-Schrägstriche eingeben (z. B. 2 oder 1,5)."
+              : "Bitte für Faktor B eine gültige positive Zahl eingeben.";
             errEl.classList.remove("hidden");
             return;
           }
@@ -2571,7 +2721,7 @@
         document.getElementById("calc-res-lsd").textContent = formatLsdPretty(resDenare);
         document.getElementById("calc-res-s").textContent = formatNumDE(resDenare / 12, 0, 4) + "s";
         document.getElementById("calc-res-d").textContent = formatNumDE(resDenare, 0, 4) + "d";
-        document.getElementById("calc-res-dec").textContent = "£" + formatNumDE(resDenare / 240, 2, 4);
+        document.getElementById("calc-res-dec").textContent = "£" + formatNumDE(resDenare / 240, 3, 4);
         document.getElementById("calc-res-p").textContent = formatNumDE(resDenare / 2.4, 0, 3) + "p";
         document.getElementById("calc-res-eur").textContent = formatEuro(resDenare * euroPerDenar());
         document.getElementById("calc-res-mark").textContent = formatNumDE(resDenare / 160, 0, 4) + " Mark";
@@ -2590,10 +2740,9 @@
 
       function buildTrays() {
         const lsdPalette = [
-          ...HISTORICAL_RUNOUT_COINS.slice(0, 6),
           ...BASE_CIRC_COINS,
           ...SILVER_CIRC_COINS,
-          ...HISTORICAL_RUNOUT_COINS.slice(6),
+          ...HISTORICAL_RUNOUT_COINS,
           ...GOLD_CIRC_COINS,
           ...GOLD_TRADE_COINS,
           ...NOTES_STANDARD,
@@ -2628,49 +2777,55 @@
           <button type="button" class="tray-chip" data-tray-mark="1" data-tray-add="dec" data-id="Mark (Verrechnungseinheit)" data-d="160" data-label="66,667p" style="border-color:var(--mark-border); background:var(--mark-bg);">
             <span class="token-icon" style="background:var(--mark-ribbon); color:#fff; border:none;">M</span>
             <span>Mark</span>
-            <strong class="mono mark-text">66,67p</strong>
+            <strong class="mono mark-text">66,667p</strong>
           </button>
         `;
       }
 
-      function updateTrayTotals() {
+      function updateTraySummaryNumbers() {
         const map = traySystem === "lsd" ? trayCountsLsd : trayCountsDec;
         let totalD = 0;
         let countTotal = 0;
-        const rows = [];
-        for (const [name, entry] of Object.entries(map)) {
+        for (const entry of Object.values(map)) {
           if (entry.count > 0) {
             totalD += entry.d * entry.count;
             countTotal += entry.count;
-            rows.push({ name, ...entry });
           }
         }
         document.getElementById("tray-sum-lsd").textContent = formatLsdPretty(totalD);
         document.getElementById("tray-sum-s").textContent = formatNumDE(totalD / 12, 0, 4) + "s";
         document.getElementById("tray-sum-d").textContent = formatNumDE(totalD, 0, 4) + "d";
-        document.getElementById("tray-sum-dec").textContent = "£" + formatNumDE(totalD / 240, 2, 4);
+        document.getElementById("tray-sum-dec").textContent = "£" + formatNumDE(totalD / 240, 3, 4);
         document.getElementById("tray-sum-p").textContent = formatNumDE(totalD / 2.4, 0, 3) + "p";
         document.getElementById("tray-sum-eur").textContent = formatEuro(totalD * euroPerDenar());
         document.getElementById("tray-sum-mark").textContent = formatNumDE(totalD / 160, 0, 4) + " Mark";
         document.getElementById("tray-count").textContent = `${countTotal} ${countTotal === 1 ? "Stück" : "Stücke"} gewählt`;
+      }
+
+      function updateTrayTotals() {
+        updateTraySummaryNumbers();
+        const map = traySystem === "lsd" ? trayCountsLsd : trayCountsDec;
+        const rows = Object.entries(map)
+          .filter(([, entry]) => entry.count > 0)
+          .map(([name, entry]) => ({ name, ...entry }));
 
         const listEl = document.getElementById("tray-selected-list");
         if (rows.length === 0) {
           listEl.innerHTML = `<div class="hint">Es befinden sich derzeit keine Einheiten in dieser Handkasse.</div>`;
         } else {
           listEl.innerHTML = rows.map(r => `
-            <div class="piece-row">
+            <div class="piece-row" data-tray-row="${escapeAttr(r.name)}">
               <div class="piece-left">
-                <span class="piece-count ${traySystem === "lsd" ? "piece-count-lsd" : "piece-count-dec"}">${r.count}×</span>
+                <span class="piece-count ${traySystem === "lsd" ? "piece-count-lsd" : "piece-count-dec"}" data-tray-badge>${r.count}×</span>
                 <div>
                   <div class="piece-title">${escapeHtml(r.name)}</div>
                   <div class="piece-sub">Einzelwert: ${escapeHtml(r.label)}</div>
                 </div>
               </div>
               <div style="display:flex; align-items:center; gap:6px;">
-                <span class="mono" style="font-weight:700; margin-right:4px;">${traySystem === "lsd" ? formatLsdPretty(r.d * r.count) : formatNumDE((r.d * r.count) / 2.4, 0, 2) + "p"}</span>
-                <button type="button" class="btn btn-sm" data-tray-plus="${escapeAttr(r.name)}">+1</button>
-                <button type="button" class="btn btn-sm" data-tray-minus="${escapeAttr(r.name)}">−1</button>
+                <span class="mono" data-tray-rowsum style="font-weight:700; margin-right:4px;">${traySystem === "lsd" ? formatLsdPretty(r.d * r.count) : formatNumDE((r.d * r.count) / 2.4, 0, 3) + "p"}</span>
+                <input type="number" min="0" step="1" value="${r.count}" data-tray-qty="${escapeAttr(r.name)}" class="mono" style="width:78px; padding:4px 7px; text-align:center; font-weight:700;" aria-label="Anzahl für ${escapeAttr(r.name)}" />
+                <button type="button" class="btn btn-sm btn-danger" data-tray-remove="${escapeAttr(r.name)}" title="Position entfernen">×</button>
               </div>
             </div>
           `).join("");
@@ -2866,9 +3021,16 @@
         const sec2_1Rows = GOLD_CIRC_COINS.filter(c => !movedIds.has(c.id));
         const sec2_2Rows = GOLD_TRADE_COINS.filter(c => !movedIds.has(c.id));
 
-        const sec1_1Prose = movedHist.some(c => BASE_CIRC_COINS.some(b => b.id === c.id))
-          ? `Reguläre Unedelmetall-Umlaufmünzen des täglichen Verkehrs. Münzen unter 1 Eurocent (0,01 €) wurden automatisch als obsolet in Abschnitt 1.3 verschoben.`
-          : `Reguläre Unedelmetall-Umlaufmünzen des täglichen Verkehrs vom Dupondius (⅛d) bis zum Kreuzer (3d). Alle Münzen unter 1 Eurocent (0,01 €) werden automatisch als obsolet in Abschnitt 1.3 geführt.`;
+        const first11 = sec1_1Rows[0];
+        const last11 = sec1_1Rows[sec1_1Rows.length - 1];
+        const range11 = first11 && last11 ? ` vom ${first11.name} (${first11.lsdCompact}) bis zum ${last11.name} (${last11.lsdCompact})` : "";
+        const movedFrom11Names = movedHist
+          .filter(c => BASE_CIRC_COINS.some(b => b.id === c.id))
+          .map(c => `${c.name} (${formatEuro(c.d * epd)})`)
+          .join(", ");
+        const sec1_1Prose = movedFrom11Names
+          ? `Reguläre Unedelmetall-Umlaufmünzen des täglichen Verkehrs${range11}. Münzen unter 1 Eurocent (0,01 €) – aktuell ${movedFrom11Names} – wurden automatisch in Abschnitt 1.3 verschoben.`
+          : `Reguläre Unedelmetall-Umlaufmünzen des täglichen Verkehrs${range11}. Alle Münzen unter 1 Eurocent (0,01 €) werden automatisch als obsolet in Abschnitt 1.3 geführt.`;
         const sec1_1Html = renderCoinTable("doc-1-1", "1.1 Scheide-Umlaufmünzen des täglichen Zahlungsverkehrs", sec1_1Prose, sec1_1Rows, "Materialzusammensetzung & Form");
 
         const sec1_2Prose = "Reguläre Silbermünzen des mittleren Zahlungsverkehrs vom Sechser (6d) bis zur Krone (5s). Feingehalt und metallurgische Güte steigen systematisch mit dem Nennwert an.";
@@ -3092,7 +3254,31 @@
           try { localStorage.setItem(STORAGE_THEME, next); } catch (e) {}
         });
 
-        document.getElementById("rate-lsd-input").addEventListener("input", previewParsedRateLsd);
+        function tryLiveApplyRate() {
+          const euroVal = parseGermanNumber(document.getElementById("rate-euro-input").value);
+          const lsdStr = document.getElementById("rate-lsd-input").value.trim();
+          const lsdParsed = parseLsdSlash(lsdStr);
+          if (isNaN(euroVal) || euroVal <= 0 || !lsdParsed.ok || lsdParsed.totalDenare <= 0) return;
+          document.getElementById("rate-error").classList.add("hidden");
+          const matchingProfile = profiles.find(p =>
+            Math.abs(p.euroAmount - euroVal) < 1e-9 && Math.abs(p.denareRate - lsdParsed.totalDenare) < 1e-9
+          );
+          activeRate = {
+            euroAmount: euroVal,
+            lsdInput: lsdStr,
+            denareRate: lsdParsed.totalDenare,
+            profileId: matchingProfile ? matchingProfile.id : null
+          };
+          saveState();
+          updateRateDisplays();
+          renderProfiles();
+        }
+
+        document.getElementById("rate-euro-input").addEventListener("input", tryLiveApplyRate);
+        document.getElementById("rate-lsd-input").addEventListener("input", () => {
+          previewParsedRateLsd();
+          tryLiveApplyRate();
+        });
         document.getElementById("btn-apply-rate").addEventListener("click", () => {
           if (applyRateFromInputs()) showToast("Wechselkurs angewendet und gespeichert");
         });
@@ -3100,21 +3286,6 @@
           document.getElementById(id).addEventListener("keydown", e => {
             if (e.key === "Enter" && applyRateFromInputs()) showToast("Wechselkurs angewendet");
           });
-        });
-
-        document.getElementById("btn-reset-standard").addEventListener("click", () => {
-          activeRate = {
-            euroAmount: DEFAULT_PROFILE.euroAmount,
-            lsdInput: DEFAULT_PROFILE.lsdInput,
-            denareRate: DEFAULT_PROFILE.denareRate,
-            profileId: DEFAULT_PROFILE.id
-          };
-          saveState();
-          syncRateInputsFromActive();
-          updateRateDisplays();
-          renderProfiles();
-          document.getElementById("rate-error").classList.add("hidden");
-          showToast("Dokument-Standard wiederhergestellt");
         });
 
         document.getElementById("btn-save-profile").addEventListener("click", () => {
@@ -3188,7 +3359,7 @@
           if (!isNaN(val) && val >= 0) {
             document.getElementById("conv-dec-input").value = val === 0 ? "0" : (unit === "newp"
               ? formatNumDE(val * 100, 0, 4)
-              : formatNumDE(val / 100, 2, 6));
+              : formatNumDE(val / 100, 3, 6));
           }
           runMainConverter();
         });
@@ -3248,7 +3419,8 @@
           });
         });
 
-        document.getElementById("tool-panel-tray").addEventListener("click", e => {
+        const trayPanel = document.getElementById("tool-panel-tray");
+        trayPanel.addEventListener("click", e => {
           const addBtn = e.target.closest("[data-tray-add]");
           if (addBtn) {
             const sys = addBtn.dataset.trayAdd;
@@ -3261,29 +3433,58 @@
             updateTrayTotals();
             return;
           }
-          const plusBtn = e.target.closest("[data-tray-plus]");
-          if (plusBtn) {
-            const id = plusBtn.dataset.trayPlus;
+          const remBtn = e.target.closest("[data-tray-remove]");
+          if (remBtn) {
+            const id = remBtn.dataset.trayRemove;
             const map = traySystem === "lsd" ? trayCountsLsd : trayCountsDec;
             if (map[id]) {
-              map[id].count++;
-              updateTrayTotals();
-            }
-            return;
-          }
-          const minusBtn = e.target.closest("[data-tray-minus]");
-          if (minusBtn) {
-            const id = minusBtn.dataset.trayMinus;
-            const map = traySystem === "lsd" ? trayCountsLsd : trayCountsDec;
-            if (map[id]) {
-              map[id].count--;
-              if (map[id].count <= 0) delete map[id];
+              delete map[id];
               updateTrayTotals();
             }
           }
         });
 
+        trayPanel.addEventListener("input", e => {
+          const qtyInput = e.target.closest("[data-tray-qty]");
+          if (!qtyInput) return;
+          const id = qtyInput.dataset.trayQty;
+          const map = traySystem === "lsd" ? trayCountsLsd : trayCountsDec;
+          if (!map[id]) return;
+          const qty = Math.max(0, Math.floor(Number(qtyInput.value) || 0));
+          map[id].count = qty;
+          const row = qtyInput.closest("[data-tray-row]");
+          if (row) {
+            const badge = row.querySelector("[data-tray-badge]");
+            const rowsum = row.querySelector("[data-tray-rowsum]");
+            if (badge) badge.textContent = qty + "×";
+            if (rowsum) {
+              rowsum.textContent = traySystem === "lsd"
+                ? formatLsdPretty(map[id].d * qty)
+                : formatNumDE((map[id].d * qty) / 2.4, 0, 3) + "p";
+            }
+          }
+          updateTraySummaryNumbers();
+        });
+
+        trayPanel.addEventListener("change", e => {
+          const qtyInput = e.target.closest("[data-tray-qty]");
+          if (!qtyInput) return;
+          const id = qtyInput.dataset.trayQty;
+          const map = traySystem === "lsd" ? trayCountsLsd : trayCountsDec;
+          if (map[id] && map[id].count <= 0) {
+            delete map[id];
+            updateTrayTotals();
+          }
+        });
+
         document.getElementById("btn-tray-clear").addEventListener("click", () => {
+          const map = traySystem === "lsd" ? trayCountsLsd : trayCountsDec;
+          if (Object.keys(map).length === 0) {
+            showToast("Diese Handkasse ist bereits leer");
+            return;
+          }
+          const label = traySystem === "lsd" ? "£sd-Handkasse" : "Dezimal-Handkasse";
+          if (!confirm(`Möchten Sie wirklich alle Positionen in der aktuellen ${label} löschen?`)) return;
           if (traySystem === "lsd") trayCountsLsd = {};
           else trayCountsDec = {};
           updateTrayTotals();
@@ -3316,6 +3517,113 @@
         });
       }
 
+      function applyDesktopViewportLayout() {
+        const root = document.documentElement;
+        const scrollHost = document.getElementById("stage-scroll-host");
+        const sizer = document.getElementById("stage-sizer");
+        const stage = document.getElementById("page-stage");
+        const zoomBar = document.getElementById("desktop-zoom-bar");
+        const viewBtn = document.getElementById("btn-view-mode");
+        const slider = document.getElementById("dz-slider");
+        const pctEl = document.getElementById("dz-pct");
+
+        if (!isDesktopView) {
+          root.classList.remove("desktop-view");
+          zoomBar.classList.add("hidden");
+          viewBtn.textContent = "Desktop-Ansicht";
+          stage.style.width = "";
+          stage.style.transform = "";
+          sizer.style.width = "";
+          sizer.style.height = "";
+          scrollHost.scrollLeft = 0;
+          return;
+        }
+
+        root.classList.add("desktop-view");
+        zoomBar.classList.remove("hidden");
+        viewBtn.textContent = "Mobil-Ansicht";
+
+        const vw = Math.max(280, document.documentElement.clientWidth || window.innerWidth);
+        const TARGET_DESKTOP_W = 1160;
+        const MIN_DESKTOP_W = 980;
+
+        let scale;
+        if (desktopZoomAuto) {
+          scale = Math.min(1, vw / TARGET_DESKTOP_W);
+          desktopZoomPct = Math.max(22, Math.min(100, Math.round(scale * 100)));
+          pctEl.textContent = `${desktopZoomPct}%`;
+        } else {
+          scale = Math.max(0.22, Math.min(1, desktopZoomPct / 100));
+          pctEl.textContent = `${Math.round(scale * 100)}%`;
+        }
+        slider.value = String(desktopZoomPct);
+
+        // Solange vw / scale >= 980px: exakte Füllung von 100 % der Handybreite (kein Rand-Überstand, kein Abschneiden).
+        // Bei stärkerem Hineinzoomen bleibt 980px Mindestbreite erhalten und #stage-scroll-host lässt sauber schwenken.
+        const stageWidth = Math.max(MIN_DESKTOP_W, vw / scale);
+        stage.style.width = stageWidth + "px";
+        stage.style.transform = `scale(${scale})`;
+
+        const visualW = Math.round(stageWidth * scale);
+        const visualH = Math.ceil(stage.scrollHeight * scale);
+        sizer.style.width = Math.max(vw, visualW) + "px";
+        sizer.style.height = visualH + "px";
+      }
+
+      function toggleDesktopView(enable) {
+        isDesktopView = typeof enable === "boolean" ? enable : !isDesktopView;
+        try { localStorage.setItem(STORAGE_VIEW_MODE, isDesktopView ? "desktop" : "mobile"); } catch (e) {}
+        applyDesktopViewportLayout();
+        showToast(isDesktopView ? "Desktop-Ansicht aktiviert" : "Mobil-Ansicht aktiviert");
+      }
+
+      function bindDesktopZoomEvents() {
+        try {
+          isDesktopView = localStorage.getItem(STORAGE_VIEW_MODE) === "desktop";
+          const savedZoom = localStorage.getItem(STORAGE_DESKTOP_ZOOM);
+          if (savedZoom === "auto" || !savedZoom) {
+            desktopZoomAuto = true;
+          } else {
+            const num = Number(savedZoom);
+            if (isFinite(num) && num >= 22 && num <= 100) {
+              desktopZoomAuto = false;
+              desktopZoomPct = Math.round(num);
+            }
+          }
+        } catch (e) {}
+
+        document.getElementById("btn-view-mode").addEventListener("click", () => toggleDesktopView());
+        document.getElementById("dz-to-mobile").addEventListener("click", () => toggleDesktopView(false));
+
+        const setManualZoom = (pct) => {
+          desktopZoomAuto = false;
+          desktopZoomPct = Math.max(22, Math.min(100, Math.round(pct)));
+          try { localStorage.setItem(STORAGE_DESKTOP_ZOOM, String(desktopZoomPct)); } catch (e) {}
+          applyDesktopViewportLayout();
+        };
+
+        document.getElementById("dz-slider").addEventListener("input", e => setManualZoom(Number(e.target.value)));
+        document.getElementById("dz-out").addEventListener("click", () => setManualZoom(desktopZoomPct - 4));
+        document.getElementById("dz-in").addEventListener("click", () => setManualZoom(desktopZoomPct + 4));
+        document.getElementById("dz-auto").addEventListener("click", () => {
+          desktopZoomAuto = true;
+          try { localStorage.setItem(STORAGE_DESKTOP_ZOOM, "auto"); } catch (e) {}
+          applyDesktopViewportLayout();
+          showToast("Zoom exakt an Bildschirmbreite angepasst");
+        });
+
+        window.addEventListener("resize", () => {
+          if (isDesktopView) applyDesktopViewportLayout();
+        });
+
+        if (typeof ResizeObserver !== "undefined") {
+          const ro = new ResizeObserver(() => {
+            if (isDesktopView) applyDesktopViewportLayout();
+          });
+          ro.observe(document.getElementById("page-stage"));
+        }
+      }
+
       function init() {
         loadState();
         syncRateInputsFromActive();
@@ -3324,7 +3632,9 @@
         updateCalcBLabel();
         updateMarkVisibility();
         bindEvents();
+        bindDesktopZoomEvents();
         updateRateDisplays();
+        applyDesktopViewportLayout();
       }
 
       init();
