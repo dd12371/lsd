@@ -841,69 +841,11 @@
       width: 100%;
     }
     :root.desktop-view .container {
-      padding: 18px 16px 86px;
-    }
-
-    /* Unskalierte Steuerleiste unten im Desktop-Modus */
-    .desktop-zoom-bar {
-      position: fixed;
-      bottom: 10px;
-      left: 8px;
-      right: 8px;
-      max-width: 480px;
-      margin: 0 auto;
-      z-index: 950;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 10px;
-      border-radius: 12px;
-      background: rgba(17, 24, 39, 0.94);
-      color: #f8fafc;
-      border: 1px solid rgba(212, 167, 74, 0.5);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
-      backdrop-filter: blur(10px);
-      font-size: 13px;
-    }
-    .desktop-zoom-bar .dz-btn {
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(255, 255, 255, 0.1);
-      color: #ffffff;
-      border-radius: 7px;
-      padding: 5px 9px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .desktop-zoom-bar .dz-btn-primary {
-      background: #c89b3c;
-      color: #111317;
-      border-color: #c89b3c;
-    }
-    .desktop-zoom-bar input[type="range"] {
-      flex: 1;
-      min-width: 56px;
-      width: auto;
-      padding: 0;
-      border: none;
-      background: transparent;
-      accent-color: #fbbf24;
-      cursor: pointer;
-    }
-    .desktop-zoom-bar .dz-pct {
-      min-width: 42px;
-      text-align: center;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 700;
-      color: #fde68a;
-      flex-shrink: 0;
+      padding: 18px 16px 60px;
     }
 
     @media print {
-      .top-spectrum-bar, .topbar, .no-print, .desktop-zoom-bar { display: none !important; }
+      .top-spectrum-bar, .topbar, .no-print { display: none !important; }
       #stage-scroll-host, #stage-sizer, #page-stage {
         width: auto !important;
         height: auto !important;
@@ -1035,11 +977,9 @@
               <strong>Wechselkurs-Profile importieren</strong>
               <button type="button" id="btn-import-close" class="btn btn-sm">Schließen</button>
             </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:8px;">
               <button type="button" id="btn-choose-file" class="btn btn-sm">JSON-Datei auswählen</button>
-              <label class="check-pill">
-                <input type="checkbox" id="import-replace-check" /> Bestehende eigene Profile ersetzen (sonst ergänzen)
-              </label>
+              <span class="hint">Alle Profile im Code werden importiert; bestehende und neu erstellte Profile bleiben immer erhalten.</span>
             </div>
             <textarea id="import-json-text" rows="4" class="mono" placeholder="JSON-Daten hier einfügen oder oben Datei auswählen..."></textarea>
             <div style="margin-top:8px;">
@@ -1523,15 +1463,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <div id="desktop-zoom-bar" class="desktop-zoom-bar hidden no-print" role="region" aria-label="Desktop-Ansicht und Zoom">
-    <button type="button" id="dz-to-mobile" class="dz-btn dz-btn-primary">Mobil</button>
-    <button type="button" id="dz-out" class="dz-btn" title="Zoom verkleinern">−</button>
-    <input type="range" id="dz-slider" min="22" max="100" step="1" value="34" aria-label="Zoom-Faktor in Prozent" />
-    <span id="dz-pct" class="dz-pct">Auto</span>
-    <button type="button" id="dz-in" class="dz-btn" title="Zoom vergrößern">+</button>
-    <button type="button" id="dz-auto" class="dz-btn" title="Exakt an gesamte Handybreite anpassen">Auto</button>
-  </div>
-
   <script>
     (function () {
       "use strict";
@@ -1672,7 +1603,6 @@
       const STORAGE_ACTIVE = "lsd_ord_active_v3";
       const STORAGE_THEME = "lsd_ord_theme_v3";
       const STORAGE_VIEW_MODE = "lsd_ord_view_mode_v1";
-      const STORAGE_DESKTOP_ZOOM = "lsd_ord_desktop_zoom_v1";
 
       const DEFAULT_PROFILE = {
         id: "standard-doc",
@@ -1698,8 +1628,7 @@
       let refFilter = "all";
       let refQuery = "";
       let isDesktopView = false;
-      let desktopZoomAuto = true;
-      let desktopZoomPct = 34;
+      let editingProfileId = null;
 
       /* =========================================================
          3. PARSING, REGELN & FORMATIERUNG
@@ -2646,9 +2575,28 @@
         return true;
       }
 
+      function buildMinCircOptionsHtml(selectedMinDenare) {
+        const curMin = normalizeMinCircDenare(selectedMinDenare);
+        const groups = getMinCircOptions();
+        let html = `<option value="0"${curMin <= 0 ? " selected" : ""}>Alle Münzen im Umlauf (keine Grenze)</option>`;
+        let matched = curMin <= 0;
+        for (const g of groups) {
+          const isSel = !matched && Math.abs(g.d - curMin) < 1e-9;
+          if (isSel) matched = true;
+          const unitTxt = g.lsdLabel && g.pLabel
+            ? `${g.lsdLabel} / ${g.pLabel}`
+            : (g.lsdLabel || g.pLabel);
+          html += `<option value="${g.d}"${isSel ? " selected" : ""}>${escapeHtml(g.names.join(" / "))} – ${escapeHtml(unitTxt)}</option>`;
+        }
+        if (!matched) {
+          html += `<option value="${curMin}" selected>Benutzerdefiniert: ${escapeHtml(formatLsdPretty(curMin))}</option>`;
+        }
+        return html;
+      }
+
       function renderProfiles() {
         const container = document.getElementById("profile-list");
-        container.innerHTML = profiles.map(p => {
+        container.innerHTML = profiles.map((p, idx) => {
           const pMin = normalizeMinCircDenare(p.minCircDenare);
           const isActive = p.id === activeRate.profileId &&
             Math.abs(p.euroAmount - activeRate.euroAmount) < 1e-9 &&
@@ -2656,8 +2604,46 @@
             Math.abs(pMin - getMinCircDenare()) < 1e-9;
           const epd = p.euroAmount / p.denareRate;
           const minTxt = pMin > 0 ? `Min: ${getMinCircLabel(pMin)}` : "Min: Alle Münzen";
+          const isEditing = editingProfileId === p.id;
+          const isFirst = idx === 0;
+          const isLast = idx === profiles.length - 1;
+
+          if (isEditing) {
+            return `
+              <div class="profile-item ${isActive ? "active" : ""}" data-prof-card="${escapeAttr(p.id)}">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                  <strong style="font-size:0.86rem;">Profil bearbeiten</strong>
+                  ${isActive ? '<span class="badge badge-lsd">Aktiv</span>' : ""}
+                </div>
+                <div>
+                  <label class="field-label" style="margin-bottom:2px;">Bezeichnung</label>
+                  <input type="text" data-edit-field="name" value="${escapeAttr(p.name)}" />
+                </div>
+                <div class="grid-2" style="gap:8px;">
+                  <div>
+                    <label class="field-label" style="margin-bottom:2px;">Euro (€)</label>
+                    <input type="text" inputmode="decimal" data-edit-field="euro" value="${escapeAttr(formatNumDE(p.euroAmount, 2, 6))}" />
+                  </div>
+                  <div>
+                    <label class="field-label" style="margin-bottom:2px;">£sd-Einheit</label>
+                    <input type="text" data-edit-field="lsd" value="${escapeAttr(p.lsdInput)}" />
+                  </div>
+                </div>
+                <div>
+                  <label class="field-label" style="margin-bottom:2px;">Kleinste Umlaufmünze</label>
+                  <select data-edit-field="min">${buildMinCircOptionsHtml(pMin)}</select>
+                </div>
+                <div class="alert alert-err hidden" data-edit-error style="margin-top:2px; padding:6px 9px; font-size:0.78rem;"></div>
+                <div class="profile-actions">
+                  <button type="button" class="btn btn-sm btn-primary" data-prof-act="save-edit" data-id="${escapeAttr(p.id)}">Speichern</button>
+                  <button type="button" class="btn btn-sm" data-prof-act="cancel-edit" data-id="${escapeAttr(p.id)}">Abbrechen</button>
+                </div>
+              </div>
+            `;
+          }
+
           return `
-            <div class="profile-item ${isActive ? "active" : ""}">
+            <div class="profile-item ${isActive ? "active" : ""}" data-prof-card="${escapeAttr(p.id)}">
               <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
                 <div class="profile-name">${escapeHtml(p.name)}</div>
                 ${isActive ? '<span class="badge badge-lsd">Aktiv</span>' : ""}
@@ -2665,9 +2651,11 @@
               <div class="profile-meta">${formatEuro(p.euroAmount)} = ${escapeHtml(p.lsdInput)} (£1 = ${formatEuro(240 * epd)})</div>
               <div class="profile-meta">${escapeHtml(minTxt)}</div>
               <div class="profile-actions">
-                <button type="button" class="btn btn-sm ${isActive ? "btn-primary" : ""}" data-prof-act="use" data-id="${p.id}">Aktivieren</button>
-                <button type="button" class="btn btn-sm" data-prof-act="rename" data-id="${p.id}">Umbenennen</button>
-                ${!p.isDefault ? `<button type="button" class="btn btn-sm btn-danger" data-prof-act="del" data-id="${p.id}">Löschen</button>` : ""}
+                <button type="button" class="btn btn-sm ${isActive ? "btn-primary" : ""}" data-prof-act="use" data-id="${escapeAttr(p.id)}">Aktivieren</button>
+                <button type="button" class="btn btn-sm" data-prof-act="edit" data-id="${escapeAttr(p.id)}">Bearbeiten</button>
+                <button type="button" class="btn btn-sm" data-prof-act="up" data-id="${escapeAttr(p.id)}" title="Nach oben verschieben"${isFirst ? " disabled" : ""}>↑</button>
+                <button type="button" class="btn btn-sm" data-prof-act="down" data-id="${escapeAttr(p.id)}" title="Nach unten verschieben"${isLast ? " disabled" : ""}>↓</button>
+                ${!p.isDefault ? `<button type="button" class="btn btn-sm btn-danger" data-prof-act="del" data-id="${escapeAttr(p.id)}">Löschen</button>` : ""}
               </div>
             </div>
           `;
@@ -2676,11 +2664,12 @@
 
       function handleProfileAction(e) {
         const btn = e.target.closest("button[data-prof-act]");
-        if (!btn) return;
+        if (!btn || btn.disabled) return;
         const act = btn.dataset.profAct;
         const id = btn.dataset.id;
-        const prof = profiles.find(p => p.id === id);
-        if (!prof) return;
+        const idx = profiles.findIndex(p => p.id === id);
+        if (idx < 0) return;
+        const prof = profiles[idx];
 
         if (act === "use") {
           activeRate = {
@@ -2690,23 +2679,83 @@
             minCircDenare: normalizeMinCircDenare(prof.minCircDenare),
             profileId: prof.id
           };
+          editingProfileId = null;
           saveState();
           syncRateInputsFromActive();
           updateRateDisplays();
           renderProfiles();
           showToast(`Profil „${prof.name}“ aktiviert`);
-        } else if (act === "rename") {
-          const neu = prompt("Neue Bezeichnung für das Wechselkurs-Profil:", prof.name);
-          if (neu && neu.trim()) {
-            prof.name = neu.trim();
-            saveState();
-            renderProfiles();
-            showToast("Profil umbenannt");
+        } else if (act === "edit") {
+          editingProfileId = prof.id;
+          renderProfiles();
+        } else if (act === "cancel-edit") {
+          editingProfileId = null;
+          renderProfiles();
+        } else if (act === "save-edit") {
+          const card = btn.closest("[data-prof-card]");
+          const errEl = card.querySelector("[data-edit-error]");
+          const nameVal = card.querySelector('[data-edit-field="name"]').value.trim();
+          const euroVal = parseGermanNumber(card.querySelector('[data-edit-field="euro"]').value);
+          const lsdStr = card.querySelector('[data-edit-field="lsd"]').value.trim();
+          const lsdParsed = parseLsdSlash(lsdStr);
+          const minVal = normalizeMinCircDenare(card.querySelector('[data-edit-field="min"]').value);
+
+          if (!nameVal) {
+            errEl.textContent = "Bitte eine Profilbezeichnung angeben.";
+            errEl.classList.remove("hidden");
+            return;
           }
+          if (isNaN(euroVal) || euroVal <= 0) {
+            errEl.textContent = "Bitte einen gültigen positiven Euro-Betrag eingeben.";
+            errEl.classList.remove("hidden");
+            return;
+          }
+          if (!lsdParsed.ok || lsdParsed.totalDenare <= 0) {
+            errEl.textContent = lsdParsed.ok ? "Die £sd-Einheit muss größer als 0 sein." : lsdParsed.error;
+            errEl.classList.remove("hidden");
+            return;
+          }
+
+          const wasActive = activeRate.profileId === prof.id;
+          prof.name = nameVal;
+          prof.euroAmount = euroVal;
+          prof.lsdInput = lsdStr;
+          prof.denareRate = lsdParsed.totalDenare;
+          prof.minCircDenare = minVal;
+          editingProfileId = null;
+
+          if (wasActive) {
+            activeRate = {
+              euroAmount: prof.euroAmount,
+              lsdInput: prof.lsdInput,
+              denareRate: prof.denareRate,
+              minCircDenare: prof.minCircDenare,
+              profileId: prof.id
+            };
+            syncRateInputsFromActive();
+            updateRateDisplays();
+          }
+
+          saveState();
+          renderProfiles();
+          showToast(`Profil „${prof.name}“ aktualisiert`);
+        } else if (act === "up" && idx > 0) {
+          const tmp = profiles[idx - 1];
+          profiles[idx - 1] = profiles[idx];
+          profiles[idx] = tmp;
+          saveState();
+          renderProfiles();
+        } else if (act === "down" && idx < profiles.length - 1) {
+          const tmp = profiles[idx + 1];
+          profiles[idx + 1] = profiles[idx];
+          profiles[idx] = tmp;
+          saveState();
+          renderProfiles();
         } else if (act === "del") {
           if (!confirm(`Möchten Sie das Wechselkurs-Profil „${prof.name}“ wirklich löschen?`)) return;
           profiles = profiles.filter(p => p.id !== id);
           if (activeRate.profileId === id) activeRate.profileId = null;
+          if (editingProfileId === id) editingProfileId = null;
           saveState();
           renderProfiles();
           showToast("Profil gelöscht");
@@ -3532,12 +3581,19 @@
       }
 
       function exportProfilesJson() {
+        const exportProfiles = profiles.map(p => ({
+          ...p,
+          minCircDenare: normalizeMinCircDenare(p.minCircDenare)
+        }));
         const payload = {
           system: "Deutsche Pfund-Schilling-Pfennig-Ordnung",
-          version: 3,
+          version: 4,
           exportedAt: new Date().toISOString(),
-          activeRate,
-          profiles
+          activeRate: {
+            ...activeRate,
+            minCircDenare: normalizeMinCircDenare(activeRate.minCircDenare)
+          },
+          profiles: exportProfiles
         };
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
         const url = URL.createObjectURL(blob);
@@ -3548,10 +3604,17 @@
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
-        showToast("Wechselkurs-Profile als JSON exportiert");
+        showToast(`${exportProfiles.length} Profil(e) in aktueller Reihenfolge exportiert`);
       }
 
-      function executeImportJson(rawText, replaceExisting) {
+      function isSameProfileContent(a, b) {
+        return a.name.trim() === b.name.trim() &&
+          Math.abs(a.euroAmount - b.euroAmount) < 1e-9 &&
+          Math.abs(a.denareRate - b.denareRate) < 1e-9 &&
+          Math.abs(normalizeMinCircDenare(a.minCircDenare) - normalizeMinCircDenare(b.minCircDenare)) < 1e-9;
+      }
+
+      function executeImportJson(rawText) {
         const fb = document.getElementById("import-feedback");
         let data;
         try {
@@ -3567,8 +3630,10 @@
           return;
         }
 
-        const validIncoming = [];
-        const idMap = {};
+        let addedCount = 0;
+        let skippedExactCount = 0;
+
+        // Alles im Code importieren; bestehende und zwischenzeitlich neu erstellte Profile bleiben unberührt
         for (const item of incomingList) {
           if (!item || typeof item.name !== "string") continue;
           const euro = Number(item.euroAmount);
@@ -3576,54 +3641,45 @@
           const parsed = parseLsdSlash(lsdStr);
           const denare = parsed.ok ? parsed.totalDenare : Number(item.denareRate);
           const minCircDenare = normalizeMinCircDenare(item.minCircDenare);
-          if (isFinite(euro) && euro > 0 && isFinite(denare) && denare > 0) {
-            const newId = item.isDefault ? "standard-doc" : ("imp-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7));
-            if (item.id) idMap[item.id] = newId;
-            validIncoming.push({
-              id: newId,
-              name: item.name.trim() || "Importiertes Profil",
-              euroAmount: euro,
-              lsdInput: lsdStr || formatLsdSlash(denare),
-              denareRate: denare,
-              minCircDenare,
-              isDefault: Boolean(item.isDefault)
-            });
+          if (!isFinite(euro) || euro <= 0 || !isFinite(denare) || denare <= 0) continue;
+
+          const candidate = {
+            name: item.name.trim() || "Importiertes Profil",
+            euroAmount: euro,
+            lsdInput: lsdStr || formatLsdSlash(denare),
+            denareRate: denare,
+            minCircDenare
+          };
+
+          const exactExisting = profiles.find(p => isSameProfileContent(p, candidate));
+          if (exactExisting) {
+            skippedExactCount++;
+            continue;
           }
+
+          // Keine bestehende ID überschreiben: falls ID schon vergeben ist, neue eindeutige ID erzeugen
+          let newId = item.id && typeof item.id === "string" && !profiles.some(p => p.id === item.id)
+            ? item.id
+            : ("imp-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7));
+
+          profiles.push({
+            id: newId,
+            ...candidate,
+            isDefault: false
+          });
+          addedCount++;
         }
 
-        if (validIncoming.length === 0) {
+        if (addedCount === 0 && skippedExactCount === 0) {
           fb.innerHTML = `<div class="alert alert-err">Keine gültigen Wechselkurs-Einträge im Import gefunden.</div>`;
           return;
-        }
-
-        if (replaceExisting) {
-          profiles = [{ ...DEFAULT_PROFILE }, ...validIncoming.filter(p => !p.isDefault)];
-        } else {
-          for (const inc of validIncoming) {
-            if (!inc.isDefault) profiles.push(inc);
-          }
-        }
-
-        if (data.activeRate && data.activeRate.euroAmount > 0 && data.activeRate.denareRate > 0) {
-          const impEuro = Number(data.activeRate.euroAmount);
-          const impDenare = Number(data.activeRate.denareRate);
-          const impMin = normalizeMinCircDenare(data.activeRate.minCircDenare);
-          const mappedId = data.activeRate.profileId ? idMap[data.activeRate.profileId] : null;
-          activeRate = {
-            euroAmount: impEuro,
-            lsdInput: String(data.activeRate.lsdInput || formatLsdSlash(impDenare)),
-            denareRate: impDenare,
-            minCircDenare: impMin,
-            profileId: mappedId || findMatchingProfileId(impEuro, impDenare, impMin)
-          };
-          syncRateInputsFromActive();
         }
 
         saveState();
         renderProfiles();
         updateRateDisplays();
-        fb.innerHTML = `<div class="alert alert-ok">${validIncoming.length} Profil(e) erfolgreich importiert.</div>`;
-        showToast("Profile importiert");
+        fb.innerHTML = `<div class="alert alert-ok">${addedCount} neue(s) Profil(e) importiert${skippedExactCount > 0 ? `, ${skippedExactCount} identische(s) bereits vorhanden` : ""}. Alle bestehenden und neu erstellten Profile blieben unverändert erhalten.</div>`;
+        showToast(`${addedCount} Profil(e) importiert`);
       }
 
       /* =========================================================
@@ -3727,8 +3783,7 @@
         });
         document.getElementById("btn-import-confirm").addEventListener("click", () => {
           const raw = document.getElementById("import-json-text").value.trim();
-          const replace = document.getElementById("import-replace-check").checked;
-          executeImportJson(raw, replace);
+          executeImportJson(raw);
         });
 
         // Genauigkeits-Umschalter (Genauer Wert / Gerundet)
@@ -3922,14 +3977,10 @@
         const scrollHost = document.getElementById("stage-scroll-host");
         const sizer = document.getElementById("stage-sizer");
         const stage = document.getElementById("page-stage");
-        const zoomBar = document.getElementById("desktop-zoom-bar");
         const viewBtn = document.getElementById("btn-view-mode");
-        const slider = document.getElementById("dz-slider");
-        const pctEl = document.getElementById("dz-pct");
 
         if (!isDesktopView) {
           root.classList.remove("desktop-view");
-          zoomBar.classList.add("hidden");
           viewBtn.textContent = "Desktop-Ansicht";
           stage.style.width = "";
           stage.style.transform = "";
@@ -3940,34 +3991,19 @@
         }
 
         root.classList.add("desktop-view");
-        zoomBar.classList.remove("hidden");
         viewBtn.textContent = "Mobil-Ansicht";
 
         const vw = Math.max(280, document.documentElement.clientWidth || window.innerWidth);
         const TARGET_DESKTOP_W = 1160;
-        const MIN_DESKTOP_W = 980;
+        const scale = Math.min(1, vw / TARGET_DESKTOP_W);
+        const stageWidth = Math.max(TARGET_DESKTOP_W, vw / scale);
 
-        let scale;
-        if (desktopZoomAuto) {
-          scale = Math.min(1, vw / TARGET_DESKTOP_W);
-          desktopZoomPct = Math.max(22, Math.min(100, Math.round(scale * 100)));
-          pctEl.textContent = `${desktopZoomPct}%`;
-        } else {
-          scale = Math.max(0.22, Math.min(1, desktopZoomPct / 100));
-          pctEl.textContent = `${Math.round(scale * 100)}%`;
-        }
-        slider.value = String(desktopZoomPct);
-
-        // Solange vw / scale >= 980px: exakte Füllung von 100 % der Handybreite (kein Rand-Überstand, kein Abschneiden).
-        // Bei stärkerem Hineinzoomen bleibt 980px Mindestbreite erhalten und #stage-scroll-host lässt sauber schwenken.
-        const stageWidth = Math.max(MIN_DESKTOP_W, vw / scale);
         stage.style.width = stageWidth + "px";
         stage.style.transform = `scale(${scale})`;
 
-        const visualW = Math.round(stageWidth * scale);
-        const visualH = Math.ceil(stage.scrollHeight * scale);
-        sizer.style.width = Math.max(vw, visualW) + "px";
-        sizer.style.height = visualH + "px";
+        sizer.style.width = vw + "px";
+        sizer.style.height = Math.ceil(stage.scrollHeight * scale) + "px";
+        scrollHost.scrollLeft = 0;
       }
 
       function toggleDesktopView(enable) {
@@ -3980,37 +4016,9 @@
       function bindDesktopZoomEvents() {
         try {
           isDesktopView = localStorage.getItem(STORAGE_VIEW_MODE) === "desktop";
-          const savedZoom = localStorage.getItem(STORAGE_DESKTOP_ZOOM);
-          if (savedZoom === "auto" || !savedZoom) {
-            desktopZoomAuto = true;
-          } else {
-            const num = Number(savedZoom);
-            if (isFinite(num) && num >= 22 && num <= 100) {
-              desktopZoomAuto = false;
-              desktopZoomPct = Math.round(num);
-            }
-          }
         } catch (e) {}
 
         document.getElementById("btn-view-mode").addEventListener("click", () => toggleDesktopView());
-        document.getElementById("dz-to-mobile").addEventListener("click", () => toggleDesktopView(false));
-
-        const setManualZoom = (pct) => {
-          desktopZoomAuto = false;
-          desktopZoomPct = Math.max(22, Math.min(100, Math.round(pct)));
-          try { localStorage.setItem(STORAGE_DESKTOP_ZOOM, String(desktopZoomPct)); } catch (e) {}
-          applyDesktopViewportLayout();
-        };
-
-        document.getElementById("dz-slider").addEventListener("input", e => setManualZoom(Number(e.target.value)));
-        document.getElementById("dz-out").addEventListener("click", () => setManualZoom(desktopZoomPct - 4));
-        document.getElementById("dz-in").addEventListener("click", () => setManualZoom(desktopZoomPct + 4));
-        document.getElementById("dz-auto").addEventListener("click", () => {
-          desktopZoomAuto = true;
-          try { localStorage.setItem(STORAGE_DESKTOP_ZOOM, "auto"); } catch (e) {}
-          applyDesktopViewportLayout();
-          showToast("Zoom exakt an Bildschirmbreite angepasst");
-        });
 
         window.addEventListener("resize", () => {
           if (isDesktopView) applyDesktopViewportLayout();
