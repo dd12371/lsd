@@ -760,22 +760,136 @@
     .mini-table th, .mini-table td { padding: 5px 8px; border-bottom: 1px solid var(--border); }
     .mini-table th { background: var(--bg-subtle); text-align: left; }
 
-    .tray-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-    .tray-chip {
-      display: inline-flex;
+    /* Geldbeutel-Filter (Abschnitt 2) */
+    .wallet-filter-box {
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+    .wallet-filter-head {
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 13px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 700;
+      user-select: none;
+    }
+    .wallet-filter-head:hover { background: rgba(200, 155, 60, 0.08); }
+    .wallet-filter-body {
+      padding: 12px 13px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-elevated);
+    }
+    .wallet-chip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
       gap: 6px;
-      padding: 5px 9px;
+      margin-top: 10px;
+    }
+    .wallet-chip {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: border-color 0.12s, opacity 0.12s;
+    }
+    .wallet-chip.is-off { opacity: 0.48; background: transparent; }
+    .wallet-chip input { width: auto; flex-shrink: 0; accent-color: var(--brand-gold); }
+    .wallet-chip-val { margin-left: auto; font-family: var(--font-mono); font-size: 0.73rem; font-weight: 700; white-space: nowrap; }
+
+    /* Strukturierte Handkasse */
+    .tray-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+    .tray-sections { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
+    details.tray-group {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--bg-elevated);
+      overflow: hidden;
+    }
+    details.tray-group > summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 11px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--bg-subtle);
+      user-select: none;
+    }
+    details.tray-group > summary::-webkit-details-marker { display: none; }
+    details.tray-group > summary::after { content: "▾"; font-size: 0.75rem; color: var(--text-muted); transition: transform 0.15s; }
+    details.tray-group[open] > summary::after { transform: rotate(180deg); }
+    .tray-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 6px;
+      padding: 8px;
+    }
+    .tray-chip {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 9px;
       border-radius: 8px;
       border: 1px solid var(--border-strong);
       background: var(--bg-elevated);
+      color: var(--text);
       cursor: pointer;
       font-size: 0.78rem;
       font-weight: 600;
-      transition: transform 0.08s;
+      text-align: left;
+      width: 100%;
+      transition: transform 0.08s, background 0.12s, border-color 0.12s;
     }
-    .tray-chip:active { transform: scale(0.97); }
-    .tray-chip:hover { background: var(--bg-subtle); }
+    .tray-chip > span.tray-chip-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .tray-chip > strong.tray-chip-val { margin-left: auto; font-size: 0.74rem; white-space: nowrap; }
+    .tray-chip:active { transform: scale(0.98); }
+    .tray-chip:hover { background: var(--bg-subtle); border-color: var(--brand-gold); }
+    .tray-selected-box {
+      margin-top: 14px;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      background: var(--bg-elevated);
+      padding: 12px 14px;
+    }
+    .tray-selected-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .inline-token { display: inline-flex; align-items: center; gap: 6px; vertical-align: middle; }
 
     .alert { padding: 9px 13px; border-radius: 8px; font-size: 0.84rem; margin-top: 10px; }
     .alert-err { background: var(--danger-bg); color: var(--danger); border: 1px solid rgba(220,38,38,0.3); }
@@ -928,19 +1042,51 @@
 
           <div class="eq-sign" aria-hidden="true">=</div>
 
-          <div class="box-lsd">
-            <span class="sys-label sys-label-lsd">£sd-Seite (Pfund / Schilling / Pfennig)</span>
-            <label class="field-label" for="rate-lsd-input">Beliebige £sd-Einheit (inkl. Vierling)</label>
-            <input id="rate-lsd-input" type="text" class="input-lg" value="0/0/1" />
-            <div class="hint">Format: <code>Pfund/Schilling/Pfennig</code> (z. B. <code>1/0/0</code> für £1, <code>0/0/1</code> für 1d, optional vierstellig inkl. Vierlingen <code>0/0/0/1</code>).</div>
-            <div id="rate-lsd-parsed" class="hint mono" style="margin-top:5px; font-weight:700; color:var(--lsd-accent-strong);"></div>
+          <div id="rate-right-box" class="box-lsd">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+              <span id="rate-right-badge" class="sys-label sys-label-lsd" style="margin:0;">£sd-Seite (Pfund / Schilling / Pfennig)</span>
+              <div class="tabs" role="tablist" aria-label="Eich-Kategorie">
+                <button type="button" class="tab-btn tab-lsd active" data-rate-mode="lsd">£sd</button>
+                <button type="button" class="tab-btn tab-dec" data-rate-mode="dec">Dezimal (£/p)</button>
+                <button type="button" class="tab-btn" data-rate-mode="coin">Münze</button>
+              </div>
+            </div>
+
+            <div id="rate-mode-lsd-wrap">
+              <label class="field-label" for="rate-lsd-input">Beliebige £sd-Einheit (inkl. Vierling)</label>
+              <input id="rate-lsd-input" type="text" class="input-lg" value="0/0/1" />
+              <div class="hint">Format: <code>Pfund/Schilling/Pfennig</code> (z. B. <code>1/0/0</code> für £1, <code>0/0/1</code> für 1d, optional vierstellig <code>0/0/0/1</code>).</div>
+            </div>
+
+            <div id="rate-mode-dec-wrap" class="hidden">
+              <label class="field-label" for="rate-dec-input">Dezimal-Gegenwert (Neue Pfund £ oder Neue Pfennig p)</label>
+              <div class="input-with-unit">
+                <input id="rate-dec-input" type="text" inputmode="decimal" class="input-lg" value="0,00417" />
+                <select id="rate-dec-unit" class="unit-select" aria-label="Dezimal-Eicheinheit">
+                  <option value="pounds">£ (Neue Pfund)</option>
+                  <option value="newp">p (Neue Pfennig)</option>
+                </select>
+              </div>
+              <div class="hint">1 £ (Dezimal) = 100p = 240d · 1p = 2,4d.</div>
+            </div>
+
+            <div id="rate-mode-coin-wrap" class="hidden">
+              <label class="field-label" for="rate-coin-select">Anzahl &amp; Münze / Nominal</label>
+              <div class="grid-2" style="gap:8px; grid-template-columns: minmax(90px, 0.42fr) 1fr;">
+                <input id="rate-coin-qty" type="text" inputmode="decimal" class="input-lg" value="1" aria-label="Anzahl der Münzen" />
+                <select id="rate-coin-select" aria-label="Ziel-Münze für Wechselkurs"></select>
+              </div>
+              <div class="hint">Beispiel: <code>30,00 € = 1 Dollar</code> oder <code>7,50 € = 2,5 Kreuzer</code>.</div>
+            </div>
+
+            <div id="rate-lsd-parsed" class="hint mono" style="margin-top:6px; font-weight:700; color:var(--lsd-accent-strong);"></div>
           </div>
         </div>
 
         <div id="rate-error" class="alert alert-err hidden"></div>
 
-        <div style="margin-top:14px; display:grid; grid-template-columns: minmax(260px, 1fr) auto; gap:12px; align-items:end;">
-          <div>
+        <div style="margin-top:14px; display:flex; flex-wrap:wrap; gap:12px; align-items:flex-end; justify-content:space-between;">
+          <div style="flex:1; min-width:240px;">
             <label class="field-label" for="min-circ-coin-select">Kleinste Münze im regulären Umlauf (alle Münzen darunter → Abschnitt 1.3)</label>
             <select id="min-circ-coin-select"></select>
           </div>
@@ -1006,8 +1152,8 @@
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
             <div class="tabs" role="tablist" aria-label="Anzeigegenauigkeit">
-              <button type="button" class="tab-btn active" data-precision-mode="exact">Genauer Wert (5 NK)</button>
-              <button type="button" class="tab-btn" data-precision-mode="rounded">Gerundet</button>
+              <button type="button" class="tab-btn active" data-precision-mode="rounded">Gerundet</button>
+              <button type="button" class="tab-btn" data-precision-mode="exact">Genauer Wert</button>
             </div>
             <label class="check-pill" style="background:var(--mark-bg); padding:6px 10px; border-radius:8px; border:1px solid var(--mark-border);">
               <input type="checkbox" id="opt-show-mark" checked />
@@ -1048,12 +1194,39 @@
 
         <div id="conv-error" class="alert alert-err hidden"></div>
 
+        <!-- Einstellungen für „Genauer Wert“ (nur bei Klick aktiv) -->
+        <div id="exact-precision-bar" class="hidden" style="margin-top:12px; padding:10px 13px; border:1px solid var(--border-strong); border-radius:10px; background:var(--bg-subtle); display:flex; flex-wrap:wrap; gap:14px; align-items:center;">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <label class="field-label" for="exact-decimals-select" style="margin:0; white-space:nowrap;">Nachkommastellen:</label>
+            <select id="exact-decimals-select" style="width:auto; padding:6px 10px;">
+              <option value="2">2 NK</option>
+              <option value="3">3 NK</option>
+              <option value="4">4 NK</option>
+              <option value="5" selected>5 NK</option>
+            </select>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <label class="field-label" for="exact-lsd-frac-select" style="margin:0; white-space:nowrap;">£sd-Bruchgenauigkeit:</label>
+            <select id="exact-lsd-frac-select" style="width:auto; padding:6px 10px;">
+              <option value="1">1d (ganzer Pfennig)</option>
+              <option value="2">½d</option>
+              <option value="4">¼d</option>
+              <option value="8">⅛d</option>
+              <option value="16">1/16d (As)</option>
+              <option value="32">1/32d (Semis)</option>
+              <option value="48">1/48d (Triens)</option>
+              <option value="64">1/64d (Quadrans)</option>
+              <option value="96">1/96d (Sextans)</option>
+              <option value="192" selected>1/192d (Uncia)</option>
+            </select>
+          </div>
+        </div>
+
         <!-- Ergebniskarten -->
         <div id="conv-results-grid" class="grid-4" style="margin-top:16px;">
           <div class="box-eur">
             <span class="sys-label sys-label-eur">Euro-Wert (€)</span>
             <div class="big-val eur-text" id="res-eur-main">0,00 €</div>
-            <div class="sub-readout" id="res-eur-sub">Basis: aktiver Wechselkurs</div>
           </div>
 
           <div class="box-lsd">
@@ -1067,19 +1240,15 @@
 
           <div class="box-dec">
             <span class="sys-label sys-label-dec">Dezimal (£ · Neue Pfennig p)</span>
-            <div class="big-val dec-text" id="res-dec-main">£0,00000</div>
+            <div class="big-val dec-text" id="res-dec-main">£0,000</div>
             <div class="sub-readout">
-              <span>Neue Pfennig: <strong class="mono" id="res-dec-newp">0,00000p</strong></span>
-              <span id="res-dec-mode-note">Exakt (5 Nachkommastellen)</span>
+              <span>Neue Pfennig: <strong class="mono" id="res-dec-newp">0,0p</strong></span>
             </div>
           </div>
 
           <div class="box-mark" id="res-mark-card">
             <span class="sys-label sys-label-mark">Verrechnungseinheit (Mark)</span>
-            <div class="big-val mark-text" id="res-mark-main">0 Mark</div>
-            <div class="sub-readout">
-              <span>1 Mark = <strong class="mono">13s 4d (160d)</strong></span>
-            </div>
+            <div class="big-val mark-text" id="res-mark-main">0,000 Mark</div>
           </div>
         </div>
 
@@ -1092,7 +1261,7 @@
               <option value="trad_full">Traditionelles £sd-System (inkl. historischer Auslaufmünzen 1.3)</option>
               <option value="semi_1">Halbdezimal I – Frühe Übergangsphase (5p/1s, 10p/2s, 50p/10s; ohne 2s 6d)</option>
               <option value="semi_2">Halbdezimal II – Gemischte Umstellungsphase (ohne 1d &amp; 3d; ½p, 1p, 2p eingeführt; 6d als 2½p)</option>
-              <option value="dec_only">Vollständiges Dezimalsystem (ausschließlich Dezimalmünzen 0,1p–50p)</option>
+              <option value="dec_only">Vollständiges Dezimalsystem (0,1p–50p; Mittelschicht inkl. Reichsadler 250p–2.000p)</option>
             </select>
             <div id="regime-phase-desc" class="hint" style="margin-top:6px;"></div>
           </div>
@@ -1117,6 +1286,29 @@
         </div>
 
         <div id="regime-rule-strip" class="regime-info-strip"></div>
+
+        <!-- Einklappbarer Geldbeutel-Filter -->
+        <div class="wallet-filter-box no-print" id="wallet-filter-box">
+          <div class="wallet-filter-head" id="wallet-filter-toggle" role="button" tabindex="0" aria-expanded="false">
+            <span>Geldbeutel-Filter: Verfügbare Münzen &amp; Banknoten dieser Kategorie auswählen</span>
+            <span style="display:inline-flex; align-items:center; gap:8px;">
+              <span class="badge badge-lsd mono" id="wallet-filter-count">Alle aktiv</span>
+              <span id="wallet-filter-arrow">▾</span>
+            </span>
+          </div>
+          <div class="wallet-filter-body hidden" id="wallet-filter-body">
+            <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center; justify-content:space-between;">
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                <button type="button" class="btn btn-sm btn-primary" data-wallet-preset="all">Alle auswählen</button>
+                <button type="button" class="btn btn-sm" data-wallet-preset="none">Keine</button>
+                <button type="button" class="btn btn-sm" data-wallet-preset="coins">Nur Münzen</button>
+                <button type="button" class="btn btn-sm" data-wallet-preset="notes">Nur Banknoten</button>
+              </div>
+              <span class="hint" style="margin:0;">Wirkt live im Hauptkonverter &amp; im Kassenrechner (rundet auf kleinste verfügbare Münze).</span>
+            </div>
+            <div class="wallet-chip-grid" id="wallet-chip-grid"></div>
+          </div>
+        </div>
 
         <!-- Stückelungs-Ausgabe -->
         <div id="breakdown-dual-grid" class="grid-2">
@@ -1252,13 +1444,13 @@
             </p>
           </div>
           <div class="tabs">
-            <button type="button" class="tab-btn active" data-tool-tab="ledger">£sd-Kassen- &amp; Rückgeldrechner</button>
-            <button type="button" class="tab-btn" data-tool-tab="tray">Münz- &amp; Noten-Baukasten („Handkasse“)</button>
+            <button type="button" class="tab-btn active" data-tool-tab="tray">Münz- &amp; Noten-Baukasten („Handkasse“)</button>
+            <button type="button" class="tab-btn" data-tool-tab="ledger">£sd-Kassen- &amp; Rückgeldrechner</button>
           </div>
         </div>
 
-        <!-- Werkzeug 1: Kassenrechner (auf 0 initialisiert) -->
-        <div id="tool-panel-ledger">
+        <!-- Werkzeug 2 (in den Hintergrund gerückt): Kassenrechner -->
+        <div id="tool-panel-ledger" class="hidden">
           <div class="grid-3" style="align-items:end;">
             <div class="box-lsd">
               <label class="field-label" for="calc-a">Betrag A / Gegeben (£/s/d)</label>
@@ -1317,24 +1509,25 @@
           </div>
         </div>
 
-        <!-- Werkzeug 2: Handkasse -->
-        <div id="tool-panel-tray" class="hidden">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+        <!-- Werkzeug 1 (Standard): Handkasse -->
+        <div id="tool-panel-tray">
+          <div class="tray-toolbar">
             <div class="tabs">
-              <button type="button" class="tab-btn tab-lsd active" data-tray-sys="lsd">£sd-Handkasse (inkl. Auslauf-, Gold- &amp; Notenbestand)</button>
-              <button type="button" class="tab-btn tab-dec" data-tray-sys="dec">Dezimal-Handkasse (Neupfennig &amp; Noten)</button>
+              <button type="button" class="tab-btn tab-lsd active" data-tray-sys="lsd">£sd-Handkasse</button>
+              <button type="button" class="tab-btn tab-dec" data-tray-sys="dec">Dezimal-Handkasse</button>
             </div>
+            <input id="tray-search" type="text" placeholder="Nominal suchen (z. B. Dollar, Reichsadler, £5)..." style="flex:1; min-width:200px; max-width:340px; padding:7px 10px; font-size:0.84rem;" />
             <button type="button" id="btn-tray-clear" class="btn btn-danger btn-sm">Aktuelle Kasse leeren</button>
           </div>
 
           <div id="tray-lsd-wrap" class="box-lsd">
-            <span class="sys-label sys-label-lsd">Alle £sd-Münzen, Banknoten &amp; Verrechnungseinheit „Mark“</span>
-            <div id="tray-lsd-palette" class="tray-grid"></div>
+            <span class="sys-label sys-label-lsd">£sd-Bestand nach Kategorien (Klick fügt +1 hinzu)</span>
+            <div id="tray-lsd-palette" class="tray-sections"></div>
           </div>
 
           <div id="tray-dec-wrap" class="box-dec hidden">
-            <span class="sys-label sys-label-dec">Dezimalmünzen, Banknoten &amp; Verrechnungseinheit „Mark“</span>
-            <div id="tray-dec-palette" class="tray-grid"></div>
+            <span class="sys-label sys-label-dec">Dezimal-Bestand nach Kategorien (Klick fügt +1 hinzu)</span>
+            <div id="tray-dec-palette" class="tray-sections"></div>
           </div>
 
           <div id="tray-results-grid" class="grid-4" style="margin-top:14px;">
@@ -1363,7 +1556,13 @@
             </div>
           </div>
 
-          <div id="tray-selected-list" class="piece-list" style="margin-top:12px;"></div>
+          <div class="tray-selected-box">
+            <div class="tray-selected-head">
+              <span>Aktueller Kassenbestand</span>
+              <span class="hint" style="margin:0;">Position nur mit rotem <strong>×</strong> löschen</span>
+            </div>
+            <div id="tray-selected-list" class="piece-list" style="margin-top:0;"></div>
+          </div>
 
           <div class="box-eur" style="margin-top:16px;">
             <span class="sys-label sys-label-eur">Umrechnung in einzelne Münzen / Einheiten (5 NK)</span>
@@ -1372,19 +1571,27 @@
                 <label class="field-label" for="rev-source-mode">Ausgangswert</label>
                 <select id="rev-source-mode">
                   <option value="tray">Aktuelle Handkassen-Summe</option>
-                  <option value="custom">Freier Betrag (z. B. 3,50 €, 5s, 0/5/0, 25p)</option>
+                  <option value="custom">Freier Betrag (z. B. 30,00 €, 5s, 0/5/0, 25p)</option>
+                  <option value="coin">Münze / Nominal (z. B. 2,5 Kreuzer, 1 Dollar)</option>
                 </select>
               </div>
               <div id="rev-custom-wrap" class="hidden">
                 <label class="field-label" for="rev-amount-input">Betrag &amp; Einheit</label>
                 <div class="input-with-unit">
-                  <input id="rev-amount-input" type="text" value="0" placeholder="z. B. 3,50 oder 5s" />
+                  <input id="rev-amount-input" type="text" value="0" placeholder="z. B. 30,00 oder 5s" />
                   <select id="rev-amount-unit" class="unit-select" aria-label="Eingabeeinheit">
                     <option value="eur">€</option>
                     <option value="lsd">£sd</option>
                     <option value="dec_p">p</option>
                     <option value="dec_l">£ (Dez.)</option>
                   </select>
+                </div>
+              </div>
+              <div id="rev-coin-wrap" class="hidden">
+                <label class="field-label" for="rev-source-coin-qty">Anzahl &amp; Ausgangsmünze</label>
+                <div style="display:grid; grid-template-columns:88px 1fr; gap:6px;">
+                  <input id="rev-source-coin-qty" type="text" inputmode="decimal" value="1" placeholder="z. B. 2,5" />
+                  <select id="rev-source-coin-select" aria-label="Ausgangsmünze"></select>
                 </div>
               </div>
               <div>
@@ -1486,79 +1693,79 @@
 
       const BASE_CIRC_COINS = [
         { id: "c-unc", name: "Uncia", alias: "Zwölftelas / Bellona", material: "Gusseisen (96,5 % Fe, 3,5 % C)", lsdCompact: "1/192d", d: 1 / 192, dLabel: "0,0052d", p: (1 / 192) / 2.4, pLabel: "0,0022p", sys: "lsd", kind: "coin", matClass: "mat-iron" },
-        { id: "c-sex", name: "Sextans", alias: "Sechstelas / Merkur", material: "Feinzink (99,9 % Zn, 0,1 % Cu)", lsdCompact: "1/96d", d: 1 / 96, dLabel: "0,0104d", p: (1 / 96) / 2.4, pLabel: "0,0043p", sys: "lsd", kind: "coin", matClass: "mat-zinc" },
-        { id: "c-qua", name: "Quadrans", alias: "Viertelas / Herkules", material: "Münzaluminium (97,0 % Al, 3,0 % Mg)", lsdCompact: "1/64d", d: 1 / 64, dLabel: "0,0156d", p: (1 / 64) / 2.4, pLabel: "0,0065p", sys: "lsd", kind: "coin", matClass: "mat-alu" },
-        { id: "c-tri", name: "Triens", alias: "Drittelas / Minerva", material: "Münzmessing (68,0 % Cu, 32,0 % Zn)", lsdCompact: "1/48d", d: 1 / 48, dLabel: "0,0208d", p: (1 / 48) / 2.4, pLabel: "0,0087p", sys: "lsd", kind: "coin", matClass: "mat-brass" },
-        { id: "c-sem", name: "Semis", alias: "Halber As / Iupiter", material: "Römisches Bleikupfer (95,0 % Cu, 5,0 % Pb)", lsdCompact: "1/32d", d: 1 / 32, dLabel: "0,0313d", p: (1 / 32) / 2.4, pLabel: "0,0130p", sys: "lsd", kind: "coin", matClass: "mat-leadcopper" },
-        { id: "c-vf", name: "As", alias: "Viertelvierling / Ianus", material: "Zinnbronze (92,0 % Cu, 8,0 % Sn)", lsdCompact: "1/16d", d: 1 / 16, dLabel: "0,0625d", p: (1 / 16) / 2.4, pLabel: "0,026p", sys: "lsd", kind: "coin", matClass: "mat-bronze" },
-        { id: "c-dup", name: "Dupondius", alias: "Halber Vierling / Fraktion", material: "Sondermessing (65,0 % Cu, 35,0 % Zn)", lsdCompact: "⅛d", d: 0.125, dLabel: "0,125d", p: 0.0520833333, pLabel: "0,052p", sys: "lsd", kind: "coin", matClass: "mat-brass" },
-        { id: "c-f", name: "Vierling", alias: "Sestertius / Faden / Kack", material: "Zinkbronze (90,0 % Cu, 8,0 % Zn, 2,0 % Sn)", lsdCompact: "¼d", d: 0.25, dLabel: "0,25d", p: 0.1041666667, pLabel: "0,104p", sys: "lsd", kind: "coin", matClass: "mat-bronze" },
-        { id: "c-hp", name: "Halber Pfennig", alias: "Quinarius / Hapenner / Muck", material: "Münzbronze (95,5 % Cu, 3,0 % Sn, 1,5 % Zn)", lsdCompact: "½d", d: 0.5, dLabel: "0,5d", p: 0.2083333333, pLabel: "0,208p", sys: "lsd", kind: "coin", matClass: "mat-bronze" },
-        { id: "c-1d", name: "Pfennig", alias: "Denarius / Kupfer", material: "Elektrolytkupfer (99,9 % Cu, 0,1 % Ag)", lsdCompact: "1d", d: 1, dLabel: "1d", p: 0.4166666667, pLabel: "0,417p", sys: "lsd", kind: "coin", matClass: "mat-copper" },
+        { id: "c-sex", name: "Sextans", alias: "Sechstelas / Merkur", material: "Verzinkter Kohlenstoffstahl (97,0 % Fe, 3,0 % Zn)", lsdCompact: "1/96d", d: 1 / 96, dLabel: "0,0104d", p: (1 / 96) / 2.4, pLabel: "0,0043p", sys: "lsd", kind: "coin", matClass: "mat-zinc" },
+        { id: "c-qua", name: "Quadrans", alias: "Viertelas / Herkules", material: "Feinzink (99,9 % Zn, 0,1 % Cu)", lsdCompact: "1/64d", d: 1 / 64, dLabel: "0,0156d", p: (1 / 64) / 2.4, pLabel: "0,0065p", sys: "lsd", kind: "coin", matClass: "mat-zinc" },
+        { id: "c-tri", name: "Triens", alias: "Drittelas / Minerva", material: "Messingplattierter Stahl (93,0 % Fe, 4,5 % Cu, 2,5 % Zn)", lsdCompact: "1/48d", d: 1 / 48, dLabel: "0,0208d", p: (1 / 48) / 2.4, pLabel: "0,0087p", sys: "lsd", kind: "coin", matClass: "mat-brass" },
+        { id: "c-sem", name: "Semis", alias: "Halber As / Iupiter", material: "Kupferplattierter Stahl (94,0 % Fe, 6,0 % Cu)", lsdCompact: "1/32d", d: 1 / 32, dLabel: "0,0313d", p: (1 / 32) / 2.4, pLabel: "0,0130p", sys: "lsd", kind: "coin", matClass: "mat-copper" },
+        { id: "c-vf", name: "As", alias: "Viertelvierling / Ianus", material: "Reinaluminium (99,5 % Al, 0,5 % Fe)", lsdCompact: "1/16d", d: 1 / 16, dLabel: "0,0625d", p: (1 / 16) / 2.4, pLabel: "0,026p", sys: "lsd", kind: "coin", matClass: "mat-alu" },
+        { id: "c-dup", name: "Dupondius", alias: "Halber Vierling / Fraktion", material: "Aluminium-Magnesium-Legierung (96,5 % Al, 3,5 % Mg)", lsdCompact: "⅛d", d: 0.125, dLabel: "0,125d", p: 0.0520833333, pLabel: "0,052p", sys: "lsd", kind: "coin", matClass: "mat-alu" },
+        { id: "c-f", name: "Vierling", alias: "Sestertius / Faden / Kack", material: "Sondermessing 63/37 (63,0 % Cu, 37,0 % Zn)", lsdCompact: "¼d", d: 0.25, dLabel: "0,25d", p: 0.1041666667, pLabel: "0,104p", sys: "lsd", kind: "coin", matClass: "mat-brass" },
+        { id: "c-hp", name: "Halber Pfennig", alias: "Quinarius / Hapenner / Muck", material: "Goldmessing / Prinzmetall (75,0 % Cu, 25,0 % Zn)", lsdCompact: "½d", d: 0.5, dLabel: "0,5d", p: 0.2083333333, pLabel: "0,208p", sys: "lsd", kind: "coin", matClass: "mat-brass" },
+        { id: "c-1d", name: "Pfennig", alias: "Denarius / Kupfer", material: "Bleikupfer (95,0 % Cu, 5,0 % Pb)", lsdCompact: "1d", d: 1, dLabel: "1d", p: 0.4166666667, pLabel: "0,417p", sys: "lsd", kind: "coin", matClass: "mat-leadcopper" },
         { id: "c-3d", name: "Kreuzer", alias: "Dreipfennig / Kenpenner", material: "Nickel-Messing (79,0 % Cu, 20,0 % Zn, 1,0 % Ni), zwölfeckig", lsdCompact: "3d", d: 3, dLabel: "3d", p: 1.25, pLabel: "1,25p", sys: "lsd", kind: "coin", matClass: "mat-brass" }
       ];
 
       const SILVER_CIRC_COINS = [
-        { id: "c-6d", name: "Sechser", alias: "Sechspfennig / Tanner", material: "400er Scheidesilber (40,0 % Ag, 55,0 % Cu, 5,0 % Zn)", lsdCompact: "6d", d: 6, dLabel: "6d", p: 2.5, pLabel: "2,5p", sys: "lsd", kind: "coin", matClass: "mat-billon" },
+        { id: "c-6d", name: "Sechser", alias: "Sechspfennig / Tanner", material: "400er Scheidesilber (40,0 % Ag, 54,0 % Cu, 6,0 % Zn)", lsdCompact: "6d", d: 6, dLabel: "6d", p: 2.5, pLabel: "2,5p", sys: "lsd", kind: "coin", matClass: "mat-billon" },
         { id: "c-1s", name: "Schilling", alias: "Solidus / Bob", material: "600er Kurrentsilber (60,0 % Ag, 40,0 % Cu)", lsdCompact: "1s", d: 12, dLabel: "12d", p: 5, pLabel: "5p", sys: "lsd", kind: "coin", matClass: "mat-midsilver" },
-        { id: "c-2s", name: "Florin", alias: "Zweischilling / Batzen", material: "750er Kurantsilber (75,0 % Ag, 25,0 % Cu)", lsdCompact: "2s", d: 24, dLabel: "24d", p: 10, pLabel: "10p", sys: "lsd", kind: "coin", matClass: "mat-silver" },
+        { id: "c-2s", name: "Florin", alias: "Zweischilling / Batzen", material: "720er Feinkurantsilber (72,0 % Ag, 28,0 % Cu)", lsdCompact: "2s", d: 24, dLabel: "24d", p: 10, pLabel: "10p", sys: "lsd", kind: "coin", matClass: "mat-silver" },
         { id: "c-2s6d", name: "Dollar", alias: "Halbkronenstück / Krüger", material: "835er Unionssilber (83,5 % Ag, 16,5 % Cu)", lsdCompact: "2s 6d", d: 30, dLabel: "30d", p: 12.5, pLabel: "12,5p", sys: "lsd", kind: "coin", matClass: "mat-silver" },
         { id: "c-5s", name: "Krone", alias: "Augustus / Fünfschilling", material: "925er Sterlingsilber (92,5 % Ag, 7,5 % Cu)", lsdCompact: "5s", d: 60, dLabel: "60d", p: 25, pLabel: "25p", sys: "lsd", kind: "coin", matClass: "mat-silver" }
       ];
 
       const HISTORICAL_RUNOUT_COINS = [
-        { id: "c-3f", name: "Drei Vierlinge", alias: "Dreiviertelpfennig", material: "200er Billon (20,0 % Ag, 80,0 % Cu)", lsdCompact: "¾d", d: 0.75, dLabel: "0,75d", p: 0.3125, pLabel: "0,313p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-billon" },
-        { id: "c-3hp", name: "Drei Halbpfennig", alias: "Trident", material: "225er Weißkupfer-Billon (22,5 % Ag, 72,5 % Cu, 5,0 % Zn)", lsdCompact: "1½d", d: 1.5, dLabel: "1,5d", p: 0.625, pLabel: "0,625p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-billon" },
-        { id: "c-2d", name: "Halbes Gros", alias: "Zweipfennig / Antoninian", material: "250er Billonsilber (25,0 % Ag, 75,0 % Cu)", lsdCompact: "2d", d: 2, dLabel: "2d", p: 2 / 2.4, pLabel: "0,833p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-billon" },
-        { id: "c-4d", name: "Gros", alias: "Vierpfennig / Böhm", material: "333er Teilkurantsilber (33,3 % Ag, 66,7 % Cu)", lsdCompact: "4d", d: 4, dLabel: "4d", p: 4 / 2.4, pLabel: "1,667p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-billon" },
-        { id: "c-10d", name: "Groschen", alias: "Silberzehner (24 Groschen = £1)", material: "500er Münzsilber (50,0 % Ag, 45,0 % Cu, 5,0 % Ni)", lsdCompact: "10d", d: 10, dLabel: "10d", p: 10 / 2.4, pLabel: "4,167p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-midsilver" },
-        { id: "c-qa", name: "Quinarius aureus", alias: "Cicero", material: "625er Lotsilber (62,5 % Ag, 37,5 % Cu)", lsdCompact: "1s ½d", d: 12.5, dLabel: "12,5d", p: 12.5 / 2.4, pLabel: "5,208p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-midsilver" },
-        { id: "c-aur", name: "Aureus", alias: "Crassus", material: "800er Kronensilber (80,0 % Ag, 20,0 % Cu)", lsdCompact: "2s 1d", d: 25, dLabel: "25d", p: 25 / 2.4, pLabel: "10,417p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-silver" },
-        { id: "c-4s", name: "Doppelter Florin", alias: "Caesar / Vierschilling", material: "900er Reichssilber (90,0 % Ag, 10,0 % Cu)", lsdCompact: "4s", d: 48, dLabel: "48d", p: 20, pLabel: "20p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-silver" }
+        { id: "c-3f", name: "Drei Vierlinge", alias: "Dreiviertelpfennig", material: "Arsenmessing / Weißmessing (78,0 % Cu, 20,0 % Zn, 2,0 % As)", lsdCompact: "¾d", d: 0.75, dLabel: "0,75d", p: 0.3125, pLabel: "0,313p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-tombac" },
+        { id: "c-3hp", name: "Drei Halbpfennig", alias: "Trident", material: "Hütten-Rotkupfer (98,5 % Cu, 1,5 % Zn)", lsdCompact: "1½d", d: 1.5, dLabel: "1,5d", p: 0.625, pLabel: "0,625p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-copper" },
+        { id: "c-2d", name: "Halbes Gros", alias: "Zweipfennig / Antoninian", material: "Elektrolytkupfer (99,9 % Cu, 0,1 % Ag)", lsdCompact: "2d", d: 2, dLabel: "2d", p: 2 / 2.4, pLabel: "0,833p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-copper" },
+        { id: "c-4d", name: "Gros", alias: "Vierpfennig / Böhm", material: "Zinnbronze 92/8 (92,0 % Cu, 8,0 % Sn)", lsdCompact: "4d", d: 4, dLabel: "4d", p: 4 / 2.4, pLabel: "1,667p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-bronze" },
+        { id: "c-10d", name: "Groschen", alias: "Silberzehner (24 Groschen = £1)", material: "510er Münzsilber (51,0 % Ag, 45,0 % Cu, 4,0 % Zn)", lsdCompact: "10d", d: 10, dLabel: "10d", p: 10 / 2.4, pLabel: "4,167p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-midsilver" },
+        { id: "c-qa", name: "Quinarius aureus", alias: "Cicero", material: "640er Lotsilber, goldgetönt (64,0 % Ag, 31,0 % Cu, 5,0 % Zn)", lsdCompact: "1s ½d", d: 12.5, dLabel: "12,5d", p: 12.5 / 2.4, pLabel: "5,208p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-midsilver" },
+        { id: "c-aur", name: "Aureus", alias: "Crassus", material: "760er Kronensilber (76,0 % Ag, 24,0 % Cu)", lsdCompact: "2s 1d", d: 25, dLabel: "25d", p: 25 / 2.4, pLabel: "10,417p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-silver" },
+        { id: "c-4s", name: "Doppelter Florin", alias: "Caesar / Vierschilling", material: "895er Reichssilber (89,5 % Ag, 10,5 % Cu)", lsdCompact: "4s", d: 48, dLabel: "48d", p: 20, pLabel: "20p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-silver" }
       ];
 
       const DECIMAL_COINS = [
-        { id: "d-01p", name: "Ein Mill", alias: "Zehntelcent / Leichtpfennig", material: "Aluminiumlegierung (97,5 % Al, 2,5 % Mg)", lsdCompact: "—", d: 0.24, dLabel: "0,24d", p: 0.1, pLabel: "0,1p", sys: "dec", kind: "coin", matClass: "mat-alu" },
-        { id: "d-02p", name: "Zwei Mill", alias: "Fünftelcent / Doppelmill", material: "Verzinkter Stahl (95,0 % Fe, 5,0 % Zn)", lsdCompact: "—", d: 0.48, dLabel: "0,48d", p: 0.2, pLabel: "0,2p", sys: "dec", kind: "coin", matClass: "mat-zinc" },
-        { id: "d-05p", name: "Fünf Mill", alias: "Halber Neupfennig / Dezimal-Hapenner", material: "Verkupferter Stahl (94,0 % Fe, 6,0 % Cu)", lsdCompact: "—", d: 1.2, dLabel: "1,2d", p: 0.5, pLabel: "0,5p", sys: "dec", kind: "coin", matClass: "mat-copper" },
-        { id: "d-1p", name: "Cent", alias: "Dezimalpfennig / Rotes Metall", material: "Dezimale Münzbronze (97,0 % Cu, 2,5 % Zn, 0,5 % Sn)", lsdCompact: "—", d: 2.4, dLabel: "2,4d", p: 1, pLabel: "1p", sys: "dec", kind: "coin", matClass: "mat-bronze" },
-        { id: "d-2p", name: "Zwei Neupfennig", alias: "Zweipfennigstück / Zweifacher Cent", material: "Tombak / Rotmessing (85,0 % Cu, 15,0 % Zn)", lsdCompact: "—", d: 4.8, dLabel: "4,8d", p: 2, pLabel: "2p", sys: "dec", kind: "coin", matClass: "mat-tombac" },
-        { id: "d-3p", name: "Buffalo", alias: "Drei Dezimalpfennig", material: "Kartuschmessing (70,0 % Cu, 30,0 % Zn)", lsdCompact: "—", d: 7.2, dLabel: "7,2d", p: 3, pLabel: "3p", sys: "dec", kind: "coin", matClass: "mat-brass" },
-        { id: "d-5p", name: "Nickel", alias: "Fünf Dezimalpfennig / Neuschilling / Halber Dime", material: "Aluminiumbronze (92,0 % Cu, 6,0 % Al, 2,0 % Ni)", lsdCompact: "1s (äquiv.)", d: 12, dLabel: "12d", p: 5, pLabel: "5p", sys: "dec", kind: "coin", matClass: "mat-alubronze" },
-        { id: "d-10p", name: "Dime", alias: "Zehn Dezimalpfennig / Neuflorin", material: "Nordisches Gold (89,0 % Cu, 5,0 % Al, 5,0 % Zn, 1,0 % Sn)", lsdCompact: "2s (äquiv.)", d: 24, dLabel: "24d", p: 10, pLabel: "10p", sys: "dec", kind: "coin", matClass: "mat-alubronze" },
-        { id: "d-125p", name: "Bit", alias: "Zwölfeinhalb Dezimalpfennig / Neudollar", material: "Neusilber / Alpaka (65,0 % Cu, 20,0 % Zn, 15,0 % Ni)", lsdCompact: "2s 6d (äquiv.)", d: 30, dLabel: "30d", p: 12.5, pLabel: "12,5p", sys: "dec", kind: "coin", matClass: "mat-nickelsilver" },
-        { id: "d-20p", name: "Zwanzig Neupfennig", alias: "Siebenkant-Zwanziger / Doppelter Dime", material: "Kupfernickel 84/16 (84,0 % Cu, 16,0 % Ni), siebeneckig", lsdCompact: "4s (äquiv.)", d: 48, dLabel: "48d", p: 20, pLabel: "20p", sys: "dec", kind: "coin", matClass: "mat-nickel" },
-        { id: "d-25p", name: "Quarter", alias: "Fünfundzwanzig Dezimalpfennig / Zwei Bits", material: "Kupfernickel 75/25 (75,0 % Cu, 25,0 % Ni), siebeneckig", lsdCompact: "5s (äquiv.)", d: 60, dLabel: "60d", p: 25, pLabel: "25p", sys: "dec", kind: "coin", matClass: "mat-nickel" },
+        { id: "d-01p", name: "Ein Mill", alias: "Zehntelcent / Leichtpfennig", material: "Aluminium-Mangan-Legierung (98,2 % Al, 1,8 % Mn)", lsdCompact: "—", d: 0.24, dLabel: "0,24d", p: 0.1, pLabel: "0,1p", sys: "dec", kind: "coin", matClass: "mat-alu" },
+        { id: "d-02p", name: "Zwei Mill", alias: "Fünftelcent / Doppelmill", material: "Kartuschmessing 70/30 (70,0 % Cu, 30,0 % Zn)", lsdCompact: "—", d: 0.48, dLabel: "0,48d", p: 0.2, pLabel: "0,2p", sys: "dec", kind: "coin", matClass: "mat-brass" },
+        { id: "d-05p", name: "Fünf Mill", alias: "Halber Neupfennig / Dezimal-Hapenner", material: "Tombak / Rotmessing (85,0 % Cu, 15,0 % Zn)", lsdCompact: "—", d: 1.2, dLabel: "1,2d", p: 0.5, pLabel: "0,5p", sys: "dec", kind: "coin", matClass: "mat-tombac" },
+        { id: "d-1p", name: "Cent", alias: "Dezimalpfennig / Rotes Metall", material: "Zinkbronze (95,5 % Cu, 3,0 % Zn, 1,5 % Sn)", lsdCompact: "—", d: 2.4, dLabel: "2,4d", p: 1, pLabel: "1p", sys: "dec", kind: "coin", matClass: "mat-bronze" },
+        { id: "d-2p", name: "Zwei Neupfennig", alias: "Zweipfennigstück / Zweifacher Cent", material: "Glockenbronze 80/20 (80,0 % Cu, 20,0 % Sn)", lsdCompact: "—", d: 4.8, dLabel: "4,8d", p: 2, pLabel: "2p", sys: "dec", kind: "coin", matClass: "mat-bronze" },
+        { id: "d-3p", name: "Buffalo", alias: "Drei Dezimalpfennig", material: "Aluminiumbronze (92,0 % Cu, 6,0 % Al, 2,0 % Ni)", lsdCompact: "—", d: 7.2, dLabel: "7,2d", p: 3, pLabel: "3p", sys: "dec", kind: "coin", matClass: "mat-alubronze" },
+        { id: "d-5p", name: "Nickel", alias: "Fünf Dezimalpfennig / Neuschilling / Halber Dime", material: "Nordisches Gold (89,0 % Cu, 5,0 % Al, 5,0 % Zn, 1,0 % Sn)", lsdCompact: "1s (äquiv.)", d: 12, dLabel: "12d", p: 5, pLabel: "5p", sys: "dec", kind: "coin", matClass: "mat-alubronze" },
+        { id: "d-10p", name: "Dime", alias: "Zehn Dezimalpfennig / Neuflorin", material: "Neusilber / Alpaka (65,0 % Cu, 20,0 % Zn, 15,0 % Ni)", lsdCompact: "2s (äquiv.)", d: 24, dLabel: "24d", p: 10, pLabel: "10p", sys: "dec", kind: "coin", matClass: "mat-nickelsilver" },
+        { id: "d-125p", name: "Bit", alias: "Zwölfeinhalb Dezimalpfennig / Neudollar", material: "Kupfernickel 84/16 (84,0 % Cu, 16,0 % Ni)", lsdCompact: "2s 6d (äquiv.)", d: 30, dLabel: "30d", p: 12.5, pLabel: "12,5p", sys: "dec", kind: "coin", matClass: "mat-nickel" },
+        { id: "d-20p", name: "Zwanzig Neupfennig", alias: "Siebenkant-Zwanziger / Doppelter Dime", material: "Kupfernickel 75/25 (75,0 % Cu, 25,0 % Ni), siebeneckig", lsdCompact: "4s (äquiv.)", d: 48, dLabel: "48d", p: 20, pLabel: "20p", sys: "dec", kind: "coin", matClass: "mat-nickel" },
+        { id: "d-25p", name: "Quarter", alias: "Fünfundzwanzig Dezimalpfennig / Zwei Bits", material: "Monel-Metall (67,0 % Ni, 30,0 % Cu, 3,0 % Fe/Mn), siebeneckig", lsdCompact: "5s (äquiv.)", d: 60, dLabel: "60d", p: 25, pLabel: "25p", sys: "dec", kind: "coin", matClass: "mat-nickel" },
         { id: "d-50p", name: "Halber Buck", alias: "Fünfzig Dezimalpfennig / Vier Bits / Halbpfundstück", material: "Reinnickel (99,5 % Ni, 0,5 % Mn), siebeneckig", lsdCompact: "10s (äquiv.)", d: 120, dLabel: "120d", p: 50, pLabel: "50p", sys: "dec", kind: "coin", matClass: "mat-nickel" },
         /* Dezimale Gold-Reichsadler (US-„Eagle“-Vorbild, für die dezimale Mittelschicht) */
-        { id: "g-2l10s", name: "Viertel-Reichsadler", alias: "Goldtaler / Quarter Eagle", material: "750er Kurrentgold (18 Karat: 75,0 % Au, 12,5 % Cu, 12,5 % Ag)", lsdCompact: "£ 2½ (äquiv.)", d: 600, dLabel: "600d", p: 250, pLabel: "250p", sys: "dec", kind: "coin", isDecimalGold: true, matClass: "mat-ambergold" },
-        { id: "g-5l", name: "Halber Reichsadler", alias: "Deutscher Kronprinz / Quintuple / Half Eagle", material: "840er Münzgold (20,16 Karat: 84,0 % Au, 8,0 % Cu, 8,0 % Ag)", lsdCompact: "£5 (äquiv.)", d: 1200, dLabel: "1.200d", p: 500, pLabel: "500p", sys: "dec", kind: "coin", isDecimalGold: true, matClass: "mat-gold" },
-        { id: "g-10l", name: "Reichsadler", alias: "Borussia / König Preußen / Eagle", material: "900er Unionsgold (21,6 Karat: 90,0 % Au, 5,0 % Cu, 5,0 % Ag)", lsdCompact: "£10 (äquiv.)", d: 2400, dLabel: "2.400d", p: 1000, pLabel: "1.000p", sys: "dec", kind: "coin", isDecimalGold: true, matClass: "mat-gold" },
-        { id: "g-20l", name: "Doppelter Reichsadler", alias: "Germania / Deutscher Kaiser / Double Eagle", material: "916,7er Souveränitätsgold (22 Karat: 91,67 % Au, 5,33 % Cu, 3,0 % Ag)", lsdCompact: "£20 (äquiv.)", d: 4800, dLabel: "4.800d", p: 2000, pLabel: "2.000p", sys: "dec", kind: "coin", isDecimalGold: true, matClass: "mat-gold" }
+        { id: "g-2l10s", name: "Viertel-Reichsadler", alias: "Goldtaler / Quarter Eagle", material: "810er Adler-Prägegold (19,44 Karat: 81,0 % Au, 11,0 % Cu, 8,0 % Ag)", lsdCompact: "£ 2½", d: 600, dLabel: "600d", p: 250, pLabel: "250p", sys: "dec", kind: "coin", isDecimalGold: true, matClass: "mat-ambergold" },
+        { id: "g-5l", name: "Halber Reichsadler", alias: "Deutscher Kronprinz / Quintuple / Half Eagle", material: "900er Bundesgold (21,6 Karat: 90,0 % Au, 6,5 % Cu, 3,5 % Ag)", lsdCompact: "£5", d: 1200, dLabel: "1.200d", p: 500, pLabel: "500p", sys: "dec", kind: "coin", isDecimalGold: true, matClass: "mat-gold" },
+        { id: "g-10l", name: "Reichsadler", alias: "Borussia / König Preußen / Eagle", material: "958,3er Unionsgold (23 Karat: 95,83 % Au, 2,67 % Cu, 1,5 % Ag)", lsdCompact: "£10", d: 2400, dLabel: "2.400d", p: 1000, pLabel: "1.000p", sys: "dec", kind: "coin", isDecimalGold: true, matClass: "mat-finegold" },
+        { id: "g-20l", name: "Doppelter Reichsadler", alias: "Germania / Deutscher Kaiser / Double Eagle", material: "999,9er Iridium-Feinstgold (24 Karat: 99,99 % Au, 0,01 % Ir)", lsdCompact: "£20", d: 4800, dLabel: "4.800d", p: 2000, pLabel: "2.000p", sys: "dec", kind: "coin", isDecimalGold: true, matClass: "mat-puregold" }
       ];
 
       const GOLD_CIRC_COINS = [
-        { id: "g-5s", name: "Viertel Souveränität", alias: "Quart", material: "333er Scheidegold (8 Karat: 33,3 % Au, 50,0 % Cu, 16,7 % Ag)", lsdCompact: "5s", d: 60, dLabel: "60d", p: 25, pLabel: "25p", sys: "lsd", kind: "coin", matClass: "mat-rosegold" },
-        { id: "g-10s", name: "Halbe Souveränität", alias: "Halbpfünder", material: "375er Standardgold (9 Karat: 37,5 % Au, 42,5 % Cu, 20,0 % Ag)", lsdCompact: "10s", d: 120, dLabel: "120d", p: 50, pLabel: "50p", sys: "lsd", kind: "coin", matClass: "mat-rosegold" },
-        { id: "g-1l", name: "Volle Souveränität", alias: "Quid / Goldpfund / Einer", material: "500er Halb-Feingold (12 Karat: 50,0 % Au, 35,0 % Cu, 15,0 % Ag)", lsdCompact: "£1", d: 240, dLabel: "240d", p: 100, pLabel: "100p", sys: "lsd", kind: "coin", matClass: "mat-rosegold" },
-        { id: "g-2l", name: "Doppelte Souveränität", alias: "„(Sigesige) Quidquid“ / Doppelquid / Zweipfünder", material: "625er Umlaufgold (15 Karat: 62,5 % Au, 25,0 % Cu, 12,5 % Ag)", lsdCompact: "£2", d: 480, dLabel: "480d", p: 200, pLabel: "200p", sys: "lsd", kind: "coin", matClass: "mat-ambergold" },
-        { id: "g-3l", name: "Dreifache Souveränität", alias: "„Quisquis-dadackdack-quidquid“ / Dreifachquid / Dreipfünder", material: "800er Landmünzgold (19,2 Karat: 80,0 % Au, 10,0 % Cu, 10,0 % Ag)", lsdCompact: "£3", d: 720, dLabel: "720d", p: 300, pLabel: "300p", sys: "lsd", kind: "coin", matClass: "mat-gold" }
+        { id: "g-5s", name: "Viertel Souveränität", alias: "Quart", material: "333er Scheidegold (8 Karat: 33,3 % Au, 51,7 % Cu, 15,0 % Ag)", lsdCompact: "5s", d: 60, dLabel: "60d", p: 25, pLabel: "25p", sys: "lsd", kind: "coin", matClass: "mat-rosegold" },
+        { id: "g-10s", name: "Halbe Souveränität", alias: "Halbpfünder", material: "500er Halbfeingold (12 Karat: 50,0 % Au, 36,0 % Cu, 14,0 % Ag)", lsdCompact: "10s", d: 120, dLabel: "120d", p: 50, pLabel: "50p", sys: "lsd", kind: "coin", matClass: "mat-rosegold" },
+        { id: "g-1l", name: "Volle Souveränität", alias: "Quid / Goldpfund / Einer", material: "625er Bürgerliches Umlaufgold (15 Karat: 62,5 % Au, 25,5 % Cu, 12,0 % Ag)", lsdCompact: "£1", d: 240, dLabel: "240d", p: 100, pLabel: "100p", sys: "lsd", kind: "coin", matClass: "mat-ambergold" },
+        { id: "g-2l", name: "Doppelte Souveränität", alias: "„(Sigesige) Quidquid“ / Doppelquid / Zweipfünder", material: "750er Kurrentgold (18 Karat: 75,0 % Au, 15,0 % Cu, 10,0 % Ag)", lsdCompact: "£2", d: 480, dLabel: "480d", p: 200, pLabel: "200p", sys: "lsd", kind: "coin", matClass: "mat-ambergold" },
+        { id: "g-3l", name: "Dreifache Souveränität", alias: "„Quisquis-dadackdack-quidquid“ / Dreifachquid / Dreipfünder", material: "855er Landmünzgold (20,52 Karat: 85,5 % Au, 9,5 % Cu, 5,0 % Ag)", lsdCompact: "£3", d: 720, dLabel: "720d", p: 300, pLabel: "300p", sys: "lsd", kind: "coin", matClass: "mat-gold" }
       ];
 
       const GOLD_TRADE_COINS = [
-        { id: "t-20d", name: "Goldpfennig", alias: "Samoa / Golddenar", material: "585er Südseegold (14 Karat: 58,5 % Au, 31,5 % Cu, 10,0 % Ag)", lsdCompact: "1s 8d", d: 20, dLabel: "20d", p: 20 / 2.4, pLabel: "8,333p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-rosegold" },
-        { id: "t-63d", name: "Viertelguineaner", alias: "Neuguinea / Viertelguinea", material: "750er Handelsgold (18 Karat: 75,0 % Au, 20,0 % Cu, 5,0 % Ag)", lsdCompact: "5s 3d", d: 63, dLabel: "63d", p: 26.25, pLabel: "26,25p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-ambergold" },
-        { id: "t-80d", name: "Nobel", alias: "Togo-Kamerun / Halbmark-Goldstück", material: "800er Messinggold (19,2 Karat: 80,0 % Au, 15,0 % Cu, 5,0 % Zn)", lsdCompact: "6s 8d", d: 80, dLabel: "80d", p: 80 / 2.4, pLabel: "33,333p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-gold" },
-        { id: "t-84d", name: "Drittelguineaner", alias: "Kiautschou / Siebenschillingmünze", material: "833,3er Überseegold (20 Karat: 83,33 % Au, 12,67 % Cu, 4,0 % Ag)", lsdCompact: "7s", d: 84, dLabel: "84d", p: 35, pLabel: "35p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-gold" },
-        { id: "t-126d", name: "Halbguineaner", alias: "Ostafrika", material: "875er Kolonialgold (21 Karat: 87,5 % Au, 10,0 % Cu, 2,5 % Ag)", lsdCompact: "10s 6d", d: 126, dLabel: "126d", p: 52.5, pLabel: "52,5p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-gold" },
-        { id: "t-180d", name: "Gulden (Spur Ryal)", alias: "Südwestafrika / Dreiviertelpfund", material: "900er Reichsgold (21,6 Karat: 90,0 % Au, 10,0 % Cu)", lsdCompact: "15s", d: 180, dLabel: "180d", p: 75, pLabel: "75p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-gold" },
-        { id: "t-252d", name: "Guinea", alias: "Handelspfund", material: "916,7er Kronengold (22 Karat: 91,67 % Au, 8,33 % Cu)", lsdCompact: "£1 1s", d: 252, dLabel: "252d", p: 105, pLabel: "105p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-gold" },
-        { id: "t-360d", name: "Vereinigung (Rose Ryal)", alias: "Bismarck / Dreißigschilling", material: "933,3er Kurantgold (22,4 Karat: 93,33 % Au, 4,67 % Cu, 2,0 % Ag)", lsdCompact: "£1 10s", d: 360, dLabel: "360d", p: 150, pLabel: "150p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-gold" },
-        { id: "t-504d", name: "Zweifacher Guineaner", alias: "Blücher / Doppeltaler", material: "958,3er Imperialgold (23 Karat: 95,83 % Au, 4,17 % Cu)", lsdCompact: "£2 2s", d: 504, dLabel: "504d", p: 210, pLabel: "210p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-finegold" },
-        { id: "t-630d", name: "Halber Friedrichsd‘or", alias: "Königsberger", material: "975er Palladium-Königsgold (23,4 Karat: 97,5 % Au, 1,5 % Cu, 1,0 % Pd)", lsdCompact: "£2 12s 6d", d: 630, dLabel: "630d", p: 262.5, pLabel: "262,5p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-platgold" },
-        { id: "t-756d", name: "Reichsdukat", alias: "3 Guineas", material: "986,1er Dukatengold (23 Karat 8 Grän: 98,61 % Au, 1,39 % Cu)", lsdCompact: "£3 3s", d: 756, dLabel: "756d", p: 315, pLabel: "315p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-finegold" },
-        { id: "t-1260d", name: "Friedrichsd‘or", alias: "Königsgold", material: "995er Platin-Feingold (23 Karat 3½ Grän: 99,5 % Au, 0,5 % Pt)", lsdCompact: "£5 5s", d: 1260, dLabel: "1.260d", p: 525, pLabel: "525p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-platgold" },
-        { id: "t-2520d", name: "Wilhelmsd‘or", alias: "Doppelter Friedrichsd‘or / Kaisergold", material: "999,9er Iridium-Kaisergold (24 Karat: 99,99 % Au, 0,01 % Ir)", lsdCompact: "£10 10s", d: 2520, dLabel: "2.520d", p: 1050, pLabel: "1.050p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-puregold" }
+        { id: "t-20d", name: "Goldpfennig", alias: "Samoa / Golddenar", material: "250er Talergold (6 Karat: 25,0 % Au, 63,0 % Cu, 12,0 % Ag)", lsdCompact: "1s 8d", d: 20, dLabel: "20d", p: 20 / 2.4, pLabel: "8,333p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-rosegold" },
+        { id: "t-63d", name: "Viertelguineaner", alias: "Neuguinea / Viertelguinea", material: "375er Übersee-Standardgold (9 Karat: 37,5 % Au, 47,5 % Cu, 15,0 % Ag)", lsdCompact: "5s 3d", d: 63, dLabel: "63d", p: 26.25, pLabel: "26,25p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-rosegold" },
+        { id: "t-80d", name: "Nobel", alias: "Togo-Kamerun / Halbmark-Goldstück", material: "417er Messinggold (10 Karat: 41,7 % Au, 44,3 % Cu, 10,0 % Ag, 4,0 % Zn)", lsdCompact: "6s 8d", d: 80, dLabel: "80d", p: 80 / 2.4, pLabel: "33,333p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-rosegold" },
+        { id: "t-84d", name: "Drittelguineaner", alias: "Kiautschou / Siebenschillingmünze", material: "458er Küstengold (11 Karat: 45,8 % Au, 41,2 % Cu, 13,0 % Ag)", lsdCompact: "7s", d: 84, dLabel: "84d", p: 35, pLabel: "35p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-rosegold" },
+        { id: "t-126d", name: "Halbguineaner", alias: "Ostafrika", material: "542er Tropengold (13 Karat: 54,2 % Au, 32,8 % Cu, 13,0 % Ag)", lsdCompact: "10s 6d", d: 126, dLabel: "126d", p: 52.5, pLabel: "52,5p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-rosegold" },
+        { id: "t-180d", name: "Gulden (Spur Ryal)", alias: "Südwestafrika / Dreiviertelpfund", material: "585er Handelsgold (14 Karat: 58,5 % Au, 29,5 % Cu, 12,0 % Ag)", lsdCompact: "15s", d: 180, dLabel: "180d", p: 75, pLabel: "75p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-rosegold" },
+        { id: "t-252d", name: "Guinea", alias: "Handelspfund", material: "667er Kaufherrngold (16 Karat: 66,7 % Au, 22,3 % Cu, 11,0 % Ag)", lsdCompact: "£1 1s", d: 252, dLabel: "252d", p: 105, pLabel: "105p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-ambergold" },
+        { id: "t-360d", name: "Vereinigung (Rose Ryal)", alias: "Bismarck / Dreißigschilling", material: "708er Einigungsgold (17 Karat: 70,8 % Au, 19,2 % Cu, 10,0 % Ag)", lsdCompact: "£1 10s", d: 360, dLabel: "360d", p: 150, pLabel: "150p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-ambergold" },
+        { id: "t-504d", name: "Zweifacher Guineaner", alias: "Blücher / Doppeltaler", material: "792er Hochseegold (19 Karat: 79,2 % Au, 12,8 % Cu, 8,0 % Ag)", lsdCompact: "£2 2s", d: 504, dLabel: "504d", p: 210, pLabel: "210p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-gold" },
+        { id: "t-630d", name: "Halber Friedrichsd‘or", alias: "Königsberger", material: "833,3er Königsberger Hofgold (20 Karat: 83,33 % Au, 10,67 % Cu, 6,0 % Ag)", lsdCompact: "£2 12s 6d", d: 630, dLabel: "630d", p: 262.5, pLabel: "262,5p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-gold" },
+        { id: "t-756d", name: "Reichsdukat", alias: "3 Guineas", material: "875er Kolonial-Dukatengold (21 Karat: 87,5 % Au, 8,5 % Cu, 4,0 % Ag)", lsdCompact: "£3 3s", d: 756, dLabel: "756d", p: 315, pLabel: "315p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-gold" },
+        { id: "t-1260d", name: "Friedrichsd‘or", alias: "Königsgold", material: "916,7er Preußisches Kronengold (22 Karat: 91,67 % Au, 5,83 % Cu, 2,5 % Ag)", lsdCompact: "£5 5s", d: 1260, dLabel: "1.260d", p: 525, pLabel: "525p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-finegold" },
+        { id: "t-2520d", name: "Wilhelmsd‘or", alias: "Doppelter Friedrichsd‘or / Kaisergold", material: "986,1er Palladium-Kaisergold (23⅔ Karat: 98,61 % Au, 0,89 % Cu, 0,5 % Pd)", lsdCompact: "£10 10s", d: 2520, dLabel: "2.520d", p: 1050, pLabel: "1.050p", sys: "lsd", kind: "coin", hist: true, matClass: "mat-platgold" }
       ];
 
       const NOTES_STANDARD = [
@@ -1608,27 +1815,37 @@
         id: "standard-doc",
         name: "Dokument-Standard (1d = 1,00 €)",
         euroAmount: 1,
+        rateMode: "lsd",
         lsdInput: "0/0/1",
+        decInput: "",
+        decUnit: "pounds",
+        coinId: "c-2s6d",
+        coinQty: 1,
         denareRate: 1,
         minCircDenare: 0,
         isDefault: true
       };
 
       let profiles = [];
-      let activeRate = { euroAmount: 1, lsdInput: "0/0/1", denareRate: 1, minCircDenare: 0, profileId: "standard-doc" };
+      let activeRate = { ...DEFAULT_PROFILE, profileId: "standard-doc" };
 
       let convMode = "eur";
-      let displayPrecision = "exact";
+      let displayPrecision = "rounded";
+      let exactDecimals = 5;
+      let exactLsdDenom = 192;
       let activePhase = "std_doc";
       let activeStratum = "lower";
       let showMark = true;
       let traySystem = "lsd";
+      let traySearchQuery = "";
       let trayCountsLsd = {};
       let trayCountsDec = {};
+      let disabledNominalIds = new Set();
       let refFilter = "all";
       let refQuery = "";
       let isDesktopView = false;
       let editingProfileId = null;
+      let rateRightEdited = false;
 
       /* =========================================================
          3. PARSING, REGELN & FORMATIERUNG
@@ -1853,21 +2070,60 @@
         return parts.join(" ");
       }
 
-      function formatLsdPrettyExact5(totalDenare) {
+      function formatLsdByDenom(totalDenare, denom) {
         if (!isFinite(totalDenare) || totalDenare < 0) return "—";
-        const { L, s, d } = splitDenare(totalDenare);
+        const rounded = Math.round((totalDenare * denom) + 1e-12) / denom;
+        if (rounded < 1e-9) return "0d";
+        const { L, s, d } = splitDenare(rounded);
         const parts = [];
         if (L > 0) parts.push("£" + formatNumDE(L, 0, 0));
         if (s > 0) parts.push(s + "s");
-        parts.push(formatNumDE(d, 5, 5) + "d");
+        if (d > 1e-8 || parts.length === 0) {
+          const whole = Math.floor(d + 1e-8);
+          const fracNum = Math.round((d - whole) * denom);
+          if (fracNum <= 0) {
+            parts.push(whole + "d");
+          } else {
+            const g = gcdInt(fracNum, denom);
+            const rNum = fracNum / g;
+            const rDen = denom / g;
+            const glyphs = { "1/4": "¼", "1/2": "½", "3/4": "¾", "1/8": "⅛", "3/8": "⅜", "5/8": "⅝", "7/8": "⅞" };
+            const key = `${rNum}/${rDen}`;
+            const sym = glyphs[key] || key;
+            if (whole === 0) parts.push(sym + "d");
+            else parts.push((sym.includes("/") ? `${whole} ${sym}` : `${whole}${sym}`) + "d");
+          }
+        }
         return parts.join(" ");
       }
 
-      function formatLsdPrettyRoundedEighth(totalDenare) {
-        if (!isFinite(totalDenare) || totalDenare < 0) return "—";
-        const rounded = Math.round((totalDenare * 8) + 1e-12) / 8;
-        if (rounded < 1e-8) return "0d";
-        return formatLsdPretty(rounded);
+      function getRoundedStepsForMinCirc() {
+        const minD = getMinCircDenare();
+        const lsdSteps = [1/192, 1/96, 1/64, 1/48, 1/32, 1/16, 1/8, 1/4, 1/2, 1, 3, 6, 12, 24, 30, 60, 120, 240, 480, 720, 1200, 2400, 4800];
+        const decStepsP = [0.1, 0.2, 0.5, 1, 2, 3, 5, 10, 12.5, 20, 25, 50, 100, 250, 500, 1000, 2000];
+
+        if (minD <= 0) {
+          return { lsdStepD: 1 / 192, decStepP: 0.1, poundDec: 3, pDec: 1 };
+        }
+
+        // £sd: bei Dezimalmünzen auf die nächstgrößere £sd-Stufe aufrunden (z. B. Ein Mill 0,24d → ¼d)
+        const lsdStepD = lsdSteps.find(st => st >= minD - 1e-9) || lsdSteps[lsdSteps.length - 1];
+
+        // Dezimal: kleinste Münze bleibt sichtbar (Ein Mill → 0,001 £, Zwei Mill → 0,002 £, Fünf Mill → 0,005 £, Cent → 0,01 £)
+        const exactDecMatch = decStepsP.find(p => Math.abs(p * 2.4 - minD) < 1e-7);
+        let decStepP;
+        if (exactDecMatch !== undefined) {
+          decStepP = exactDecMatch;
+        } else {
+          // Größte Dezimalstufe <= minD, sodass eine kleinere £sd-Münze wie 1d (0,417p) nicht wegfällt
+          decStepP = 0.1;
+          for (const p of decStepsP) {
+            if (p * 2.4 <= minD + 1e-9) decStepP = p;
+          }
+        }
+        const poundDec = (decStepP < 1 || Math.abs(decStepP - 12.5) < 1e-9) ? 3 : 2;
+        const pDec = (decStepP < 1 || Math.abs(decStepP - 12.5) < 1e-9) ? 1 : 0;
+        return { lsdStepD, decStepP, poundDec, pDec };
       }
 
       function formatLsdSlash(totalDenare) {
@@ -1900,7 +2156,7 @@
         },
         dec_only: {
           label: "Vollständiges Dezimalsystem",
-          desc: "Reine Neupfennig-Zirkulation (0,1p, 0,2p, 0,5p, 1p, 2p, 3p, 5p, 10p, 12,5p, 20p, 25p, 50p) ohne alte £sd-Scheide- oder Silbermünzen."
+          desc: "Vollständige Neupfennig-Zirkulation (Abschnitt 1.4) ohne traditionelle £sd-Scheide- und Silbermünzen. Die Mittelschicht ergänzt den Umlauf um die dezimalen Gold-Reichsadler (250p–2.000p), die Oberschicht um die repräsentativen Gold-Handelsmünzen des Guinea-Standards (Abschnitt 2.2)."
         }
       };
 
@@ -2035,7 +2291,7 @@
               d: 12,
               p: 5,
               kind: "coin",
-              matClass: "mat-silver",
+              matClass: "mat-midsilver",
               priority: 2
             });
           }
@@ -2065,7 +2321,7 @@
               d: 120,
               p: 50,
               kind: "coin",
-              matClass: "mat-cupronickel",
+              matClass: "mat-nickel",
               priority: 2
             });
           }
@@ -2097,7 +2353,7 @@
               d: 12,
               p: 5,
               kind: "coin",
-              matClass: "mat-silver",
+              matClass: "mat-midsilver",
               priority: 2
             });
           }
@@ -2125,7 +2381,7 @@
               d: 120,
               p: 50,
               kind: "coin",
-              matClass: "mat-cupronickel",
+              matClass: "mat-nickel",
               priority: 2
             });
           }
@@ -2248,8 +2504,46 @@
         };
       }
 
+      function getActiveSolverMode() {
+        return activePhase === "std_doc" ? "lsd_std" : (activePhase === "trad_full" ? "lsd_trad" : activePhase);
+      }
+
+      function renderWalletFilter() {
+        const gridEl = document.getElementById("wallet-chip-grid");
+        const countEl = document.getElementById("wallet-filter-count");
+        if (!gridEl || !countEl) return;
+
+        const solverMode = getActiveSolverMode();
+        const fullPool = buildPoolForMode(solverMode, Infinity, activeStratum);
+        const activeCount = fullPool.filter(it => !disabledNominalIds.has(it.id)).length;
+        const isFiltered = activeCount < fullPool.length;
+
+        countEl.textContent = isFiltered
+          ? `Gefiltert: ${activeCount}/${fullPool.length}`
+          : `Alle aktiv (${fullPool.length})`;
+        countEl.className = `badge mono ${isFiltered ? "badge-dec" : "badge-lsd"}`;
+
+        if (fullPool.length === 0) {
+          gridEl.innerHTML = `<div class="hint">Keine Münzen oder Banknoten innerhalb der Mindestgrenze verfügbar.</div>`;
+          return;
+        }
+
+        const sorted = [...fullPool].sort((a, b) => a.d - b.d || a.priority - b.priority);
+        gridEl.innerHTML = sorted.map(it => {
+          const checked = !disabledNominalIds.has(it.id);
+          return `
+            <label class="wallet-chip${checked ? "" : " is-off"}">
+              <input type="checkbox" data-wallet-id="${escapeAttr(it.id)}"${checked ? " checked" : ""} />
+              ${renderPieceIcon(it)}
+              <span style="min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(it.name)}</span>
+              <span class="wallet-chip-val">${escapeHtml(it.valueLabel)}</span>
+            </label>
+          `;
+        }).join("");
+      }
+
       function computePieces(mode, totalDenare, stratum) {
-        const pool = buildPoolForMode(mode, totalDenare, stratum);
+        const pool = buildPoolForMode(mode, totalDenare, stratum).filter(it => !disabledNominalIds.has(it.id));
         if (pool.length === 0) {
           return {
             pieces: [],
@@ -2369,21 +2663,23 @@
         const ruleStrip = document.getElementById("regime-rule-strip");
         const stratumText = activeStratum === "lower"
           ? (activePhase === "dec_only"
-            ? "Unterschicht (Dezimal): 0,1p–50p, Banknoten ab £1"
+            ? "Unterschicht (Dezimal): Neupfennig-Umlaufmünzen (0,1p–50p); Banknoten ab £1 (2 × 50p)"
             : (activePhase === "semi_1" || activePhase === "semi_2"
-              ? "Unterschicht (Halbdezimal): Parallelmünzen bis 50p / 10s, Banknoten ab £1"
-              : "Unterschicht: Abschnitt 1 (bis 5s), Banknoten ab 10s"))
+              ? "Unterschicht (Halbdezimal): Parallelmünzen bis 50p / 10s; Banknoten ab £1 (2 × 50p)"
+              : "Unterschicht: Scheide- und Silber-Umlaufmünzen (1.1 & 1.2, bis 5s); Banknoten ab 10s (2 × 5s)"))
           : (activeStratum === "middle"
             ? (activePhase === "dec_only"
-              ? "Mittelschicht (Dezimal): 0,1p–50p + Reichsadler (1.4, bis £20), Banknoten ab £40"
-              : "Mittelschicht: Abschnitt 1 + Souveränitäts-Reihe (2.1, bis £3), Banknoten ab £6 (ab £10-Note)")
-            : "Oberschicht: Abschnitt 1 + nur 2.2 Gold-Handel (imperiale Goldmünzen), Banknoten ab £21 (ab £25-Note)");
+              ? "Mittelschicht (Dezimal): Neupfennig-Umlaufmünzen (0,1p–50p) und Gold-Reichsadler (1.4, bis £20); Banknoten ab £40 (2 × £20)"
+              : "Mittelschicht: regulärer Umlauf und Gold-Umlaufmünzen der Souveränitäts-Reihe (2.1, bis £3); Banknoten ab £6 (nächste Note: £10)")
+            : "Oberschicht: regulärer Umlauf und repräsentative Gold-Handelsmünzen des Guinea-Standards & der Traditionsnominale (2.2, bis £10 10s); Banknoten ab £21 (nächste Note: £25)");
         const minD = getMinCircDenare();
         const movedCoins = getMovedHistoricalCoins();
         const subText = minD <= 0
           ? "Mindestmünze: Keine Grenze (alle Münzen im Umlauf)"
           : `Kleinste Umlaufmünze: ${getMinCircLabel(minD)} · in 1.3 verschoben: ${movedCoins.length}`;
         ruleStrip.innerHTML = `<span><strong>Aktive Regel:</strong> ${stratumText}</span><span class="mono">${escapeHtml(subText)}</span>`;
+
+        renderWalletFilter();
 
         dualGrid.className = "";
         rightPanel.classList.add("hidden");
@@ -2407,7 +2703,7 @@
         } else if (activePhase === "dec_only") {
           leftPanel.className = "box-dec";
           leftBadge.className = "sys-label sys-label-dec";
-          leftBadge.textContent = "Zahlung im vollständigen Dezimalsystem (0,1p–50p & Banknoten)";
+          leftBadge.textContent = "Zahlung im vollständigen Dezimalsystem (Abschnitt 1.4 & Banknoten nach Schicht)";
           const resDec = computePieces("dec_pure", totalDenare, activeStratum);
           renderSinglePiecePanel(
             resDec,
@@ -2444,13 +2740,150 @@
         return isFinite(n) && n > 0 ? n : 0;
       }
 
+      function snapDenareFromRounded(rawVal, factorToDenare, rawInputStr) {
+        const approxD = rawVal * factorToDenare;
+        if (!isFinite(approxD) || approxD <= 0) return approxD;
+
+        const normTyped = String(rawInputStr ?? "").trim().replace(/\s+/g, "").replace(",", ".");
+        const dotIdx = normTyped.indexOf(".");
+        const typedDecimals = dotIdx >= 0 ? normTyped.length - dotIdx - 1 : 0;
+
+        // Exakte Kandidaten: Ganzzahl, 1/16-Brüche, 1/192-Brüche (Uncia–Semis), Dezimal-Mill (0,24d)
+        const candidates = [
+          Math.round(approxD),
+          Math.round(approxD * 16) / 16,
+          Math.round(approxD * 192) / 192,
+          Math.round(approxD / 0.24) * 0.24
+        ].filter(c => c > 0);
+
+        // Prüfen, ob der eingegebene (gerundete) Text exakt der Darstellung eines glatten Werts entspricht
+        for (const cand of candidates) {
+          const relErr = Math.abs(approxD - cand) / cand;
+          if (relErr > 0.002) continue;
+          if (typedDecimals >= 3) {
+            const formattedCand = (cand / factorToDenare).toFixed(typedDecimals);
+            if (formattedCand === rawVal.toFixed(typedDecimals)) return cand;
+          } else if (Math.abs(approxD - cand) < 1e-7) {
+            return cand;
+          }
+        }
+        return approxD;
+      }
+
+      function cleanNearIntOrFrac(denare) {
+        if (!isFinite(denare) || denare <= 0) return denare;
+        if (Math.abs(denare - Math.round(denare)) < 1e-8) return Math.round(denare);
+        const f192 = Math.round(denare * 192) / 192;
+        if (Math.abs(denare - f192) < 1e-8) return f192;
+        const mill = Math.round(denare / 0.24) * 0.24;
+        if (Math.abs(denare - mill) < 1e-8) return mill;
+        return denare;
+      }
+
+      function normalizeRateRecord(raw) {
+        let denareRate = Number(raw?.denareRate) > 0 ? Number(raw.denareRate) : 1;
+        const euroAmount = Number(raw?.euroAmount) > 0 ? Number(raw.euroAmount) : 1;
+        const rateMode = (raw?.rateMode === "dec" || raw?.rateMode === "coin") ? raw.rateMode : "lsd";
+        const decUnit = raw?.decUnit === "newp" ? "newp" : "pounds";
+        const coinId = typeof raw?.coinId === "string" && raw.coinId ? raw.coinId : "c-2s6d";
+        const coinQty = Number(raw?.coinQty) > 0 ? Number(raw.coinQty) : 1;
+
+        // Bereits gespeicherte Rundungsartefakte (z. B. 1,0008 aus £0,00417) beim Laden automatisch glätten
+        if (rateMode === "dec" && raw?.decInput) {
+          const dv = parseGermanNumber(raw.decInput);
+          const factor = decUnit === "pounds" ? 240 : 2.4;
+          if (!isNaN(dv) && dv > 0) {
+            const snapped = snapDenareFromRounded(dv, factor, raw.decInput);
+            if (Math.abs(snapped - denareRate) / snapped < 0.002) denareRate = snapped;
+          }
+        }
+        denareRate = cleanNearIntOrFrac(denareRate);
+
+        const lsdInput = String(raw?.lsdInput || formatLsdSlash(denareRate)).trim();
+        const decInput = raw?.decInput
+          ? String(raw.decInput)
+          : formatNumDE(decUnit === "pounds" ? denareRate / 240 : denareRate / 2.4, 0, 5);
+        return {
+          ...raw,
+          euroAmount,
+          denareRate,
+          rateMode,
+          lsdInput,
+          decInput,
+          decUnit,
+          coinId,
+          coinQty: cleanNearIntOrFrac(coinQty),
+          minCircDenare: normalizeMinCircDenare(raw?.minCircDenare)
+        };
+      }
+
+      function getRateRightDisplay(rec) {
+        const r = normalizeRateRecord(rec);
+        if (r.rateMode === "dec") {
+          const val = parseGermanNumber(r.decInput);
+          const shown = !isNaN(val) && val > 0
+            ? val
+            : (r.decUnit === "pounds" ? r.denareRate / 240 : r.denareRate / 2.4);
+          return r.decUnit === "pounds"
+            ? `£${formatNumDE(shown, 0, 5)} (Dez.)`
+            : `${formatNumDE(shown, 0, 5)}p`;
+        }
+        if (r.rateMode === "coin") {
+          const coin = getReverseCoinCatalog().find(c => c.id === r.coinId);
+          return `${formatNumDE(r.coinQty, 0, 5)} ${coin ? coin.name : "Münze"}`;
+        }
+        return r.lsdInput || formatLsdSlash(r.denareRate);
+      }
+
+      function getRateModeBadgeHtml(mode) {
+        if (mode === "dec") return `<span class="badge badge-dec">Dezimal</span>`;
+        if (mode === "coin") return `<span class="badge badge-abstract">Münze</span>`;
+        return `<span class="badge badge-lsd">£sd</span>`;
+      }
+
+      function buildCoinSelectOptionsHtml(selectedId) {
+        return getReverseCoinCatalog().map(item => {
+          const valLabel = item.sys === "dec" ? item.pLabel : item.lsdCompact;
+          return `<option value="${escapeAttr(item.id)}"${item.id === selectedId ? " selected" : ""}>${escapeHtml(item.name)} (${escapeHtml(valLabel)})</option>`;
+        }).join("");
+      }
+
+      function populateRateCoinSelect() {
+        const sel = document.getElementById("rate-coin-select");
+        if (!sel) return;
+        const prev = sel.value || activeRate.coinId || "c-2s6d";
+        sel.innerHTML = buildCoinSelectOptionsHtml(prev);
+      }
+
+      function applyRateModeVisuals(mode) {
+        const box = document.getElementById("rate-right-box");
+        const badge = document.getElementById("rate-right-badge");
+        document.querySelectorAll("[data-rate-mode]").forEach(b => b.classList.toggle("active", b.dataset.rateMode === mode));
+        document.getElementById("rate-mode-lsd-wrap").classList.toggle("hidden", mode !== "lsd");
+        document.getElementById("rate-mode-dec-wrap").classList.toggle("hidden", mode !== "dec");
+        document.getElementById("rate-mode-coin-wrap").classList.toggle("hidden", mode !== "coin");
+        if (mode === "dec") {
+          box.className = "box-dec";
+          badge.className = "sys-label sys-label-dec";
+          badge.textContent = "Dezimal-Seite (Neue Pfund £ / Neue Pfennig p)";
+        } else if (mode === "coin") {
+          box.className = "box-mark";
+          badge.className = "sys-label sys-label-mark";
+          badge.textContent = "Münz-Eichung (beliebiges Nominal)";
+        } else {
+          box.className = "box-lsd";
+          badge.className = "sys-label sys-label-lsd";
+          badge.textContent = "£sd-Seite (Pfund / Schilling / Pfennig)";
+        }
+      }
+
       function loadState() {
         try {
           const rawProfiles = localStorage.getItem(STORAGE_PROFILES);
           if (rawProfiles) {
             const parsed = JSON.parse(rawProfiles);
             if (Array.isArray(parsed) && parsed.length > 0) {
-              profiles = parsed.map(p => ({ ...p, minCircDenare: normalizeMinCircDenare(p.minCircDenare) }));
+              profiles = parsed.map(p => normalizeRateRecord(p));
             }
           }
         } catch (e) {}
@@ -2461,7 +2894,7 @@
           if (rawActive) {
             const parsed = JSON.parse(rawActive);
             if (parsed && parsed.euroAmount > 0 && parsed.denareRate > 0) {
-              activeRate = { ...parsed, minCircDenare: normalizeMinCircDenare(parsed.minCircDenare) };
+              activeRate = normalizeRateRecord(parsed);
             }
           }
         } catch (e) {}
@@ -2479,12 +2912,18 @@
         } catch (e) {}
       }
 
-      function findMatchingProfileId(euroVal, denareRate, minCircDenare) {
-        const hit = profiles.find(p =>
-          Math.abs(p.euroAmount - euroVal) < 1e-9 &&
-          Math.abs(p.denareRate - denareRate) < 1e-9 &&
-          Math.abs(normalizeMinCircDenare(p.minCircDenare) - normalizeMinCircDenare(minCircDenare)) < 1e-9
-        );
+      function findMatchingProfileId(rec) {
+        const minC = normalizeMinCircDenare(rec.minCircDenare);
+        const hit = profiles.find(p => {
+          const pr = normalizeRateRecord(p);
+          if (pr.rateMode !== rec.rateMode) return false;
+          if (Math.abs(pr.euroAmount - rec.euroAmount) >= 1e-9) return false;
+          if (Math.abs(pr.denareRate - rec.denareRate) >= 1e-9) return false;
+          if (Math.abs(pr.minCircDenare - minC) >= 1e-9) return false;
+          if (rec.rateMode === "dec" && pr.decUnit !== rec.decUnit) return false;
+          if (rec.rateMode === "coin" && pr.coinId !== rec.coinId) return false;
+          return true;
+        });
         return hit ? hit.id : null;
       }
 
@@ -2512,7 +2951,7 @@
 
         const eText = formatEuro(activeRate.euroAmount);
         const poundText = formatEuro(240 * epd);
-        document.getElementById("topbar-rate-text").textContent = `${eText} = ${activeRate.lsdInput} (£1 = ${poundText})`;
+        document.getElementById("topbar-rate-text").textContent = `${eText} = ${getRateRightDisplay(activeRate)} (£1 = ${poundText})`;
         document.getElementById("ref-rate-badge").textContent = `Aktiver Kurs: 1d = ${formatEuro(epd)} · £1 = ${poundText}`;
 
         runMainConverter();
@@ -2525,54 +2964,152 @@
       }
 
       function syncRateInputsFromActive() {
+        activeRate = normalizeRateRecord(activeRate);
+        rateRightEdited = false;
+        populateRateCoinSelect();
+        applyRateModeVisuals(activeRate.rateMode);
         document.getElementById("rate-euro-input").value = formatNumDE(activeRate.euroAmount, 2, 6);
-        document.getElementById("rate-lsd-input").value = activeRate.lsdInput;
-        previewParsedRateLsd();
+        document.getElementById("rate-lsd-input").value = activeRate.lsdInput || formatLsdSlash(activeRate.denareRate);
+        document.getElementById("rate-dec-unit").value = activeRate.decUnit || "pounds";
+        document.getElementById("rate-dec-input").value = activeRate.decInput || formatNumDE(activeRate.decUnit === "pounds" ? activeRate.denareRate / 240 : activeRate.denareRate / 2.4, 0, 5);
+        document.getElementById("rate-coin-select").value = activeRate.coinId || "c-2s6d";
+        document.getElementById("rate-coin-qty").value = formatNumDE(activeRate.coinQty || 1, 0, 5);
+        previewParsedRate();
         populateMinCircSelect();
       }
 
-      function previewParsedRateLsd() {
-        const res = parseLsdSlash(document.getElementById("rate-lsd-input").value);
-        const el = document.getElementById("rate-lsd-parsed");
-        if (!res.ok || res.totalDenare <= 0) {
-          el.textContent = res.ok ? "Der Wert muss größer als 0 sein." : res.error;
-          el.style.color = "var(--danger)";
-        } else {
-          el.textContent = `Erkannt: ${formatLsdPretty(res.totalDenare)} = ${formatNumDE(res.totalDenare / 12, 0, 4)}s = ${formatNumDE(res.totalDenare, 0, 4)}d = ${formatNumDE(res.totalDenare / 2.4, 0, 4)}p`;
-          el.style.color = "var(--lsd-accent-strong)";
+      function readRateFromInputs() {
+        const euroVal = parseGermanNumber(document.getElementById("rate-euro-input").value);
+        if (isNaN(euroVal) || euroVal <= 0) {
+          return { ok: false, error: "Bitte geben Sie einen gültigen positiven Euro-Betrag ein." };
         }
+        const mode = activeRate.rateMode || "lsd";
+        const minCircDenare = normalizeMinCircDenare(document.getElementById("min-circ-coin-select").value);
+
+        // Solange die rechte Seite nicht aktiv bearbeitet wurde, den exakten denareRate-Wert ohne Rundungsdrift behalten
+        if (!rateRightEdited && activeRate.denareRate > 0) {
+          return {
+            ok: true,
+            record: {
+              ...normalizeRateRecord(activeRate),
+              euroAmount: euroVal,
+              minCircDenare,
+              denareRate: cleanNearIntOrFrac(activeRate.denareRate)
+            }
+          };
+        }
+
+        if (mode === "lsd") {
+          const lsdStr = document.getElementById("rate-lsd-input").value.trim();
+          const parsed = parseLsdSlash(lsdStr);
+          if (!parsed.ok || parsed.totalDenare <= 0) {
+            return { ok: false, error: parsed.ok ? "Die £sd-Einheit muss größer als 0 sein." : parsed.error };
+          }
+          const d = cleanNearIntOrFrac(parsed.totalDenare);
+          return {
+            ok: true,
+            record: {
+              euroAmount: euroVal, rateMode: "lsd", lsdInput: lsdStr,
+              decInput: formatNumDE(d / 240, 0, 5), decUnit: "pounds",
+              coinId: activeRate.coinId || "c-2s6d", coinQty: 1,
+              denareRate: d, minCircDenare
+            }
+          };
+        }
+
+        if (mode === "dec") {
+          const decStr = document.getElementById("rate-dec-input").value.trim();
+          const decVal = parseGermanNumber(decStr);
+          const decUnit = document.getElementById("rate-dec-unit").value;
+          if (isNaN(decVal) || decVal <= 0) {
+            return { ok: false, error: "Bitte einen gültigen positiven Dezimalwert eingeben." };
+          }
+          const factor = decUnit === "pounds" ? 240 : 2.4;
+          const denareRate = snapDenareFromRounded(decVal, factor, decStr);
+          return {
+            ok: true,
+            record: {
+              euroAmount: euroVal, rateMode: "dec", lsdInput: formatLsdSlash(denareRate),
+              decInput: decStr, decUnit,
+              coinId: activeRate.coinId || "c-2s6d", coinQty: 1,
+              denareRate, minCircDenare
+            }
+          };
+        }
+
+        const coinId = document.getElementById("rate-coin-select").value;
+        const coinQtyStr = document.getElementById("rate-coin-qty").value.trim();
+        const coinQty = parseGermanNumber(coinQtyStr);
+        const coin = getReverseCoinCatalog().find(c => c.id === coinId);
+        if (!coin) return { ok: false, error: "Bitte eine gültige Münze auswählen." };
+        if (isNaN(coinQty) || coinQty <= 0) {
+          return { ok: false, error: "Die Münzanzahl muss größer als 0 sein." };
+        }
+        const denareRate = snapDenareFromRounded(coinQty, coin.d, coinQtyStr);
+        const snappedQty = Math.abs((denareRate / coin.d) - Math.round(denareRate / coin.d)) < 1e-8
+          ? Math.round(denareRate / coin.d)
+          : coinQty;
+        return {
+          ok: true,
+          record: {
+            euroAmount: euroVal, rateMode: "coin", lsdInput: formatLsdSlash(denareRate),
+            decInput: formatNumDE(denareRate / 240, 0, 5), decUnit: "pounds",
+            coinId, coinQty: snappedQty, denareRate, minCircDenare
+          }
+        };
+      }
+
+      function previewParsedRate() {
+        const el = document.getElementById("rate-lsd-parsed");
+        const read = readRateFromInputs();
+        if (!read.ok) {
+          el.textContent = read.error;
+          el.style.color = "var(--danger)";
+          return;
+        }
+        const d = read.record.denareRate;
+        el.textContent = `Erkannt: ${formatLsdPretty(d)} = ${formatNumDE(d / 12, 0, 4)}s = ${formatNumDE(d, 0, 4)}d = ${formatNumDE(d / 2.4, 0, 4)}p = £${formatNumDE(d / 240, 0, 5)} (Dez.)`;
+        el.style.color = read.record.rateMode === "dec"
+          ? "var(--dec-accent-strong)"
+          : (read.record.rateMode === "coin" ? "var(--mark-accent-strong)" : "var(--lsd-accent-strong)");
       }
 
       function applyRateFromInputs() {
         const errEl = document.getElementById("rate-error");
-        const euroVal = parseGermanNumber(document.getElementById("rate-euro-input").value);
-        const lsdStr = document.getElementById("rate-lsd-input").value.trim();
-        const lsdParsed = parseLsdSlash(lsdStr);
-        const minCircDenare = normalizeMinCircDenare(document.getElementById("min-circ-coin-select").value);
-
-        if (isNaN(euroVal) || euroVal <= 0) {
-          errEl.textContent = "Bitte geben Sie einen gültigen positiven Euro-Betrag ein.";
+        const read = readRateFromInputs();
+        if (!read.ok) {
+          errEl.textContent = read.error;
           errEl.classList.remove("hidden");
           return false;
         }
-        if (!lsdParsed.ok || lsdParsed.totalDenare <= 0) {
-          errEl.textContent = lsdParsed.ok ? "Die £sd-Einheit muss größer als 0 sein." : lsdParsed.error;
-          errEl.classList.remove("hidden");
-          return false;
-        }
-
         errEl.classList.add("hidden");
-        activeRate = {
-          euroAmount: euroVal,
-          lsdInput: lsdStr,
-          denareRate: lsdParsed.totalDenare,
-          minCircDenare,
-          profileId: findMatchingProfileId(euroVal, lsdParsed.totalDenare, minCircDenare)
-        };
+        activeRate = { ...read.record, profileId: findMatchingProfileId(read.record) };
         saveState();
         updateRateDisplays();
         renderProfiles();
         return true;
+      }
+
+      function switchRateMode(newMode) {
+        const currentD = activeRate.denareRate;
+        activeRate.rateMode = newMode;
+        if (newMode === "lsd") {
+          activeRate.lsdInput = formatLsdSlash(currentD);
+        } else if (newMode === "dec") {
+          const u = document.getElementById("rate-dec-unit").value || "pounds";
+          activeRate.decUnit = u;
+          activeRate.decInput = formatNumDE(u === "pounds" ? currentD / 240 : currentD / 2.4, 0, 5);
+        } else {
+          const cid = document.getElementById("rate-coin-select").value || activeRate.coinId || "c-2s6d";
+          const coin = getReverseCoinCatalog().find(c => c.id === cid) || getReverseCoinCatalog()[0];
+          activeRate.coinId = coin.id;
+          activeRate.coinQty = Math.max(0.00001, currentD / coin.d);
+        }
+        activeRate.profileId = findMatchingProfileId(activeRate);
+        syncRateInputsFromActive();
+        saveState();
+        updateRateDisplays();
+        renderProfiles();
       }
 
       function buildMinCircOptionsHtml(selectedMinDenare) {
@@ -2596,14 +3133,17 @@
 
       function renderProfiles() {
         const container = document.getElementById("profile-list");
-        container.innerHTML = profiles.map((p, idx) => {
-          const pMin = normalizeMinCircDenare(p.minCircDenare);
+        container.innerHTML = profiles.map((rawP, idx) => {
+          const p = normalizeRateRecord(rawP);
           const isActive = p.id === activeRate.profileId &&
+            p.rateMode === activeRate.rateMode &&
             Math.abs(p.euroAmount - activeRate.euroAmount) < 1e-9 &&
             Math.abs(p.denareRate - activeRate.denareRate) < 1e-9 &&
-            Math.abs(pMin - getMinCircDenare()) < 1e-9;
+            Math.abs(p.minCircDenare - getMinCircDenare()) < 1e-9 &&
+            (p.rateMode !== "dec" || p.decUnit === activeRate.decUnit) &&
+            (p.rateMode !== "coin" || p.coinId === activeRate.coinId);
           const epd = p.euroAmount / p.denareRate;
-          const minTxt = pMin > 0 ? `Min: ${getMinCircLabel(pMin)}` : "Min: Alle Münzen";
+          const minTxt = p.minCircDenare > 0 ? `Min: ${getMinCircLabel(p.minCircDenare)}` : "Min: Alle Münzen";
           const isEditing = editingProfileId === p.id;
           const isFirst = idx === 0;
           const isLast = idx === profiles.length - 1;
@@ -2625,13 +3165,38 @@
                     <input type="text" inputmode="decimal" data-edit-field="euro" value="${escapeAttr(formatNumDE(p.euroAmount, 2, 6))}" />
                   </div>
                   <div>
-                    <label class="field-label" style="margin-bottom:2px;">£sd-Einheit</label>
-                    <input type="text" data-edit-field="lsd" value="${escapeAttr(p.lsdInput)}" />
+                    <label class="field-label" style="margin-bottom:2px;">Eich-Kategorie</label>
+                    <select data-edit-field="rateMode">
+                      <option value="lsd"${p.rateMode === "lsd" ? " selected" : ""}>£sd (P/s/d)</option>
+                      <option value="dec"${p.rateMode === "dec" ? " selected" : ""}>Dezimal (£ / p)</option>
+                      <option value="coin"${p.rateMode === "coin" ? " selected" : ""}>Münze</option>
+                    </select>
+                  </div>
+                </div>
+                <div data-edit-mode-group="lsd" class="${p.rateMode === "lsd" ? "" : "hidden"}">
+                  <label class="field-label" style="margin-bottom:2px;">£sd-Einheit</label>
+                  <input type="text" data-edit-field="lsd" value="${escapeAttr(p.lsdInput)}" />
+                </div>
+                <div data-edit-mode-group="dec" class="${p.rateMode === "dec" ? "" : "hidden"}">
+                  <label class="field-label" style="margin-bottom:2px;">Dezimalwert</label>
+                  <div class="input-with-unit">
+                    <input type="text" inputmode="decimal" data-edit-field="decInput" value="${escapeAttr(p.decInput)}" />
+                    <select data-edit-field="decUnit" class="unit-select">
+                      <option value="pounds"${p.decUnit === "pounds" ? " selected" : ""}>£</option>
+                      <option value="newp"${p.decUnit === "newp" ? " selected" : ""}>p</option>
+                    </select>
+                  </div>
+                </div>
+                <div data-edit-mode-group="coin" class="${p.rateMode === "coin" ? "" : "hidden"}">
+                  <label class="field-label" style="margin-bottom:2px;">Anzahl &amp; Münze</label>
+                  <div style="display:grid; grid-template-columns:80px 1fr; gap:6px;">
+                    <input type="text" inputmode="decimal" data-edit-field="coinQty" value="${escapeAttr(formatNumDE(p.coinQty, 0, 5))}" />
+                    <select data-edit-field="coinId">${buildCoinSelectOptionsHtml(p.coinId)}</select>
                   </div>
                 </div>
                 <div>
                   <label class="field-label" style="margin-bottom:2px;">Kleinste Umlaufmünze</label>
-                  <select data-edit-field="min">${buildMinCircOptionsHtml(pMin)}</select>
+                  <select data-edit-field="min">${buildMinCircOptionsHtml(p.minCircDenare)}</select>
                 </div>
                 <div class="alert alert-err hidden" data-edit-error style="margin-top:2px; padding:6px 9px; font-size:0.78rem;"></div>
                 <div class="profile-actions">
@@ -2646,16 +3211,19 @@
             <div class="profile-item ${isActive ? "active" : ""}" data-prof-card="${escapeAttr(p.id)}">
               <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
                 <div class="profile-name">${escapeHtml(p.name)}</div>
-                ${isActive ? '<span class="badge badge-lsd">Aktiv</span>' : ""}
+                <div style="display:inline-flex; gap:4px; flex-shrink:0;">
+                  ${getRateModeBadgeHtml(p.rateMode)}
+                  ${isActive ? '<span class="badge badge-lsd">Aktiv</span>' : ""}
+                </div>
               </div>
-              <div class="profile-meta">${formatEuro(p.euroAmount)} = ${escapeHtml(p.lsdInput)} (£1 = ${formatEuro(240 * epd)})</div>
+              <div class="profile-meta">${formatEuro(p.euroAmount)} = ${escapeHtml(getRateRightDisplay(p))} (£1 = ${formatEuro(240 * epd)})</div>
               <div class="profile-meta">${escapeHtml(minTxt)}</div>
               <div class="profile-actions">
                 <button type="button" class="btn btn-sm ${isActive ? "btn-primary" : ""}" data-prof-act="use" data-id="${escapeAttr(p.id)}">Aktivieren</button>
                 <button type="button" class="btn btn-sm" data-prof-act="edit" data-id="${escapeAttr(p.id)}">Bearbeiten</button>
                 <button type="button" class="btn btn-sm" data-prof-act="up" data-id="${escapeAttr(p.id)}" title="Nach oben verschieben"${isFirst ? " disabled" : ""}>↑</button>
                 <button type="button" class="btn btn-sm" data-prof-act="down" data-id="${escapeAttr(p.id)}" title="Nach unten verschieben"${isLast ? " disabled" : ""}>↓</button>
-                ${!p.isDefault ? `<button type="button" class="btn btn-sm btn-danger" data-prof-act="del" data-id="${escapeAttr(p.id)}">Löschen</button>` : ""}
+                <button type="button" class="btn btn-sm btn-danger" data-prof-act="del" data-id="${escapeAttr(p.id)}">Löschen</button>
               </div>
             </div>
           `;
@@ -2672,13 +3240,7 @@
         const prof = profiles[idx];
 
         if (act === "use") {
-          activeRate = {
-            euroAmount: prof.euroAmount,
-            lsdInput: prof.lsdInput,
-            denareRate: prof.denareRate,
-            minCircDenare: normalizeMinCircDenare(prof.minCircDenare),
-            profileId: prof.id
-          };
+          activeRate = { ...normalizeRateRecord(prof), profileId: prof.id };
           editingProfileId = null;
           saveState();
           syncRateInputsFromActive();
@@ -2696,8 +3258,7 @@
           const errEl = card.querySelector("[data-edit-error]");
           const nameVal = card.querySelector('[data-edit-field="name"]').value.trim();
           const euroVal = parseGermanNumber(card.querySelector('[data-edit-field="euro"]').value);
-          const lsdStr = card.querySelector('[data-edit-field="lsd"]').value.trim();
-          const lsdParsed = parseLsdSlash(lsdStr);
+          const rateMode = card.querySelector('[data-edit-field="rateMode"]').value;
           const minVal = normalizeMinCircDenare(card.querySelector('[data-edit-field="min"]').value);
 
           if (!nameVal) {
@@ -2710,52 +3271,86 @@
             errEl.classList.remove("hidden");
             return;
           }
-          if (!lsdParsed.ok || lsdParsed.totalDenare <= 0) {
-            errEl.textContent = lsdParsed.ok ? "Die £sd-Einheit muss größer als 0 sein." : lsdParsed.error;
-            errEl.classList.remove("hidden");
-            return;
+
+          let updated = { ...normalizeRateRecord(prof), name: nameVal, euroAmount: euroVal, rateMode, minCircDenare: minVal };
+
+          if (rateMode === "lsd") {
+            const lsdStr = card.querySelector('[data-edit-field="lsd"]').value.trim();
+            const parsed = parseLsdSlash(lsdStr);
+            if (!parsed.ok || parsed.totalDenare <= 0) {
+              errEl.textContent = parsed.ok ? "Die £sd-Einheit muss größer als 0 sein." : parsed.error;
+              errEl.classList.remove("hidden");
+              return;
+            }
+            updated.lsdInput = lsdStr;
+            updated.denareRate = parsed.totalDenare;
+            updated.decInput = formatNumDE(parsed.totalDenare / 240, 0, 5);
+          } else if (rateMode === "dec") {
+            const decStr = card.querySelector('[data-edit-field="decInput"]').value.trim();
+            const decVal = parseGermanNumber(decStr);
+            const decUnit = card.querySelector('[data-edit-field="decUnit"]').value;
+            if (isNaN(decVal) || decVal <= 0) {
+              errEl.textContent = "Bitte einen gültigen positiven Dezimalwert eingeben.";
+              errEl.classList.remove("hidden");
+              return;
+            }
+            updated.decInput = decStr;
+            updated.decUnit = decUnit;
+            updated.denareRate = snapDenareFromRounded(decVal, decUnit === "pounds" ? 240 : 2.4, decStr);
+            updated.lsdInput = formatLsdSlash(updated.denareRate);
+          } else {
+            const coinQtyStr = card.querySelector('[data-edit-field="coinQty"]').value.trim();
+            const coinQty = parseGermanNumber(coinQtyStr);
+            const coinId = card.querySelector('[data-edit-field="coinId"]').value;
+            const coin = getReverseCoinCatalog().find(c => c.id === coinId);
+            if (!coin || isNaN(coinQty) || coinQty <= 0) {
+              errEl.textContent = "Bitte eine gültige Münze und positive Anzahl angeben.";
+              errEl.classList.remove("hidden");
+              return;
+            }
+            updated.coinId = coinId;
+            updated.denareRate = snapDenareFromRounded(coinQty, coin.d, coinQtyStr);
+            updated.coinQty = cleanNearIntOrFrac(updated.denareRate / coin.d);
+            updated.lsdInput = formatLsdSlash(updated.denareRate);
+            updated.decInput = formatNumDE(updated.denareRate / 240, 0, 5);
           }
 
           const wasActive = activeRate.profileId === prof.id;
-          prof.name = nameVal;
-          prof.euroAmount = euroVal;
-          prof.lsdInput = lsdStr;
-          prof.denareRate = lsdParsed.totalDenare;
-          prof.minCircDenare = minVal;
+          profiles[idx] = updated;
           editingProfileId = null;
 
           if (wasActive) {
-            activeRate = {
-              euroAmount: prof.euroAmount,
-              lsdInput: prof.lsdInput,
-              denareRate: prof.denareRate,
-              minCircDenare: prof.minCircDenare,
-              profileId: prof.id
-            };
+            activeRate = { ...updated, profileId: updated.id };
             syncRateInputsFromActive();
             updateRateDisplays();
           }
 
           saveState();
           renderProfiles();
-          showToast(`Profil „${prof.name}“ aktualisiert`);
+          showToast(`Profil „${updated.name}“ aktualisiert`);
         } else if (act === "up" && idx > 0) {
-          const tmp = profiles[idx - 1];
-          profiles[idx - 1] = profiles[idx];
-          profiles[idx] = tmp;
+          [profiles[idx - 1], profiles[idx]] = [profiles[idx], profiles[idx - 1]];
           saveState();
           renderProfiles();
         } else if (act === "down" && idx < profiles.length - 1) {
-          const tmp = profiles[idx + 1];
-          profiles[idx + 1] = profiles[idx];
-          profiles[idx] = tmp;
+          [profiles[idx], profiles[idx + 1]] = [profiles[idx + 1], profiles[idx]];
           saveState();
           renderProfiles();
         } else if (act === "del") {
           if (!confirm(`Möchten Sie das Wechselkurs-Profil „${prof.name}“ wirklich löschen?`)) return;
           profiles = profiles.filter(p => p.id !== id);
-          if (activeRate.profileId === id) activeRate.profileId = null;
           if (editingProfileId === id) editingProfileId = null;
+          if (profiles.length === 0) {
+            profiles = [{ ...DEFAULT_PROFILE }];
+            activeRate = { ...DEFAULT_PROFILE, profileId: DEFAULT_PROFILE.id };
+            syncRateInputsFromActive();
+            saveState();
+            updateRateDisplays();
+            renderProfiles();
+            showToast("Letztes Profil gelöscht – Dokument-Standard wurde wiederhergestellt");
+            return;
+          }
+          if (activeRate.profileId === id) activeRate.profileId = null;
           saveState();
           renderProfiles();
           showToast("Profil gelöscht");
@@ -2833,30 +3428,32 @@
         const newP = totalDenare / 2.4;
         const markVal = totalDenare / 160;
 
-        document.getElementById("res-eur-sub").textContent = `Kurs: £1 = ${formatEuro(240 * euroPerDenar())} · 1d = ${formatEuro(euroPerDenar())}`;
-
         if (displayPrecision === "exact") {
-          document.getElementById("res-eur-main").textContent = formatNumDE(euroVal, 5, 5) + " €";
-          document.getElementById("res-lsd-main").textContent = formatLsdPrettyExact5(totalDenare);
-          document.getElementById("res-lsd-shillings").textContent = formatNumDE(totalDenare / 12, 5, 5) + "s";
-          document.getElementById("res-lsd-denare").textContent = formatNumDE(totalDenare, 5, 5) + "d";
-          document.getElementById("res-dec-main").textContent = "£" + formatNumDE(decPounds, 5, 5);
-          document.getElementById("res-dec-newp").textContent = formatNumDE(newP, 5, 5) + "p";
-          document.getElementById("res-dec-mode-note").textContent = "Genauer Wert (5 NK)";
-          document.getElementById("res-mark-main").textContent = formatNumDE(markVal, 5, 5) + " Mark";
+          const nk = exactDecimals;
+          document.getElementById("res-eur-main").textContent = formatNumDE(euroVal, nk, nk) + " €";
+          document.getElementById("res-lsd-main").textContent = formatLsdByDenom(totalDenare, exactLsdDenom);
+          document.getElementById("res-lsd-shillings").textContent = formatNumDE(totalDenare / 12, nk, nk) + "s";
+          document.getElementById("res-lsd-denare").textContent = formatNumDE(totalDenare, nk, nk) + "d";
+          document.getElementById("res-dec-main").textContent = "£" + formatNumDE(decPounds, nk, nk);
+          document.getElementById("res-dec-newp").textContent = formatNumDE(newP, nk, nk) + "p";
+          document.getElementById("res-mark-main").textContent = formatNumDE(markVal, nk, nk) + " Mark";
         } else {
-          const roundedD8 = Math.round((totalDenare * 8) + 1e-12) / 8;
-          const roundedDecPounds = Math.round((decPounds * 1000) + 1e-12) / 1000;
-          const roundedNewP = Math.round((newP * 1000) + 1e-12) / 1000;
+          const steps = getRoundedStepsForMinCirc();
+          const lsdDenom = Math.max(1, Math.round(1 / steps.lsdStepD));
+          const roundedLsdD = Math.round((totalDenare / steps.lsdStepD) + 1e-12) * steps.lsdStepD;
+          const roundedP = Math.round((newP / steps.decStepP) + 1e-12) * steps.decStepP;
+          const roundedDecPounds = roundedP / 100;
           const roundedMark = Math.round((markVal * 1000) + 1e-12) / 1000;
+          const lsdSubMax = steps.lsdStepD >= 1 ? 0 : (steps.lsdStepD >= 0.25 ? 2 : 4);
 
           document.getElementById("res-eur-main").textContent = formatNumDE(euroVal, 2, 2) + " €";
-          document.getElementById("res-lsd-main").textContent = formatLsdPrettyRoundedEighth(totalDenare);
-          document.getElementById("res-lsd-shillings").textContent = formatNumDE(roundedD8 / 12, 0, 3) + "s";
-          document.getElementById("res-lsd-denare").textContent = formatNumDE(roundedD8, 0, 3) + "d";
-          document.getElementById("res-dec-main").textContent = "£" + formatNumDE(roundedDecPounds, 3, 3);
-          document.getElementById("res-dec-newp").textContent = formatNumDE(roundedNewP, 3, 3) + "p";
-          document.getElementById("res-dec-mode-note").textContent = "Gerundet (3 NK · £sd auf ⅛d)";
+          document.getElementById("res-lsd-main").textContent = steps.lsdStepD >= 1
+            ? formatLsdPretty(roundedLsdD)
+            : formatLsdByDenom(totalDenare, lsdDenom);
+          document.getElementById("res-lsd-shillings").textContent = formatNumDE(roundedLsdD / 12, 0, Math.max(2, lsdSubMax)) + "s";
+          document.getElementById("res-lsd-denare").textContent = formatNumDE(roundedLsdD, 0, lsdSubMax) + "d";
+          document.getElementById("res-dec-main").textContent = "£" + formatNumDE(roundedDecPounds, steps.poundDec, steps.poundDec);
+          document.getElementById("res-dec-newp").textContent = formatNumDE(roundedP, steps.pDec, steps.pDec) + "p";
           document.getElementById("res-mark-main").textContent = formatNumDE(roundedMark, 3, 3) + " Mark";
         }
 
@@ -2893,15 +3490,16 @@
         const sp = splitDenare(totalDenare);
         const newP = totalDenare / 2.4;
         const decPounds = totalDenare / 240;
-        const round3Mill = Math.round(newP * 10) / 10;
+        const roundPounds3 = Math.round((decPounds * 1000) + 1e-12) / 1000;
+        const roundP3 = Math.round((newP * 1000) + 1e-12) / 1000;
 
         document.getElementById("pure-lsd-pretty").textContent = formatLsdPretty(totalDenare);
         document.getElementById("pure-shillings-out").textContent = formatNumDE(totalDenare / 12, 0, 4) + "s";
         document.getElementById("pure-denare-out").textContent = formatNumDE(totalDenare, 0, 4) + "d";
         document.getElementById("pure-farthing-out").textContent = formatNumDE(totalDenare * 4, 0, 2) + " Vierlinge";
 
-        document.getElementById("pure-dec-exact").textContent = `£${formatNumDE(decPounds, 3, 4)} · ${formatNumDE(newP, 0, 3)}p`;
-        document.getElementById("pure-dec-round2").textContent = `£${formatNumDE(round3Mill / 100, 3, 3)} (${formatNumDE(round3Mill, 0, 1)}p)`;
+        document.getElementById("pure-dec-exact").textContent = `£${formatNumDE(decPounds, 5, 5)} · ${formatNumDE(newP, 5, 5)}p`;
+        document.getElementById("pure-dec-round2").textContent = `£${formatNumDE(roundPounds3, 3, 3)} (${formatNumDE(roundP3, 3, 3)}p)`;
         document.getElementById("pure-step-formula").textContent =
           `Rechenweg: ${sp.L}×100p + ${sp.s}×5p + (${formatNumDE(sp.d, 0, 4)}d ÷ 2,4) = ${formatNumDE(newP, 0, 3)}p`;
         document.getElementById("pure-euro-equiv").textContent = formatEuro(totalDenare * euroPerDenar());
@@ -3040,16 +3638,17 @@
 
       function populateReverseCoinSelect() {
         const sel = document.getElementById("rev-target-coin");
-        if (!sel) return;
-        const prev = sel.value || "c-2s6d";
+        const srcSel = document.getElementById("rev-source-coin-select");
         const catalog = getReverseCoinCatalog();
         const epd = euroPerDenar();
-        sel.innerHTML = catalog.map(item => {
+        const buildOpts = (prevId) => catalog.map(item => {
           const valLabel = item.sys === "dec"
             ? `${item.pLabel} (${formatEuro(item.d * epd)})`
             : `${item.lsdCompact} (${formatEuro(item.d * epd)})`;
-          return `<option value="${escapeAttr(item.id)}"${item.id === prev ? " selected" : ""}>${escapeHtml(item.name)} – ${escapeHtml(valLabel)}</option>`;
+          return `<option value="${escapeAttr(item.id)}"${item.id === prevId ? " selected" : ""}>${escapeHtml(item.name)} – ${escapeHtml(valLabel)}</option>`;
         }).join("");
+        if (sel) sel.innerHTML = buildOpts(sel.value || "c-2s6d");
+        if (srcSel) srcSel.innerHTML = buildOpts(srcSel.value || "c-3d");
       }
 
       function parseReverseLsdShorthand(raw) {
@@ -3101,11 +3700,26 @@
 
         const mode = modeSel.value;
         document.getElementById("rev-custom-wrap").classList.toggle("hidden", mode !== "custom");
+        document.getElementById("rev-coin-wrap").classList.toggle("hidden", mode !== "coin");
         const errEl = document.getElementById("rev-error");
+        const catalog = getReverseCoinCatalog();
 
         let sourceDenare = 0;
+        let sourceLabel = "";
         if (mode === "tray") {
           sourceDenare = getTrayTotalDenare();
+          sourceLabel = `${formatEuro(sourceDenare * euroPerDenar())}`;
+          errEl.classList.add("hidden");
+        } else if (mode === "coin") {
+          const qty = parseGermanNumber(document.getElementById("rev-source-coin-qty").value);
+          const srcCoin = catalog.find(x => x.id === document.getElementById("rev-source-coin-select").value) || catalog[0];
+          if (!srcCoin || isNaN(qty) || qty < 0) {
+            errEl.textContent = "Bitte eine gültige nicht-negative Münzanzahl eingeben.";
+            errEl.classList.remove("hidden");
+            return;
+          }
+          sourceDenare = qty * srcCoin.d;
+          sourceLabel = `${formatNumDE(qty, 0, 5)} ${srcCoin.name}`;
           errEl.classList.add("hidden");
         } else {
           const raw = document.getElementById("rev-amount-input").value;
@@ -3118,6 +3732,7 @@
               return;
             }
             sourceDenare = p.totalDenare;
+            sourceLabel = formatLsdPretty(sourceDenare);
           } else {
             const num = parseGermanNumber(raw);
             if (isNaN(num) || num < 0) {
@@ -3125,19 +3740,25 @@
               errEl.classList.remove("hidden");
               return;
             }
-            if (unit === "eur") sourceDenare = num * denarPerEuro();
-            else if (unit === "dec_p") sourceDenare = num * 2.4;
-            else sourceDenare = num * 240;
+            if (unit === "eur") {
+              sourceDenare = num * denarPerEuro();
+              sourceLabel = formatEuro(num);
+            } else if (unit === "dec_p") {
+              sourceDenare = num * 2.4;
+              sourceLabel = `${formatNumDE(num, 0, 5)}p`;
+            } else {
+              sourceDenare = num * 240;
+              sourceLabel = `£${formatNumDE(num, 0, 5)} (Dez.)`;
+            }
           }
           errEl.classList.add("hidden");
         }
 
-        const catalog = getReverseCoinCatalog();
         const target = catalog.find(x => x.id === targetSel.value) || catalog[0];
         if (!target) return;
 
         const ratio = sourceDenare / target.d;
-        document.getElementById("rev-result-main").textContent = `${formatNumDE(ratio, 5, 5)} ${target.name}`;
+        document.getElementById("rev-result-main").textContent = `${sourceLabel} = ${formatNumDE(ratio, 5, 5)} ${target.name}`;
         document.getElementById("rev-result-sub").textContent =
           `Ausgangswert: ${formatEuro(sourceDenare * euroPerDenar())} · ${formatLsdPretty(sourceDenare)} · ${formatNumDE(sourceDenare / 2.4, 5, 5)}p  |  1 ${target.name} = ${formatEuro(target.d * euroPerDenar())} (${target.sys === "dec" ? target.pLabel : target.lsdCompact})`;
 
@@ -3150,54 +3771,71 @@
           for (const item of list) {
             const val = sourceDenare / item.d;
             const unitStr = traySystem === "dec" ? item.pLabel : item.lsdCompact;
-            rowsHtml += `<tr><td>${renderPieceIcon(item)} ${escapeHtml(item.name)}</td><td>${escapeHtml(unitStr)}</td><td style="text-align:right;"><strong>${formatNumDE(val, 5, 5)}×</strong></td></tr>`;
+            rowsHtml += `<tr><td><span class="inline-token">${renderPieceIcon(item)}<span>${escapeHtml(item.name)}</span></span></td><td>${escapeHtml(unitStr)}</td><td style="text-align:right;"><strong>${formatNumDE(val, 5, 5)}×</strong></td></tr>`;
           }
           allTable.innerHTML = rowsHtml;
         }
       }
 
-      function buildTrays() {
-        const lsdPalette = [
-          ...BASE_CIRC_COINS,
-          ...SILVER_CIRC_COINS,
-          ...HISTORICAL_RUNOUT_COINS,
-          ...GOLD_CIRC_COINS,
-          ...GOLD_TRADE_COINS,
-          ...NOTES_STANDARD,
-          ...NOTES_LARGE
-        ];
-        document.getElementById("tray-lsd-palette").innerHTML = lsdPalette.map(item => `
-          <button type="button" class="tray-chip" data-tray-add="lsd" data-id="${escapeAttr(item.name)}" data-d="${item.d}" data-label="${escapeAttr(item.lsdCompact)}">
-            ${renderPieceIcon(item)}
-            <span>${escapeHtml(item.name)}</span>
-            <strong class="mono lsd-text">${escapeHtml(item.lsdCompact)}</strong>
-          </button>
-        `).join("") + `
-          <button type="button" class="tray-chip" data-tray-mark="1" data-tray-add="lsd" data-id="Mark (Verrechnungseinheit)" data-d="160" data-label="13s 4d" style="border-color:var(--mark-border); background:var(--mark-bg);">
-            <span class="token-icon" style="background:var(--mark-ribbon); color:#fff; border:none;">M</span>
-            <span>Mark</span>
-            <strong class="mono mark-text">13s 4d</strong>
-          </button>
-        `;
+      function renderTrayGroupHtml(sys, title, items, defaultOpen, isMarkGroup = false) {
+        const q = traySearchQuery;
+        const filtered = q
+          ? items.filter(it => `${it.name} ${it.alias || ""} ${sys === "dec" ? it.pLabel : it.lsdCompact}`.toLowerCase().includes(q))
+          : items;
+        if (filtered.length === 0) return "";
 
-        const decPalette = [
-          ...DECIMAL_COINS,
-          ...NOTES_STANDARD.filter(x => x.d >= 240),
-          ...NOTES_LARGE
-        ];
-        document.getElementById("tray-dec-palette").innerHTML = decPalette.map(item => `
-          <button type="button" class="tray-chip" data-tray-add="dec" data-id="${escapeAttr(item.name)}" data-d="${item.d}" data-label="${escapeAttr(item.pLabel)}">
-            ${renderPieceIcon(item)}
-            <span>${escapeHtml(item.name)}</span>
-            <strong class="mono dec-text">${escapeHtml(item.pLabel)}</strong>
-          </button>
-        `).join("") + `
-          <button type="button" class="tray-chip" data-tray-mark="1" data-tray-add="dec" data-id="Mark (Verrechnungseinheit)" data-d="160" data-label="66,667p" style="border-color:var(--mark-border); background:var(--mark-bg);">
-            <span class="token-icon" style="background:var(--mark-ribbon); color:#fff; border:none;">M</span>
-            <span>Mark</span>
-            <strong class="mono mark-text">66,667p</strong>
-          </button>
+        const openAttr = (q || defaultOpen) ? " open" : "";
+        const valCls = isMarkGroup ? "mark-text" : (sys === "dec" ? "dec-text" : "lsd-text");
+        const markAttr = isMarkGroup ? ' data-tray-mark="1"' : "";
+
+        const chips = filtered.map(item => {
+          const valStr = sys === "dec" ? item.pLabel : item.lsdCompact;
+          const icon = isMarkGroup
+            ? `<span class="token-icon" style="background:var(--mark-ribbon); color:#fff; border:none;">M</span>`
+            : renderPieceIcon(item);
+          const extraStyle = isMarkGroup ? ' style="border-color:var(--mark-border); background:var(--mark-bg);"' : "";
+          return `
+            <button type="button" class="tray-chip" data-tray-add="${sys}" data-id="${escapeAttr(item.name)}" data-d="${item.d}" data-label="${escapeAttr(valStr)}"${extraStyle}>
+              ${icon}
+              <span class="tray-chip-name" title="${escapeAttr(item.name)}">${escapeHtml(item.name)}</span>
+              <strong class="mono tray-chip-val ${valCls}">${escapeHtml(valStr)}</strong>
+            </button>
+          `;
+        }).join("");
+
+        return `
+          <details class="tray-group"${openAttr}${markAttr}>
+            <summary><span>${escapeHtml(title)}</span><span class="hint" style="margin:0;">${filtered.length}</span></summary>
+            <div class="tray-grid">${chips}</div>
+          </details>
         `;
+      }
+
+      function buildTrays() {
+        const markItem = [{ name: "Mark (Verrechnungseinheit)", alias: "⅔ Pfund", d: 160, lsdCompact: "13s 4d", pLabel: "66,667p" }];
+
+        const lsdHtml = [
+          renderTrayGroupHtml("lsd", "1.1 Scheide-Umlaufmünzen (1/192d – 3d)", BASE_CIRC_COINS, false),
+          renderTrayGroupHtml("lsd", "1.2 Silber-Umlaufmünzen (6d – 5s)", SILVER_CIRC_COINS, false),
+          renderTrayGroupHtml("lsd", "1.3 Historische Auslauf- & Ergänzungsmünzen", HISTORICAL_RUNOUT_COINS, false),
+          renderTrayGroupHtml("lsd", "2.1 Gold-Umlaufmünzen (Souveränitäts-Reihe)", GOLD_CIRC_COINS, false),
+          renderTrayGroupHtml("lsd", "2.2 Gold-Handelsmünzen (Guinea-Standard)", GOLD_TRADE_COINS, false),
+          renderTrayGroupHtml("lsd", "3.1 Standard-Handelsnoten (10s – £5)", NOTES_STANDARD, false),
+          renderTrayGroupHtml("lsd", "3.2 Großdenominationen (£10 – £100.000)", NOTES_LARGE, false),
+          renderTrayGroupHtml("lsd", "4. Verrechnungseinheit (Mark)", markItem, false, true)
+        ].join("");
+        document.getElementById("tray-lsd-palette").innerHTML = lsdHtml || `<div class="hint">Kein £sd-Nominal entspricht der Suche.</div>`;
+
+        const decHtml = [
+          renderTrayGroupHtml("dec", "1.4 Neupfennig-Umlaufmünzen (0,1p – 50p)", DECIMAL_COINS.filter(c => !c.isDecimalGold), false),
+          renderTrayGroupHtml("dec", "1.4 Gold-Reichsadler (£2,5 – £20)", DECIMAL_COINS.filter(c => c.isDecimalGold), false),
+          renderTrayGroupHtml("dec", "3.1 Standard-Handelsnoten (£1 – £5)", NOTES_STANDARD.filter(x => x.d >= 240), false),
+          renderTrayGroupHtml("dec", "3.2 Großdenominationen (£10 – £100.000)", NOTES_LARGE, false),
+          renderTrayGroupHtml("dec", "4. Verrechnungseinheit (Mark)", markItem, false, true)
+        ].join("");
+        document.getElementById("tray-dec-palette").innerHTML = decHtml || `<div class="hint">Kein Dezimal-Nominal entspricht der Suche.</div>`;
+
+        updateMarkVisibility();
       }
 
       function updateTraySummaryNumbers() {
@@ -3401,10 +4039,11 @@
         // 0. Basiseinheiten
         const sec0Rows = SEC0.rows.filter(rowMatchesFilter);
         if (sec0Rows.length > 0) {
+          const sec0Prose = `Die Währungsarchitektur beruht auf dem klassischen Verhältnis 1 Pfund (£1) = 20 Schillinge (20s) = 240 Pfennige (240d) sowie der parallelen Dezimaleinteilung £1 = 100 Neue Pfennig (100p). Daraus ergibt sich die feste Dezimalparität 1 Neupfennig (1p) = 2,4 Pfennige (2,4d) = ${formatEuro(2.4 * epd)} beim aktiven Kurs.`;
           html += `
             <div class="doc-section" id="${SEC0.id}">
               <h3>${escapeHtml(SEC0.title)}</h3>
-              <p class="doc-prose">${escapeHtml(SEC0.prose)}</p>
+              <p class="doc-prose">${escapeHtml(sec0Prose)}</p>
               <div class="table-wrap">
                 <table class="ref-table">
                   <thead>
@@ -3581,18 +4220,12 @@
       }
 
       function exportProfilesJson() {
-        const exportProfiles = profiles.map(p => ({
-          ...p,
-          minCircDenare: normalizeMinCircDenare(p.minCircDenare)
-        }));
+        const exportProfiles = profiles.map(p => normalizeRateRecord(p));
         const payload = {
           system: "Deutsche Pfund-Schilling-Pfennig-Ordnung",
-          version: 4,
+          version: 5,
           exportedAt: new Date().toISOString(),
-          activeRate: {
-            ...activeRate,
-            minCircDenare: normalizeMinCircDenare(activeRate.minCircDenare)
-          },
+          activeRate: normalizeRateRecord(activeRate),
           profiles: exportProfiles
         };
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
@@ -3608,10 +4241,15 @@
       }
 
       function isSameProfileContent(a, b) {
-        return a.name.trim() === b.name.trim() &&
-          Math.abs(a.euroAmount - b.euroAmount) < 1e-9 &&
-          Math.abs(a.denareRate - b.denareRate) < 1e-9 &&
-          Math.abs(normalizeMinCircDenare(a.minCircDenare) - normalizeMinCircDenare(b.minCircDenare)) < 1e-9;
+        const ra = normalizeRateRecord(a);
+        const rb = normalizeRateRecord(b);
+        return ra.name.trim() === rb.name.trim() &&
+          ra.rateMode === rb.rateMode &&
+          Math.abs(ra.euroAmount - rb.euroAmount) < 1e-9 &&
+          Math.abs(ra.denareRate - rb.denareRate) < 1e-9 &&
+          Math.abs(ra.minCircDenare - rb.minCircDenare) < 1e-9 &&
+          (ra.rateMode !== "dec" || ra.decUnit === rb.decUnit) &&
+          (ra.rateMode !== "coin" || ra.coinId === rb.coinId);
       }
 
       function executeImportJson(rawText) {
@@ -3639,17 +4277,20 @@
           const euro = Number(item.euroAmount);
           const lsdStr = String(item.lsdInput || "").trim();
           const parsed = parseLsdSlash(lsdStr);
-          const denare = parsed.ok ? parsed.totalDenare : Number(item.denareRate);
-          const minCircDenare = normalizeMinCircDenare(item.minCircDenare);
+          const denare = Number(item.denareRate) > 0
+            ? Number(item.denareRate)
+            : (parsed.ok ? parsed.totalDenare : NaN);
           if (!isFinite(euro) || euro <= 0 || !isFinite(denare) || denare <= 0) continue;
 
-          const candidate = {
+          const candidate = normalizeRateRecord({
+            ...item,
             name: item.name.trim() || "Importiertes Profil",
             euroAmount: euro,
             lsdInput: lsdStr || formatLsdSlash(denare),
-            denareRate: denare,
-            minCircDenare
-          };
+            denareRate: denare
+          });
+          delete candidate.id;
+          delete candidate.isDefault;
 
           const exactExisting = profiles.find(p => isSameProfileContent(p, candidate));
           if (exactExisting) {
@@ -3696,39 +4337,59 @@
         });
 
         function tryLiveApplyRate() {
-          const euroVal = parseGermanNumber(document.getElementById("rate-euro-input").value);
-          const lsdStr = document.getElementById("rate-lsd-input").value.trim();
-          const lsdParsed = parseLsdSlash(lsdStr);
-          const minCircDenare = normalizeMinCircDenare(document.getElementById("min-circ-coin-select").value);
-          if (isNaN(euroVal) || euroVal <= 0 || !lsdParsed.ok || lsdParsed.totalDenare <= 0) return;
+          previewParsedRate();
+          const read = readRateFromInputs();
+          if (!read.ok) return;
           document.getElementById("rate-error").classList.add("hidden");
-          activeRate = {
-            euroAmount: euroVal,
-            lsdInput: lsdStr,
-            denareRate: lsdParsed.totalDenare,
-            minCircDenare,
-            profileId: findMatchingProfileId(euroVal, lsdParsed.totalDenare, minCircDenare)
-          };
+          activeRate = { ...read.record, profileId: findMatchingProfileId(read.record) };
           saveState();
           updateRateDisplays();
           renderProfiles();
         }
 
+        document.querySelectorAll("[data-rate-mode]").forEach(btn => {
+          btn.addEventListener("click", () => switchRateMode(btn.dataset.rateMode));
+        });
+
         document.getElementById("rate-euro-input").addEventListener("input", tryLiveApplyRate);
         document.getElementById("rate-lsd-input").addEventListener("input", () => {
-          previewParsedRateLsd();
+          rateRightEdited = true;
           tryLiveApplyRate();
         });
+        document.getElementById("rate-dec-input").addEventListener("input", () => {
+          rateRightEdited = true;
+          tryLiveApplyRate();
+        });
+        document.getElementById("rate-dec-unit").addEventListener("change", () => {
+          // Exakt aus activeRate.denareRate ableiten statt aus dem gerundeten Textfeld
+          const unit = document.getElementById("rate-dec-unit").value;
+          const exactD = cleanNearIntOrFrac(activeRate.denareRate);
+          const exactOut = unit === "newp" ? exactD / 2.4 : exactD / 240;
+          activeRate.decUnit = unit;
+          activeRate.decInput = formatNumDE(exactOut, 0, 5);
+          rateRightEdited = false;
+          document.getElementById("rate-dec-input").value = activeRate.decInput;
+          tryLiveApplyRate();
+        });
+        document.getElementById("rate-coin-qty").addEventListener("input", () => {
+          rateRightEdited = true;
+          tryLiveApplyRate();
+        });
+        document.getElementById("rate-coin-select").addEventListener("change", () => {
+          rateRightEdited = true;
+          tryLiveApplyRate();
+        });
+
         document.getElementById("min-circ-coin-select").addEventListener("change", () => {
           const minD = normalizeMinCircDenare(document.getElementById("min-circ-coin-select").value);
           activeRate.minCircDenare = minD;
-          activeRate.profileId = findMatchingProfileId(activeRate.euroAmount, activeRate.denareRate, minD);
+          activeRate.profileId = findMatchingProfileId(activeRate);
           saveState();
           updateRateDisplays();
           renderProfiles();
           showToast(minD > 0 ? `Kleinste Umlaufmünze: ${getMinCircLabel(minD)}` : "Alle Münzen wieder im regulären Umlauf");
         });
-        ["rate-euro-input", "rate-lsd-input"].forEach(id => {
+        ["rate-euro-input", "rate-lsd-input", "rate-dec-input", "rate-coin-qty"].forEach(id => {
           document.getElementById(id).addEventListener("keydown", e => {
             if (e.key === "Enter" && applyRateFromInputs()) showToast("Wechselkurs übernommen");
           });
@@ -3747,10 +4408,7 @@
           profiles.push({
             id: newId,
             name,
-            euroAmount: activeRate.euroAmount,
-            lsdInput: activeRate.lsdInput,
-            denareRate: activeRate.denareRate,
-            minCircDenare: getMinCircDenare(),
+            ...normalizeRateRecord(activeRate),
             isDefault: false
           });
           activeRate.profileId = newId;
@@ -3760,7 +4418,17 @@
           showToast(`Profil „${name}“ gespeichert`);
         });
 
-        document.getElementById("profile-list").addEventListener("click", handleProfileAction);
+        const profListEl = document.getElementById("profile-list");
+        profListEl.addEventListener("click", handleProfileAction);
+        profListEl.addEventListener("change", e => {
+          const modeSel = e.target.closest('select[data-edit-field="rateMode"]');
+          if (!modeSel) return;
+          const card = modeSel.closest("[data-prof-card]");
+          const m = modeSel.value;
+          card.querySelectorAll("[data-edit-mode-group]").forEach(grp => {
+            grp.classList.toggle("hidden", grp.dataset.editModeGroup !== m);
+          });
+        });
 
         document.getElementById("btn-export-profiles").addEventListener("click", exportProfilesJson);
         document.getElementById("btn-import-toggle").addEventListener("click", () => {
@@ -3786,13 +4454,22 @@
           executeImportJson(raw);
         });
 
-        // Genauigkeits-Umschalter (Genauer Wert / Gerundet)
+        // Genauigkeits-Umschalter (Gerundet standardmäßig / Genauer Wert mit Auswahl)
         document.querySelectorAll("[data-precision-mode]").forEach(btn => {
           btn.addEventListener("click", () => {
             displayPrecision = btn.dataset.precisionMode;
             document.querySelectorAll("[data-precision-mode]").forEach(b => b.classList.toggle("active", b === btn));
+            document.getElementById("exact-precision-bar").classList.toggle("hidden", displayPrecision !== "exact");
             runMainConverter();
           });
+        });
+        document.getElementById("exact-decimals-select").addEventListener("change", e => {
+          exactDecimals = Math.min(5, Math.max(2, Number(e.target.value) || 5));
+          runMainConverter();
+        });
+        document.getElementById("exact-lsd-frac-select").addEventListener("change", e => {
+          exactLsdDenom = Math.max(1, Number(e.target.value) || 192);
+          runMainConverter();
         });
 
         // Mark-Toggle
@@ -3834,6 +4511,49 @@
           });
         });
 
+        // Einklappbarer Geldbeutel-Filter
+        const wfToggle = document.getElementById("wallet-filter-toggle");
+        const wfBody = document.getElementById("wallet-filter-body");
+        const wfArrow = document.getElementById("wallet-filter-arrow");
+        const toggleWalletPanel = () => {
+          const isOpen = wfBody.classList.toggle("hidden") === false;
+          wfToggle.setAttribute("aria-expanded", String(isOpen));
+          wfArrow.textContent = isOpen ? "▴" : "▾";
+        };
+        wfToggle.addEventListener("click", toggleWalletPanel);
+        wfToggle.addEventListener("keydown", e => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleWalletPanel(); }
+        });
+
+        document.getElementById("wallet-filter-box").addEventListener("click", e => {
+          const pBtn = e.target.closest("[data-wallet-preset]");
+          if (!pBtn) return;
+          const preset = pBtn.dataset.walletPreset;
+          const fullPool = buildPoolForMode(getActiveSolverMode(), Infinity, activeStratum);
+          for (const it of fullPool) {
+            if (preset === "all") disabledNominalIds.delete(it.id);
+            else if (preset === "none") disabledNominalIds.add(it.id);
+            else if (preset === "coins") {
+              if (it.kind === "coin") disabledNominalIds.delete(it.id);
+              else disabledNominalIds.add(it.id);
+            } else if (preset === "notes") {
+              if (it.kind === "note") disabledNominalIds.delete(it.id);
+              else disabledNominalIds.add(it.id);
+            }
+          }
+          runMainConverter();
+          runLedgerCalculator();
+        });
+
+        document.getElementById("wallet-chip-grid").addEventListener("change", e => {
+          const cb = e.target.closest("input[data-wallet-id]");
+          if (!cb) return;
+          if (cb.checked) disabledNominalIds.delete(cb.dataset.walletId);
+          else disabledNominalIds.add(cb.dataset.walletId);
+          runMainConverter();
+          runLedgerCalculator();
+        });
+
         // Dedizierter £sd <-> Dezimalpfund Konverter
         ["pure-L", "pure-s", "pure-d", "pure-f"].forEach(id => {
           document.getElementById(id).addEventListener("input", () => runPureDecimalConverter("lsd-fields"));
@@ -3864,6 +4584,10 @@
         });
 
         // Handkasse
+        document.getElementById("tray-search").addEventListener("input", e => {
+          traySearchQuery = e.target.value.trim().toLowerCase();
+          buildTrays();
+        });
         document.querySelectorAll("[data-tray-sys]").forEach(btn => {
           btn.addEventListener("click", () => {
             traySystem = btn.dataset.traySys;
@@ -3927,6 +4651,8 @@
         document.getElementById("rev-source-mode").addEventListener("change", updateReverseCoinConverter);
         document.getElementById("rev-amount-input").addEventListener("input", updateReverseCoinConverter);
         document.getElementById("rev-amount-unit").addEventListener("change", updateReverseCoinConverter);
+        document.getElementById("rev-source-coin-qty").addEventListener("input", updateReverseCoinConverter);
+        document.getElementById("rev-source-coin-select").addEventListener("change", updateReverseCoinConverter);
         document.getElementById("rev-target-coin").addEventListener("change", updateReverseCoinConverter);
         document.getElementById("btn-toggle-rev-all").addEventListener("click", () => {
           document.getElementById("rev-all-wrap").classList.toggle("hidden");
