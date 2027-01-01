@@ -359,11 +359,27 @@
     .vu-zeile .vu-gleich { text-align: center; font-weight: 800; color: var(--gedaempft); }
     .vu-vorschau { font-size: .74rem; color: var(--mrk-t); text-align: right; white-space: nowrap; }
     .vu-vorschau.fehler { color: var(--fehler); font-weight: 700; white-space: normal; }
-    .vu-kompakt { display: flex; flex-direction: column; gap: .24rem; margin-top: .12rem; }
-    .vu-kompakt-zeile { display: flex; justify-content: space-between; align-items: baseline; gap: .55rem; font-size: .84rem; }
+    .vu-kompakt { display: flex; flex-direction: column; gap: .26rem; margin-top: .12rem; width: 100%; }
+    .vu-kompakt-zeile { display: flex; justify-content: space-between; align-items: baseline; gap: .55rem; }
     .vu-kompakt-zeile + .vu-kompakt-zeile { padding-top: .22rem; border-top: 1px dashed color-mix(in srgb,var(--mrk) 28%,transparent); }
-    .vu-kompakt-zeile span { color: var(--gedaempft); font-size: .73rem; font-weight: 700; white-space: nowrap; }
-    .vu-kompakt-zeile strong { font: 800 .94rem/1.15 var(--mono); color: var(--mrk-t); text-align: right; }
+    .vu-kompakt-zeile span { color: var(--gedaempft); font-size: .74rem; font-weight: 700; white-space: nowrap; }
+    .vu-kompakt-zeile strong { font: 800 .94rem/1.15 var(--mono); color: var(--mrk-t); text-align: right; overflow-wrap: anywhere; }
+    .vu-kompakt.vu-n-1 .vu-kompakt-zeile { flex-direction: column-reverse; align-items: flex-start; gap: .22rem; }
+    .vu-kompakt.vu-n-1 .vu-kompakt-zeile strong { font: 800 clamp(1.18rem,1.85vw,1.58rem)/1.2 var(--mono); text-align: left; }
+    .vu-kompakt.vu-n-1 .vu-kompakt-zeile span { font-size: .78rem; }
+    .vu-kompakt.vu-n-2 .vu-kompakt-zeile strong { font-size: 1.08rem; }
+    .vu-kompakt.vu-n-2 .vu-kompakt-zeile span { font-size: .76rem; }
+    .vu-kompakt.vu-n-3 .vu-kompakt-zeile strong { font-size: .94rem; }
+    .vu-kompakt.vu-n-3 .vu-kompakt-zeile span { font-size: .72rem; }
+    .vu-kompakt.vu-n-4 .vu-kompakt-zeile strong { font-size: .84rem; }
+    .vu-kompakt.vu-n-4 .vu-kompakt-zeile span { font-size: .68rem; }
+    .kennzahl .vu-kompakt.vu-n-1 .vu-kompakt-zeile,
+    #dir-mark-kasten .vu-kompakt.vu-n-1 .vu-kompakt-zeile { flex-direction: row; align-items: baseline; justify-content: space-between; gap: .55rem; }
+    .kennzahl .vu-kompakt.vu-n-1 .vu-kompakt-zeile strong { font: 700 .95rem/1.2 var(--mono); text-align: right; }
+    #dir-mark-kasten .vu-kompakt.vu-n-1 .vu-kompakt-zeile strong { font: 800 1.08rem/1.2 var(--mono); text-align: right; }
+    .kennzahl .vu-kompakt .vu-kompakt-zeile strong { font-size: .86rem; }
+    .kennzahl .vu-kompakt.vu-n-2 .vu-kompakt-zeile strong { font-size: .92rem; }
+    .kennzahl .vu-kompakt.vu-n-4 .vu-kompakt-zeile strong { font-size: .8rem; }
     @media (max-width: 780px) {
       :root:not(.desktop-dichte) .vu-zeile { grid-template-columns: 1fr 1fr; }
       :root:not(.desktop-dichte) .vu-zeile .vu-gleich { display: none; }
@@ -530,10 +546,9 @@
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;">
           <div>
             <span class="etikett e-mrk" style="margin:0;">Eigene Verrechnungseinheiten (max. 3)</span>
-            <div class="hinweis" style="margin:.2rem 0 0;" id="vu-profil-hinweis">Werden mit dem Profil gespeichert und gemeinsam mit der Mark ein- bzw. ausgeblendet.</div>
+            <div class="hinweis" style="margin:.2rem 0 0;" id="vu-profil-hinweis">Werden oben über „Neu erstellen“ bzw. „Änderungen übernehmen“ mit dem Profil gespeichert und gemeinsam mit der Mark ein- bzw. ausgeblendet.</div>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;">
-            <button type="button" class="knopf knopf-kl knopf-gold verborgen" id="knopf-vu-in-profil">Im Profil speichern</button>
             <button type="button" class="knopf knopf-kl knopf-gold" id="knopf-vu-plus">+ Einheit hinzufügen</button>
           </div>
         </div>
@@ -541,8 +556,19 @@
         <div id="vu-fehler" class="meldung m-fehler verborgen"></div>
       </div>
       <div style="margin-top:1rem;padding-top:.9rem;border-top:1px dashed var(--rahmen-stark);">
+        <div id="profil-bearb-status" class="meldung m-warn verborgen" style="margin:0 0 .65rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;">
+          <span id="profil-bearb-text"></span>
+          <button type="button" class="knopf knopf-kl" id="knopf-profil-bearb-abbruch">Abbrechen</button>
+        </div>
         <div style="display:flex;flex-wrap:wrap;gap:.65rem;align-items:flex-end;justify-content:space-between;">
-          <div style="flex:1;min-width:15rem;"><label class="feld-beschriftung" for="profil-name">Aktuellen Kurs als Profil speichern</label><div style="display:flex;gap:.48rem;"><input id="profil-name" type="text" placeholder="Dokument-Standard" /><button class="knopf knopf-gold" id="knopf-profil-speichern" type="button">Speichern</button></div></div>
+          <div style="flex:1;min-width:18rem;">
+            <label class="feld-beschriftung" for="profil-name">Profilname &amp; Speichern (alle Einstellungen oben festlegen)</label>
+            <div style="display:flex;flex-wrap:wrap;gap:.48rem;">
+              <input id="profil-name" type="text" placeholder="Profilname eingeben…" style="flex:1;min-width:11rem;" />
+              <button class="knopf knopf-gold" id="knopf-profil-neu" type="button">Neu erstellen</button>
+              <button class="knopf" id="knopf-profil-uebernehmen" type="button" disabled title="Zuerst unten bei einem Profil auf „Bearbeiten“ klicken">Änderungen übernehmen</button>
+            </div>
+          </div>
           <div style="display:flex;gap:.45rem;flex-wrap:wrap;"><button class="knopf" id="knopf-export" type="button">Export JSON</button><button class="knopf" id="knopf-import-auf" type="button">Import JSON</button><input id="import-datei" type="file" accept=".json,application/json" class="verborgen" /></div>
         </div>
         <div id="import-kasten" class="verborgen box" style="margin-top:.75rem;">
@@ -1148,7 +1174,7 @@
 
   /* ===== 3. ZUSTAND & SPEICHER ===== */
   const SP_PROFILE = "lsd_ordnung_profile_v5", SP_AKTIV = "lsd_ordnung_aktiv_v5", SP_ANSICHT = "lsd_ordnung_ansicht_v5", SP_DICHTE = "lsd_ordnung_dichte_v5", SP_SKALA = "lsd_ordnung_skala_v5", SP_HAUSHALT = "lsd_ordnung_haushalt_v5";
-  const STANDARD_KURS = { id: "standard-dokument", name: "Dokument-Standard (1d = 1,00 €)", euroBetrag: 1, eichart: "lsd", lsdText: "0/0/1", dezText: "0,00417", dezEinheit: "pfund", muenzeId: "", muenzeAnzahl: 1, denarKurs: 1, mindestDenar: 0, verrechnungen: [], istStandard: true };
+  const BASIS_KURS = { id: "basis-temp", name: "", euroBetrag: 1, eichart: "lsd", lsdText: "0/0/1", dezText: "0,00417", dezEinheit: "pfund", muenzeId: "", muenzeAnzahl: 1, denarKurs: 1, mindestDenar: 0, verrechnungen: [], istStandard: false };
 
   const normiereVerrechnung = (u, i = 0) => {
     const einh = ["eur","lsd","dez_l","dez_dol","mark"].includes(u?.einheit) ? u.einheit : "lsd";
@@ -1184,13 +1210,14 @@
     return p.ok ? p.d : NaN;
   };
   const aktiveVerrechnungen = () => (Array.isArray(aktiv.verrechnungen) ? aktiv.verrechnungen : []).slice(0, 3);
-  const aktiveVerrechnungEintraege = (epd = euroProDenar()) => aktiveVerrechnungen()
+  const baueVerrechnungEintraege = (liste, epd = euroProDenar()) => (Array.isArray(liste) ? liste.slice(0, 3) : [])
     .map(u => {
       const pr = pruefeVerrechnung(u, epd);
       if (!pr.ok) return null;
       const d = pr.d;
       return { id: u.id, name: pr.name, beschreibung: `Eigene Verrechnungseinheit (${zahlDE(pr.anzahl, 0, 4)} ${pr.name} = ${u.wert} ${{ eur:"€", lsd:"£sd", dez_l:"£", dez_dol:"$", mark:"Mark" }[u.einheit]})`, lsdKurz: formatiereLsd(d), d, denarText: textDenar(d), pText: textNeupfennig(d / 2.4), dolText: textDollarWert(d), system: "beide", art: "abstrakt", istEigen: true };
     }).filter(Boolean);
+  const aktiveVerrechnungEintraege = (epd = euroProDenar()) => baueVerrechnungEintraege(aktiveVerrechnungen(), epd);
   const erweiterterKatalog = () => [...GESAMTKATALOG, ...aktiveVerrechnungEintraege()];
   const formatiereVuZahl = (denar, vu, fein = rundungsmodus === "fein") => {
     const w = denar / vu.d;
@@ -1201,14 +1228,24 @@
   const formatiereVuWert = (denar, vu, fein = rundungsmodus === "fein") => `${formatiereVuZahl(denar, vu, fein)} ${vu.name}`;
   const baueVerrechnungsBlockHtml = (denar, markZahl, leer = false) => {
     const vus = aktiveVerrechnungEintraege();
+    const nKlasse = `vu-n-${Math.min(4, 1 + vus.length)}`;
     const zeilen = [
       `<div class="vu-kompakt-zeile"><span>Mark</span><strong>${leer ? "—" : sicherHtml(markZahl)}</strong></div>`,
       ...vus.map(vu => `<div class="vu-kompakt-zeile"><span>${sicherHtml(vu.name)}</span><strong>${leer ? "—" : sicherHtml(formatiereVuZahl(denar, vu))}</strong></div>`)
     ].join("");
-    return `<div class="vu-kompakt">${zeilen}</div>`;
+    return `<div class="vu-kompakt ${nKlasse}">${zeilen}</div>`;
+  };
+  const baueKennzahlVuHtml = (e = euroProDenar()) => {
+    const vus = aktiveVerrechnungEintraege(e);
+    const nKlasse = `vu-n-${Math.min(4, 1 + vus.length)}`;
+    hol("kz-vu-inhalt").className = `vu-kompakt ${nKlasse}`;
+    hol("kz-vu-inhalt").innerHTML = [
+      `<div class="vu-kompakt-zeile"><span>Mark</span><strong>${sicherHtml(formatiereEur(160 * e))}</strong></div>`,
+      ...vus.map(vu => `<div class="vu-kompakt-zeile"><span>${sicherHtml(vu.name || "Einheit")}</span><strong>${sicherHtml(formatiereEur(vu.d * e))}</strong></div>`)
+    ].join("");
   };
 
-  let profile = [], aktiv = { ...STANDARD_KURS, profilId: STANDARD_KURS.id }, vuZielProfilId = null;
+  let profile = [], aktiv = { ...BASIS_KURS, profilId: null };
   let eingabeart = "eur", rundungsmodus = "umlauf", feinStellen = 5, feinNenner = 192;
   let epoche = "lsd_reg", klasse = "proletariat", zeigeMark = true;
   let kassenSystem = "lsd", kassenSuche = "", kassen = { lsd: {}, dez: {}, dol: {} };
@@ -1555,18 +1592,32 @@
     const erg = berechneStueckelung(zielD), f = epochenFarbe();
     hol(boxId).className = f.box; hol(etikettId).className = f.etikett; if (titel) hol(etikettId).textContent = titel;
     const anz = erg.teile.reduce((a, x) => a + x.anzahl, 0), sum = formatiereAlleSysteme(erg.gezahlt);
-    hol(summeId).textContent = `${anz} Stk · ${sum.lsd} · ${sum.dez} · ${sum.dol} · ${sum.eur}`;
+    hol(summeId).textContent = `${zahlDE(anz, 0, 0)} Stk · ${sum.lsd} · ${sum.dez} · ${sum.dol} · ${sum.eur}`;
     hol(listeId).innerHTML = erg.leer && zielD > 1e-9 ? `<div class="hinweis">Keine Zahlungsmittel verfügbar (Mindestgrenze oder Geldbeutel-Filter prüfen).</div>`
       : (!erg.teile.length ? `<div class="hinweis">${zielD > 1e-9 && erg.kleinste ? `Auf 0 abgerundet (kleinste Münze: ${sicherHtml(erg.kleinste.name)}).` : "Kein Auszahlungsbetrag (0)."}</div>`
       : erg.teile.map(({ posten: p, anzahl: c }) => {
         const td = p.d * c, tw = formatiereAlleSysteme(td), ew = formatiereAlleSysteme(p.d);
         const haupt = f.k === "dol" ? (td >= 120 ? tw.dol : tw.ct) : (f.k === "dez" ? tw.dez : tw.lsd);
         const neben = f.k === "dol" ? `${tw.lsd} · ${tw.dez} · ${tw.eur}` : (f.k === "dez" ? `${tw.lsd} · ${tw.dol} · ${tw.eur}` : `${tw.dez} · ${tw.dol} · ${tw.eur}`);
-        return `<div class="stueck-zeile"><div class="stueck-links"><span class="${f.anzahl}">${c}×</span>${symbolHtml(p)}<div><strong style="font-size:.84rem;">${sicherHtml(p.name)}</strong><div class="hinweis" style="margin:0;">${sicherHtml(p.rufname)} · Einzelwert: ${sicherHtml(p.wertText)} (${ew.eur})</div></div></div><div class="stueck-rechts"><strong class="ziffer ${f.text}" style="white-space:nowrap;">${haupt}</strong><div class="stueck-alt">${neben}</div></div></div>`;
+        return `<div class="stueck-zeile"><div class="stueck-links"><span class="${f.anzahl}">${zahlDE(c, 0, 0)}×</span>${symbolHtml(p)}<div><strong style="font-size:.84rem;">${sicherHtml(p.name)}</strong><div class="hinweis" style="margin:0;">${sicherHtml(p.rufname)} · Einzelwert: ${sicherHtml(p.wertText)} (${ew.eur})</div></div></div><div class="stueck-rechts"><strong class="ziffer ${f.text}" style="white-space:nowrap;">${haupt}</strong><div class="stueck-alt">${neben}</div></div></div>`;
       }).join(""));
+    const formatierePraeziseZahl = (w, minNk = 0, stdMax = 4) => {
+      if (!isFinite(w)) return "—";
+      const a = Math.abs(w);
+      if (a < 1e-10) return zahlDE(0, minNk, minNk);
+      let max = stdMax;
+      if (a < Math.pow(10, -stdMax)) max = Math.min(10, Math.ceil(-Math.log10(a)) + 1);
+      else if (a < 1) max = Math.min(10, Math.max(stdMax, Math.ceil(-Math.log10(a)) + 1));
+      return zahlDE(w, minNk, max);
+    };
     const minText = erg.kleinste ? ` (kleinste Münze: ${sicherHtml(erg.kleinste.name)}, ${sicherHtml(erg.kleinste.wertText)}, ${formatiereAlleSysteme(erg.kleinste.d).eur})` : "";
-    const diffF = formatiereNachModus(Math.abs(erg.differenz));
-    hol(hinweisId).innerHTML = erg.leer && zielD > 1e-9 ? "Keine passenden Nominale aktiv." : (Math.abs(erg.differenz) < 1e-6 ? `Exakte Auszahlung ohne Rundungsdifferenz${minText}.` : `<strong>Rundung (${erg.differenz > 0 ? "aufgerundet" : "abgerundet"}${minText}):</strong> ${erg.differenz > 0 ? "+" : "−"}${diffF.d} (${diffF.dez} · ${diffF.dol} · ${diffF.eur})`);
+    const absD = Math.abs(erg.differenz);
+    const nkBasis = rundungsmodus === "fein" ? Math.max(2, feinStellen) : 3;
+    const diffD = `${formatierePraeziseZahl(absD, 0, Math.max(4, nkBasis))}d`;
+    const diffDez = `£${formatierePraeziseZahl(absD / 240, 0, nkBasis)}`;
+    const diffDol = `$${formatierePraeziseZahl(absD / 120, 0, nkBasis)}`;
+    const diffEur = `${formatierePraeziseZahl(absD * euroProDenar(), 2, Math.max(4, nkBasis))} €`;
+    hol(hinweisId).innerHTML = erg.leer && zielD > 1e-9 ? "Keine passenden Nominale aktiv." : (absD < 1e-6 ? `Exakte Auszahlung ohne Rundungsdifferenz${minText}.` : `<strong>Rundung (${erg.differenz > 0 ? "aufgerundet" : "abgerundet"}${minText}):</strong> ${erg.differenz > 0 ? "+" : "−"}${diffD} (${diffDez} · ${diffDol} · ${diffEur})`);
   }
 
   /* ===== 6. PROFILE & SPEICHER ===== */
@@ -1581,7 +1632,7 @@
     const mIdAlt = roh?.muenzeId ?? roh?.coinId;
     return {
       id: typeof roh?.id === "string" && roh.id ? roh.id : `p-${Date.now()}`,
-      name: typeof roh?.name === "string" && roh.name.trim() ? roh.name.trim() : "Dokument-Standard",
+      name: typeof roh?.name === "string" && roh.name.trim() ? roh.name.trim() : "Unbenanntes Profil",
       euroBetrag: eur, denarKurs: d, eichart: ea,
       lsdText: String(roh?.lsdText ?? roh?.lsdInput ?? formatiereSchraeg(d)).trim() || formatiereSchraeg(d),
       dezEinheit: de, dezText: (dezRoh && einhAlt !== "newp") ? String(dezRoh) : zahlDE(de === "dollar" ? d / 120 : d / 240, 0, 5),
@@ -1606,23 +1657,27 @@
   };
   function aktualisiereVuStatus() {
     const e = euroProDenar(), liste = aktiveVerrechnungen();
-    const ziel = vuZielProfilId ? profile.find(p => p.id === vuZielProfilId) : (aktiv.profilId ? profile.find(p => p.id === aktiv.profilId) : null);
-    const speichernKnopf = hol("knopf-vu-in-profil");
-    const hinweis = hol("vu-profil-hinweis");
-    if (ziel) {
-      hinweis.textContent = `Aktives Profil: „${ziel.name}“ — Änderungen können direkt hier oben im Profil gespeichert werden.`;
-      speichernKnopf.textContent = `In „${ziel.name}“ speichern`;
-      speichernKnopf.classList.toggle("verborgen", gleicheVerrechnungen(ziel, aktiv));
-    } else {
-      hinweis.textContent = "Werden mit dem Profil gespeichert und gemeinsam mit der Mark ein- bzw. ausgeblendet.";
-      speichernKnopf.classList.add("verborgen");
-    }
     const fehler = liste.map((u, i) => ({ u, i, pr: pruefeVerrechnung(u, e) })).filter(x => !x.pr.ok);
     const fEl = hol("vu-fehler");
     if (fehler.length) {
       fEl.textContent = fehler.map(x => `Zeile ${x.i + 1}: ${x.pr.fehler}`).join(" · ");
       fEl.classList.remove("verborgen");
     } else fEl.classList.add("verborgen");
+  }
+  function aktualisiereProfilEditLeiste() {
+    const ziel = bearbeitungsId ? profile.find(p => p.id === bearbeitungsId) : null;
+    if (!ziel && bearbeitungsId) bearbeitungsId = null;
+    const status = hol("profil-bearb-status"), uebernehmen = hol("knopf-profil-uebernehmen");
+    if (ziel) {
+      hol("profil-bearb-text").textContent = `Bearbeite Profil „${ziel.name}“ — Änderungen oben anpassen und „Änderungen übernehmen“ klicken (oder „Neu erstellen“ für ein zusätzliches Profil).`;
+      status.classList.remove("verborgen");
+      uebernehmen.disabled = false;
+      uebernehmen.classList.add("knopf-gold");
+    } else {
+      status.classList.add("verborgen");
+      uebernehmen.disabled = true;
+      uebernehmen.classList.remove("knopf-gold");
+    }
   }
   function zeichneVerrechnungen() {
     const liste = aktiveVerrechnungen();
@@ -1634,10 +1689,10 @@
         const pr = pruefeVerrechnung(u, e);
         const info = pr.ok ? `1 ${sicherHtml(pr.name)} = ${formatiereLsd(pr.d)} · ${formatiereNachModus(pr.d).eur}` : pr.fehler;
         return `<div class="vu-zeile" data-vu-idx="${idx}">
-          <input type="text" data-vu-feld="name" value="${sicherHtml(u.name)}" aria-label="Name der Einheit" />
-          <input type="text" inputmode="decimal" data-vu-feld="anzahl" value="${sicherHtml(u.anzahl)}" class="ziffer" aria-label="Anzahl der eigenen Einheit" />
+          <input type="text" data-vu-feld="name" value="${sicherHtml(u.name)}" placeholder="Name" aria-label="Name der Einheit" />
+          <input type="text" inputmode="decimal" data-vu-feld="anzahl" value="${sicherHtml(u.anzahl)}" placeholder="Anzahl" class="ziffer" aria-label="Anzahl der eigenen Einheit" />
           <span class="vu-gleich">=</span>
-          <input type="text" data-vu-feld="wert" value="${sicherHtml(u.wert)}" class="ziffer" aria-label="Gegenwert" />
+          <input type="text" data-vu-feld="wert" value="${sicherHtml(u.wert)}" placeholder="Gegenwert" class="ziffer" aria-label="Gegenwert" />
           <select data-vu-feld="einheit">
             <option value="eur"${u.einheit === "eur" ? " selected" : ""}>€</option>
             <option value="lsd"${u.einheit === "lsd" ? " selected" : ""}>£sd</option>
@@ -1659,9 +1714,8 @@
   };
   const nominalOptionen = (auswahl, leer = false) => (leer ? `<option value=""${!auswahl ? " selected" : ""}>— Bitte wählen —</option>` : "") + GESAMTKATALOG.map(m => `<option value="${sicherHtml(m.id)}"${m.id === auswahl ? " selected" : ""}>${sicherHtml(m.name)} (${sicherHtml(m.system === "dez" ? `${m.pText} / ${m.dolNennwert}` : (m.system === "dol" ? m.dolText : m.lsdKurz))})</option>`).join("");
   function ladeSpeicher() {
-    try { const p = JSON.parse(localStorage.getItem(SP_PROFILE) || localStorage.getItem("lsd_ord_profiles_v4") || localStorage.getItem("lsd_ord_profiles_v3") || "null"); if (Array.isArray(p) && p.length) profile = p.filter(Boolean).map(normiereKurs); } catch {}
-    if (!profile.length) profile = [{ ...STANDARD_KURS }];
-    try { const a = JSON.parse(localStorage.getItem(SP_AKTIV) || localStorage.getItem("lsd_ord_active_v4") || "null"); if (a && Number(a.euroBetrag ?? a.euroAmount) > 0 && Number(a.denarKurs ?? a.denareRate) > 0) aktiv = { ...normiereKurs(a), profilId: a.profilId ?? a.profileId ?? null }; } catch {}
+    try { const p = JSON.parse(localStorage.getItem(SP_PROFILE) || localStorage.getItem("lsd_ord_profiles_v4") || localStorage.getItem("lsd_ord_profiles_v3") || "null"); if (Array.isArray(p)) profile = p.filter(Boolean).map(normiereKurs); } catch {}
+    try { const a = JSON.parse(localStorage.getItem(SP_AKTIV) || localStorage.getItem("lsd_ord_active_v4") || "null"); if (a && Number(a.euroBetrag ?? a.euroAmount) > 0 && Number(a.denarKurs ?? a.denareRate) > 0) { const pid = a.profilId ?? a.profileId ?? null; aktiv = { ...normiereKurs(a), profilId: profile.some(p => p.id === pid) ? pid : null }; } } catch {}
     try { const h = JSON.parse(localStorage.getItem(SP_HAUSHALT) || localStorage.getItem("lsd_ord_basket_v4") || "[]"); if (Array.isArray(h)) haushalt = h.filter(e => e && isFinite(e.d) && isFinite(e.menge ?? e.qty)).map(e => ({ name: String(e.name || "Position"), d: Number(e.d), menge: Number(e.menge ?? e.qty), eingabe: String(e.eingabe ?? e.orig ?? "") })); } catch {}
     try {
       const ans = localStorage.getItem(SP_ANSICHT) || localStorage.getItem("lsd_ord_theme_v4");
@@ -1713,38 +1767,32 @@
     hol("kurs-fehler").classList.add("verborgen");
     const tr = profile.find(p => gleicherKurs(p, r.eintrag));
     aktiv = { ...r.eintrag, profilId: tr ? tr.id : null };
-    speichereZustand(); aktualisiereAlles(); if (bearbeitungsId === null) zeichneProfile(); return true;
+    speichereZustand(); aktualisiereAlles(); zeichneProfile(); return true;
   }
   function zeichneProfile() {
-    hol("profil-liste").innerHTML = profile.map((rp, i) => {
-      const p = normiereKurs(rp), ist = p.id === aktiv.profilId && gleicherKurs(p, aktiv);
-      if (bearbeitungsId === p.id) return `<div class="profil-karte ${ist ? "aktiv" : ""}" data-profil-box="${sicherHtml(p.id)}">
-        <strong style="font-size:.84rem;">Profil bearbeiten</strong>
-        <input data-feld="name" type="text" value="${sicherHtml(p.name)}" placeholder="Dokument-Standard" />
-        <div class="raster-2" style="gap:.4rem;"><input data-feld="eur" type="text" inputmode="decimal" value="${sicherHtml(zahlDE(p.euroBetrag, 2, 6))}" /><select data-feld="eichart"><option value="lsd"${p.eichart === "lsd" ? " selected" : ""}>£sd</option><option value="dez"${p.eichart === "dez" ? " selected" : ""}>£ / $</option><option value="muenze"${p.eichart === "muenze" ? " selected" : ""}>Münze</option></select></div>
-        <div data-gruppe="lsd" class="${p.eichart === "lsd" ? "" : "verborgen"}"><input data-feld="lsd" type="text" value="${sicherHtml(p.lsdText)}" /></div>
-        <div data-gruppe="dez" class="${p.eichart === "dez" ? "" : "verborgen"} paar"><input data-feld="dez" type="text" inputmode="decimal" value="${sicherHtml(p.dezText)}" /><select data-feld="dezEinheit"><option value="pfund"${p.dezEinheit === "pfund" ? " selected" : ""}>£</option><option value="dollar"${p.dezEinheit === "dollar" ? " selected" : ""}>$</option></select></div>
-        <div data-gruppe="muenze" class="${p.eichart === "muenze" ? "" : "verborgen"}" style="display:grid;grid-template-columns:4.6rem 1fr;gap:.4rem;"><input data-feld="muenzeAnzahl" type="text" inputmode="decimal" value="${sicherHtml(zahlDE(p.muenzeAnzahl, 0, 5))}" /><select data-feld="muenzeId">${nominalOptionen(p.muenzeId, true)}</select></div>
-        <select data-feld="mindest">${mindestOptionen(p.mindestDenar)}</select>
-        <div class="hinweis" style="margin:0;padding:.42rem .55rem;border-radius:.45rem;background:var(--mrk-h);border:1px solid color-mix(in srgb,var(--mrk) 35%,transparent);display:flex;justify-content:space-between;align-items:center;gap:.4rem;flex-wrap:wrap;"><span>Eigene Einheiten oben im Konfigurator bearbeiten.</span><button type="button" class="knopf knopf-kl" data-aktion="vu-oben" data-id="${sicherHtml(p.id)}">Oben ändern ↑</button></div>
-        <div class="meldung m-fehler verborgen" data-edit-fehler></div>
-        <div style="display:flex;gap:.4rem;"><button class="knopf knopf-kl knopf-gold" type="button" data-aktion="speichern" data-id="${sicherHtml(p.id)}">Speichern</button><button class="knopf knopf-kl" type="button" data-aktion="abbrechen" data-id="${sicherHtml(p.id)}">Abbrechen</button></div>
-      </div>`;
-      const vuKurz = (p.verrechnungen || []).map(u => `${zahlDE(u.anzahl, 0, 3)} ${u.name || "Einheit"} = ${u.wert} ${{ eur:"€", lsd:"£sd", dez_l:"£", dez_dol:"$", mark:"Mark" }[u.einheit]}`).join(" · ");
-      return `<div class="profil-karte ${ist ? "aktiv" : ""}">
-        <div style="display:flex;justify-content:space-between;gap:.4rem;align-items:start;"><strong style="font-size:.86rem;">${sicherHtml(p.name)}</strong><span style="display:inline-flex;gap:.25rem;"><span class="abzeichen ${p.eichart === "dez" ? "ab-dez" : (p.eichart === "muenze" ? "ab-abs" : "ab-lsd")}">${p.eichart === "dez" ? "£/$" : (p.eichart === "muenze" ? "Münze" : "£sd")}</span>${ist ? `<span class="abzeichen ab-lsd">Aktiv</span>` : ""}</span></div>
-        <div class="ziffer hinweis" style="margin:0;">${formatiereEur(p.euroBetrag)} = ${sicherHtml(kursRechtsKurztext(p))} (£1 = ${formatiereEur(240 * p.euroBetrag / p.denarKurs)})</div>
-        <div class="ziffer hinweis" style="margin:0;">Min: ${sicherHtml(mindestBezeichnung(p.mindestDenar))}</div>
-        ${vuKurz ? `<div class="ziffer hinweis" style="margin:0;color:var(--mrk-t);">Einheiten: ${sicherHtml(vuKurz)}</div>` : ""}
-        <div style="display:flex;flex-wrap:wrap;gap:.32rem;margin-top:.15rem;">
-          <button class="knopf knopf-kl ${ist ? "knopf-gold" : ""}" type="button" data-aktion="laden" data-id="${sicherHtml(p.id)}">Aktivieren</button>
-          <button class="knopf knopf-kl" type="button" data-aktion="bearbeiten" data-id="${sicherHtml(p.id)}">Bearbeiten</button>
-          <button class="knopf knopf-kl" type="button" data-aktion="hoch" data-id="${sicherHtml(p.id)}"${i === 0 ? " disabled" : ""}>↑</button>
-          <button class="knopf knopf-kl" type="button" data-aktion="runter" data-id="${sicherHtml(p.id)}"${i === profile.length - 1 ? " disabled" : ""}>↓</button>
-          <button class="knopf knopf-kl knopf-gefahr" type="button" data-aktion="loeschen" data-id="${sicherHtml(p.id)}">×</button>
-        </div>
-      </div>`;
-    }).join("");
+    aktualisiereProfilEditLeiste();
+    hol("profil-liste").innerHTML = !profile.length
+      ? `<div class="hinweis" style="grid-column:1/-1;margin:0;">Noch keine Profile gespeichert. Oben Einstellungen festlegen, Namen eingeben und „Neu erstellen“ klicken.</div>`
+      : profile.map((rp, i) => {
+        const p = normiereKurs(rp), ist = p.id === aktiv.profilId && gleicherKurs(p, aktiv), inBearb = p.id === bearbeitungsId;
+        const vuKurz = (p.verrechnungen || []).map(u => {
+          const anz = leseZahl(u.anzahl);
+          return `${isNaN(anz) ? sicherHtml(u.anzahl) : zahlDE(anz, 0, 3)} ${u.name || "Einheit"} = ${u.wert} ${{ eur:"€", lsd:"£sd", dez_l:"£", dez_dol:"$", mark:"Mark" }[u.einheit]}`;
+        }).join(" · ");
+        return `<div class="profil-karte ${ist || inBearb ? "aktiv" : ""}">
+          <div style="display:flex;justify-content:space-between;gap:.4rem;align-items:start;"><strong style="font-size:.86rem;">${sicherHtml(p.name)}</strong><span style="display:inline-flex;flex-wrap:wrap;gap:.25rem;justify-content:flex-end;"><span class="abzeichen ${p.eichart === "dez" ? "ab-dez" : (p.eichart === "muenze" ? "ab-abs" : "ab-lsd")}">${p.eichart === "dez" ? "£/$" : (p.eichart === "muenze" ? "Münze" : "£sd")}</span>${inBearb ? `<span class="abzeichen ab-bou">In Bearbeitung</span>` : (ist ? `<span class="abzeichen ab-lsd">Aktiv</span>` : "")}</span></div>
+          <div class="ziffer hinweis" style="margin:0;">${formatiereEur(p.euroBetrag)} = ${sicherHtml(kursRechtsKurztext(p))} (£1 = ${formatiereEur(240 * p.euroBetrag / p.denarKurs)})</div>
+          <div class="ziffer hinweis" style="margin:0;">Min: ${sicherHtml(mindestBezeichnung(p.mindestDenar))}</div>
+          ${vuKurz ? `<div class="ziffer hinweis" style="margin:0;color:var(--mrk-t);">Einheiten: ${sicherHtml(vuKurz)}</div>` : ""}
+          <div style="display:flex;flex-wrap:wrap;gap:.32rem;margin-top:.15rem;">
+            <button class="knopf knopf-kl ${ist ? "knopf-gold" : ""}" type="button" data-aktion="laden" data-id="${sicherHtml(p.id)}">Aktivieren</button>
+            <button class="knopf knopf-kl ${inBearb ? "knopf-gold" : ""}" type="button" data-aktion="bearbeiten" data-id="${sicherHtml(p.id)}">Bearbeiten</button>
+            <button class="knopf knopf-kl" type="button" data-aktion="hoch" data-id="${sicherHtml(p.id)}"${i === 0 ? " disabled" : ""}>↑</button>
+            <button class="knopf knopf-kl" type="button" data-aktion="runter" data-id="${sicherHtml(p.id)}"${i === profile.length - 1 ? " disabled" : ""}>↓</button>
+            <button class="knopf knopf-kl knopf-gefahr" type="button" data-aktion="loeschen" data-id="${sicherHtml(p.id)}">×</button>
+          </div>
+        </div>`;
+      }).join("");
     befuelleVergleichsAuswahl();
   }
 
@@ -2040,7 +2088,7 @@
     hol("tl-lsd").textContent = af.lsd; hol("tl-dez").textContent = af.dez; hol("tl-p").textContent = af.p; hol("tl-dol").textContent = af.dol; hol("tl-ct").textContent = af.ct;
     hol("tl-vu-inhalt").innerHTML = baueVerrechnungsBlockHtml(anteil, af.mkZahl);
     aktualisiereMarkSichtbarkeit();
-    zeichneStueckelung(anteil, "tl-stueck-box", "tl-stueck-etikett", "tl-stueck-summe", "tl-stueck-hinweis", "tl-stueck-liste", `Zahlung pro Person (${pers}×)`);
+    zeichneStueckelung(anteil, "tl-stueck-box", "tl-stueck-etikett", "tl-stueck-summe", "tl-stueck-hinweis", "tl-stueck-liste", `Zahlung pro Person (${zahlDE(pers, 0, 0)}×)`);
   }
   function berechneLohn() {
     const roh = hol("lz-wert").value.trim(), vus = aktiveVerrechnungEintraege();
@@ -2060,6 +2108,13 @@
     aktualisiereMarkSichtbarkeit();
   }
   function befuelleVergleichsAuswahl() {
+    if (!profile.length) {
+      const leerOpt = `<option value="">— Keine Profile gespeichert —</option>`;
+      hol("kk-profil-a").innerHTML = leerOpt;
+      hol("kk-profil-b").innerHTML = leerOpt;
+      berechneKaufkraft();
+      return;
+    }
     const bau = v => profile.map(p => `<option value="${sicherHtml(p.id)}"${p.id === v ? " selected" : ""}>${sicherHtml(p.name)} (${formatiereEur(p.euroBetrag)} = ${sicherHtml(kursRechtsKurztext(p))})</option>`).join("");
     const curA = hol("kk-profil-a").value, curB = hol("kk-profil-b").value;
     hol("kk-profil-a").innerHTML = bau(profile.some(p => p.id === curA) ? curA : profile[0]?.id);
@@ -2068,7 +2123,12 @@
   }
   function berechneKaufkraft() {
     const pa = profile.find(p => p.id === hol("kk-profil-a").value), pb = profile.find(p => p.id === hol("kk-profil-b").value);
-    if (!pa || !pb) { hol("kk-fehler").classList.add("verborgen"); hol("kk-betrag-ergebnis").innerHTML = ""; hol("kk-kurs-box").innerHTML = ""; return; }
+    if (!pa || !pb) {
+      hol("kk-fehler").classList.add("verborgen");
+      hol("kk-betrag-ergebnis").innerHTML = "";
+      hol("kk-kurs-box").innerHTML = `<div class="hinweis" style="margin:0;">Bitte zuerst mindestens ein Kursprofil in Abschnitt 1 über „Neu erstellen“ speichern.</div>`;
+      return;
+    }
     const ea = pa.euroBetrag / pa.denarKurs, eb = pb.euroBetrag / pb.denarKurs;
     const fAB = ea / eb, fBA = eb / ea;
     hol("kk-kurs-box").innerHTML = `
@@ -2085,7 +2145,7 @@
     else { const p = leseBetrag(roh, e); if (!p.ok) { hol("kk-fehler").textContent = p.fehler; hol("kk-fehler").classList.remove("verborgen"); return; } d = p.d; }
     hol("kk-fehler").classList.add("verborgen");
     const eurA = d * ea, eurB = d * eb, dInB = d * fAB, dInA = d * fBA;
-    const vuA = aktiveVerrechnungEintraege(ea), vuB = aktiveVerrechnungEintraege(eb);
+    const vuA = baueVerrechnungEintraege(pa.verrechnungen, ea), vuB = baueVerrechnungEintraege(pb.verrechnungen, eb);
     const fB = formatiereNachModus(dInB), fA = formatiereNachModus(dInA);
     const vuTextB = vuB.map(vu => ` · ${sicherHtml(formatiereVuWert(dInB, vu))}`).join("");
     const vuTextA = vuA.map(vu => ` · ${sicherHtml(formatiereVuWert(dInA, vu))}`).join("");
@@ -2254,10 +2314,7 @@
     hol("kz-pfund").textContent = formatiereEur(240 * e); hol("kz-dollar").textContent = formatiereEur(120 * e);
     hol("kz-schilling").textContent = formatiereEur(12 * e); hol("kz-denar").textContent = formatiereEur(e);
     hol("kz-uncia").textContent = formatiereEur(e / 192); hol("kz-pfennig-neu").textContent = formatiereEur(2.4 * e);
-    hol("kz-vu-inhalt").innerHTML = [
-      `<div class="vu-kompakt-zeile"><span>Mark</span><strong>${sicherHtml(formatiereEur(160 * e))}</strong></div>`,
-      ...aktiveVerrechnungEintraege().map(vu => `<div class="vu-kompakt-zeile"><span>${sicherHtml(vu.name || "Einheit")}</span><strong>${sicherHtml(formatiereEur(vu.d * e))}</strong></div>`)
-    ].join("");
+    baueKennzahlVuHtml(e);
     zeichneVerrechnungen();
     hol("mindest-muenze").innerHTML = mindestOptionen(aktiv.mindestDenar);
     if (mindestDenar() <= 0 || !mv.length) verschobenOffen = false;
@@ -2390,7 +2447,7 @@
       }
       zeigeKursVorschau();
       const r = leseKursFormular();
-      if (r.ok) { hol("kurs-fehler").classList.add("verborgen"); const tr = profile.find(p => gleicherKurs(p, r.eintrag)); aktiv = { ...r.eintrag, profilId: tr ? tr.id : null }; speichereZustand(); aktualisiereAlles(); if (bearbeitungsId === null) zeichneProfile(); }
+      if (r.ok) { hol("kurs-fehler").classList.add("verborgen"); const tr = profile.find(p => gleicherKurs(p, r.eintrag)); aktiv = { ...r.eintrag, profilId: tr ? tr.id : null }; speichereZustand(); aktualisiereAlles(); zeichneProfile(); }
     };
     document.querySelectorAll("[data-eichart]").forEach(b => b.addEventListener("click", () => {
       const ea = b.dataset.eichart, d = aktiv.denarKurs; aktiv.eichart = ea;
@@ -2417,22 +2474,9 @@
       if (!Array.isArray(aktiv.verrechnungen)) aktiv.verrechnungen = [];
       if (aktiv.verrechnungen.length >= 3) return;
       aktiv.verrechnungen.push({ id: `vu-${Date.now()}`, name: "", anzahl: "", wert: "", einheit: "lsd" });
-      if (!vuZielProfilId && aktiv.profilId) vuZielProfilId = aktiv.profilId;
       speichereZustand(); aktualisiereAlles(); zeichneProfile();
-    });
-    hol("knopf-vu-in-profil").addEventListener("click", () => {
-      const zielId = vuZielProfilId || aktiv.profilId;
-      const idx = profile.findIndex(p => p.id === zielId);
-      if (idx < 0) return;
-      const val = validiereAlleVu();
-      if (!val.ok) { hol("vu-fehler").textContent = val.fehler; hol("vu-fehler").classList.remove("verborgen"); zeigeToast("Bitte fehlende Angaben ergänzen"); return; }
-      profile[idx] = normiereKurs({ ...profile[idx], verrechnungen: aktiveVerrechnungen().map(u => ({ ...u })) });
-      aktiv.profilId = profile[idx].id; vuZielProfilId = profile[idx].id;
-      speichereZustand(); aktualisiereAlles(); zeichneProfile();
-      zeigeToast(`Einheiten in „${profile[idx].name}“ gespeichert`);
     });
     const aktualisiereVuAusgabe = () => {
-      if (!vuZielProfilId && aktiv.profilId) vuZielProfilId = aktiv.profilId;
       speichereZustand();
       const e = euroProDenar();
       hol("vu-liste").querySelectorAll(".vu-zeile").forEach(zeile => {
@@ -2442,10 +2486,7 @@
         vEl.classList.toggle("fehler", !pr.ok);
       });
       aktualisiereVuStatus();
-      hol("kz-vu-inhalt").innerHTML = [
-        `<div class="vu-kompakt-zeile"><span>Mark</span><strong>${sicherHtml(formatiereEur(160 * e))}</strong></div>`,
-        ...aktiveVerrechnungEintraege().map(vu => `<div class="vu-kompakt-zeile"><span>${sicherHtml(vu.name)}</span><strong>${sicherHtml(formatiereEur(vu.d * e))}</strong></div>`)
-      ].join("");
+      baueKennzahlVuHtml(e);
       neuAlle(false); baueKassen(); befuelleRueckAuswahl(); zeichneKasse(); zeichneProfile();
     };
     hol("vu-liste").addEventListener("input", e => {
@@ -2463,58 +2504,72 @@
       const w = e.target.closest("[data-vu-weg]"); if (!w) return;
       const idx = +w.dataset.vuWeg, u = aktiv.verrechnungen?.[idx];
       if (!confirm(`Eigene Verrechnungseinheit „${u?.name || "Unbenannt"}“ wirklich löschen?`)) return;
-      if (!vuZielProfilId && aktiv.profilId) vuZielProfilId = aktiv.profilId;
       aktiv.verrechnungen.splice(idx, 1);
       speichereZustand(); aktualisiereAlles(); zeichneProfile();
       zeigeToast("Verrechnungseinheit gelöscht");
     });
     ["kurs-eur","kurs-lsd","kurs-dez","kurs-muenze-anzahl"].forEach(id => hol(id).addEventListener("keydown", e => { if (e.key === "Enter" && uebernimmKurs()) zeigeToast("Wechselkurs übernommen"); }));
 
-    hol("knopf-profil-speichern").addEventListener("click", () => {
-      if (!uebernimmKurs()) return;
-      if (aktiv.eichart === "muenze" && !aktiv.muenzeId) { hol("kurs-fehler").textContent = "Bitte ein Nominal auswählen."; hol("kurs-fehler").classList.remove("verborgen"); return; }
+    const pruefeProfilSpeicherbereit = () => {
+      if (!uebernimmKurs()) return null;
+      if (aktiv.eichart === "muenze" && !aktiv.muenzeId) { hol("kurs-fehler").textContent = "Bitte ein Nominal auswählen."; hol("kurs-fehler").classList.remove("verborgen"); return null; }
       const vuVal = validiereAlleVu();
-      if (!vuVal.ok) { hol("kurs-fehler").textContent = vuVal.fehler; hol("kurs-fehler").classList.remove("verborgen"); zeigeToast("Verrechnungseinheit unvollständig"); return; }
-      const nm = hol("profil-name").value.trim(); if (!nm) { zeigeToast("Bitte einen Profilnamen eingeben"); hol("profil-name").focus(); return; }
+      if (!vuVal.ok) { hol("kurs-fehler").textContent = vuVal.fehler; hol("kurs-fehler").classList.remove("verborgen"); zeigeToast("Verrechnungseinheit unvollständig"); return null; }
+      const nm = hol("profil-name").value.trim();
+      if (!nm) { zeigeToast("Bitte einen Profilnamen eingeben"); hol("profil-name").focus(); return null; }
+      return nm;
+    };
+    hol("knopf-profil-neu").addEventListener("click", () => {
+      const nm = pruefeProfilSpeicherbereit(); if (!nm) return;
       const id = `p-${Date.now()}`;
       const neu = normiereKurs({ ...aktiv, id, name: nm, verrechnungen: aktiveVerrechnungen().map(u => ({ ...u })), istStandard: false });
       profile.push(neu);
-      aktiv = { ...normiereKurs(neu), profilId: id }; vuZielProfilId = id;
-      hol("profil-name").value = ""; bearbeitungsId = null; speichereZustand(); zeichneProfile(); aktualisiereVuStatus(); zeigeToast(`Profil „${nm}“ gespeichert`);
+      aktiv = { ...normiereKurs(neu), profilId: id };
+      bearbeitungsId = null; hol("profil-name").value = "";
+      speichereZustand(); zeichneProfile(); aktualisiereVuStatus();
+      zeigeToast(`Neues Profil „${nm}“ erstellt`);
     });
-    hol("profil-liste").addEventListener("change", e => { const s = e.target.closest('select[data-feld="eichart"]'); if (s) s.closest("[data-profil-box]").querySelectorAll("[data-gruppe]").forEach(g => g.classList.toggle("verborgen", g.dataset.gruppe !== s.value)); });
+    hol("knopf-profil-uebernehmen").addEventListener("click", () => {
+      const idx = profile.findIndex(p => p.id === bearbeitungsId);
+      if (idx < 0) return;
+      const nm = pruefeProfilSpeicherbereit(); if (!nm) return;
+      const geaendert = normiereKurs({ ...aktiv, id: profile[idx].id, name: nm, verrechnungen: aktiveVerrechnungen().map(u => ({ ...u })), istStandard: false });
+      profile[idx] = geaendert;
+      aktiv = { ...normiereKurs(geaendert), profilId: geaendert.id };
+      bearbeitungsId = null; hol("profil-name").value = "";
+      speichereZustand(); zeichneProfile(); aktualisiereVuStatus();
+      zeigeToast(`Änderungen in „${nm}“ übernommen`);
+    });
+    hol("knopf-profil-bearb-abbruch").addEventListener("click", () => {
+      const orig = bearbeitungsId ? profile.find(p => p.id === bearbeitungsId) : null;
+      bearbeitungsId = null; hol("profil-name").value = "";
+      if (orig) { aktiv = { ...normiereKurs(orig), profilId: orig.id }; synchronisiereKursEingaben(); }
+      speichereZustand(); aktualisiereAlles(); zeichneProfile();
+      zeigeToast("Bearbeitung abgebrochen");
+    });
     hol("profil-liste").addEventListener("click", e => {
       const b = e.target.closest("button[data-aktion]"); if (!b || b.disabled) return;
       const akt = b.dataset.aktion, i = profile.findIndex(p => p.id === b.dataset.id); if (i < 0) return; const p = profile[i];
-      if (akt === "laden") { aktiv = { ...normiereKurs(p), profilId: p.id }; vuZielProfilId = p.id; bearbeitungsId = null; speichereZustand(); synchronisiereKursEingaben(); aktualisiereAlles(); zeichneProfile(); zeigeToast(`„${p.name}“ aktiviert`); }
-      else if (akt === "vu-oben") {
-        aktiv = { ...normiereKurs(p), profilId: p.id }; vuZielProfilId = p.id; bearbeitungsId = null;
+      if (akt === "laden") {
+        aktiv = { ...normiereKurs(p), profilId: p.id };
+        bearbeitungsId = null; hol("profil-name").value = "";
         speichereZustand(); synchronisiereKursEingaben(); aktualisiereAlles(); zeichneProfile();
-        hol("vu-editor-kasten").scrollIntoView({ behavior: "smooth", block: "center" });
-        zeigeToast(`Einheiten von „${p.name}“ oben geladen`);
-      }
-      else if (akt === "bearbeiten") { bearbeitungsId = p.id; zeichneProfile(); }
-      else if (akt === "abbrechen") { bearbeitungsId = null; zeichneProfile(); }
-      else if (akt === "hoch" && i > 0) { [profile[i - 1], profile[i]] = [profile[i], profile[i - 1]]; speichereZustand(); zeichneProfile(); }
+        zeigeToast(`„${p.name}“ aktiviert`);
+      } else if (akt === "bearbeiten") {
+        aktiv = { ...normiereKurs(p), profilId: p.id };
+        bearbeitungsId = p.id; hol("profil-name").value = p.name;
+        speichereZustand(); synchronisiereKursEingaben(); aktualisiereAlles(); zeichneProfile();
+        hol("bereich-kurs").scrollIntoView({ behavior: "smooth", block: "start" });
+        zeigeToast(`Bearbeite „${p.name}“ oben im Konfigurator`);
+      } else if (akt === "hoch" && i > 0) { [profile[i - 1], profile[i]] = [profile[i], profile[i - 1]]; speichereZustand(); zeichneProfile(); }
       else if (akt === "runter" && i < profile.length - 1) { [profile[i], profile[i + 1]] = [profile[i + 1], profile[i]]; speichereZustand(); zeichneProfile(); }
       else if (akt === "loeschen") {
         if (!confirm(`Profil „${p.name}“ wirklich löschen?`)) return;
-        profile.splice(i, 1); if (bearbeitungsId === p.id) bearbeitungsId = null;
-        if (vuZielProfilId === p.id) vuZielProfilId = null;
-        if (!profile.length) { profile = [{ ...STANDARD_KURS }]; aktiv = { ...STANDARD_KURS, profilId: STANDARD_KURS.id }; synchronisiereKursEingaben(); aktualisiereAlles(); }
-        else if (aktiv.profilId === p.id) aktiv.profilId = null;
-        speichereZustand(); zeichneProfile(); aktualisiereVuStatus(); zeigeToast("Profil gelöscht");
-      } else if (akt === "speichern") {
-        const box = b.closest("[data-profil-box]"), fEl = box.querySelector("[data-edit-fehler]"), melde = t => { fEl.textContent = t; fEl.classList.remove("verborgen"); };
-        const nm = box.querySelector('[data-feld="name"]').value.trim(), eur = leseZahl(box.querySelector('[data-feld="eur"]').value), ea = box.querySelector('[data-feld="eichart"]').value, mind = Number(box.querySelector('[data-feld="mindest"]').value) || 0;
-        if (!nm) return melde("Bitte einen Namen angeben."); if (isNaN(eur) || eur <= 0) return melde("Ungültiger Euro-Betrag.");
-        const u = { ...normiereKurs(p), name: nm, euroBetrag: eur, eichart: ea, mindestDenar: mind, verrechnungen: (p.verrechnungen || []).map(x => ({ ...x })) };
-        if (ea === "lsd") { const ls = box.querySelector('[data-feld="lsd"]').value.trim(), lp = leseLsd(ls); if (!lp.ok || lp.d <= 0) return melde(lp.fehler || "£sd-Wert muss größer als 0 sein."); u.lsdText = ls; u.denarKurs = glatteDenar(lp.d); u.muenzeId = ""; u.dezText = zahlDE(u.denarKurs / (u.dezEinheit === "dollar" ? 120 : 240), 0, 5); }
-        else if (ea === "dez") { const ds = box.querySelector('[data-feld="dez"]').value.trim(), dw = leseZahl(ds), de = box.querySelector('[data-feld="dezEinheit"]').value === "dollar" ? "dollar" : "pfund"; if (isNaN(dw) || dw <= 0) return melde("Dezimalwert muss größer als 0 sein."); u.dezText = ds; u.dezEinheit = de; u.denarKurs = rasteDenar(dw, de === "dollar" ? 120 : 240, ds); u.lsdText = formatiereSchraeg(u.denarKurs); u.muenzeId = ""; }
-        else { const az = box.querySelector('[data-feld="muenzeAnzahl"]').value.trim(), q = leseZahl(az), mid = box.querySelector('[data-feld="muenzeId"]').value, m = GESAMTKATALOG.find(x => x.id === mid); if (!mid || !m) return melde("Bitte ein Nominal auswählen."); if (isNaN(q) || q <= 0) return melde("Die Anzahl muss größer als 0 sein."); u.muenzeId = mid; u.denarKurs = rasteDenar(q, m.d, az); u.muenzeAnzahl = glatteDenar(u.denarKurs / m.d); u.lsdText = formatiereSchraeg(u.denarKurs); u.dezText = zahlDE(u.denarKurs / (u.dezEinheit === "dollar" ? 120 : 240), 0, 5); }
-        const warAktiv = aktiv.profilId === p.id; profile[i] = u; bearbeitungsId = null;
-        if (warAktiv) { aktiv = { ...u, profilId: u.id }; synchronisiereKursEingaben(); aktualisiereAlles(); }
-        speichereZustand(); zeichneProfile(); zeigeToast(`„${nm}“ aktualisiert`);
+        profile.splice(i, 1);
+        if (bearbeitungsId === p.id) { bearbeitungsId = null; hol("profil-name").value = ""; }
+        if (aktiv.profilId === p.id) aktiv.profilId = null;
+        speichereZustand(); zeichneProfile(); aktualisiereVuStatus();
+        zeigeToast("Profil gelöscht");
       }
     });
     hol("knopf-export").addEventListener("click", exportiereJson);
@@ -2581,7 +2636,7 @@
       const m = e.target.closest("[data-kasse-menge]"); if (!m) return;
       const k = aktiveKasse(), id = m.dataset.kasseMenge; if (!k[id]) return;
       const v = leseZahl(m.value), anz = isNaN(v) || v < 0 ? 0 : v; k[id].anzahl = anz;
-      const z = m.closest("[data-kassen-zeile]"); if (z) { z.querySelector("[data-kz-anzahl]").textContent = `${zahlDE(anz, 0, 5)}×`; z.querySelector("[data-kz-summe]").textContent = `${kassenZeilenSumme(k[id].d * anz)} (${formatiereEur(k[id].d * anz * euroProDenar())})`; }
+      const z = m.closest("[data-kassen-zeile]"); if (z) { z.querySelector("[data-kz-anzahl]").textContent = `${zahlDE(anz, 0, 5)}×`; z.querySelector("[data-kz-summe]").textContent = `${kassenZeilenSumme(k[id].d * anz)} · ${formatiereNachModus(k[id].d * anz).eur}`; }
       aktualisiereKassenZahlen();
     });
     hol("knopf-kasse-leeren").addEventListener("click", () => { if (!Object.keys(aktiveKasse()).length) return zeigeToast("Bereits leer"); if (confirm("Aktuelle Handkasse wirklich leeren?")) { kassen[kassenSystem] = {}; zeichneKasse(); zeigeToast("Kasse geleert"); } });
